@@ -12,10 +12,10 @@ Built with ESP-IDF.
 
 This firmware controls a single stepper-driven Z-axis with:
 
-- Smooth manual motion control **[Not implemented yet!]**
-- Speed proportional to joystick deflection **[Not implemented yet!]**
-- Acceleration and deceleration ramping **[Not implemented yet!]**
-- End stop protection **[Not implemented yet!]**
+- Smooth manual motion control
+- Speed proportional to joystick deflection
+- Acceleration and deceleration ramping
+- End stop protection
 - Homing routine **[Not implemented yet!]**
 - Real-time position tracking **[Not implemented yet!]**
 - On-device configuration via OLED interface **[Not implemented yet!]**
@@ -45,11 +45,11 @@ This firmware controls a single stepper-driven Z-axis with:
 
 ## Features
 
-- Manual Z-axis movement via joystick **[Not implemented yet!]**
-- Adjustable speed based on joystick position **[Not implemented yet!]**
+- Manual Z-axis movement via joystick
+- Adjustable speed based on joystick position
 - Configurable acceleration **[Not implemented yet!]**
 - Homing routine using end stop **[Not implemented yet!]**
-- Hard stop on limit trigger **[Not implemented yet!]**
+- Hard stop on limit trigger
 - Position tracking in steps **[Not implemented yet!]**
 - OLED status display **[Not implemented yet!]**
 - Configuration stored in ESP32 NVS **[Not implemented yet!]**
