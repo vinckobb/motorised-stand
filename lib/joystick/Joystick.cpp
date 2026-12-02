@@ -10,38 +10,125 @@ void Joystick::begin()
 
     analogReadResolution(12);
     analogSetAttenuation(ADC_11db);
+
+    centerX = calibrateAxis(PIN_JOYSTICK_X, JOYSTICK_CENTER_X);
+    centerY = calibrateAxis(PIN_JOYSTICK_Y, JOYSTICK_CENTER_Y);
+
+    filteredX = centerX;
+    filteredY = centerY;
+
+    rawButton = digitalRead(PIN_JOYSTICK_BUTTON) == LOW;
+    button = rawButton;
+    /* A button held during boot must not produce an event on release */
+    longPressReported = button;
+    rawButtonChangedAt = millis();
+    buttonPressedAt = rawButtonChangedAt;
+
+    Serial.printf("Joystick centre: X=%d Y=%d\n", centerX, centerY);
 }
 
 void Joystick::update()
 {
-    x = getAxisValue(analogRead(PIN_JOYSTICK_X), JOYSTICK_CENTER_X, JOYSTICK_XMIN_VALUE, JOYSTICK_XMAX_VALUE);
-    y = getAxisValue(analogRead(PIN_JOYSTICK_Y), JOYSTICK_CENTER_Y, JOYSTICK_YMIN_VALUE, JOYSTICK_YMAX_VALUE);
-    button = digitalRead(PIN_JOYSTICK_BUTTON) == LOW;
+    filteredX += (readAxis(PIN_JOYSTICK_X) - filteredX) * JOYSTICK_FILTER_ALPHA;
+    filteredY += (readAxis(PIN_JOYSTICK_Y) - filteredY) * JOYSTICK_FILTER_ALPHA;
+
+    x = getAxisValue(filteredX, centerX, JOYSTICK_XMIN_VALUE, JOYSTICK_XMAX_VALUE);
+    y = getAxisValue(filteredY, centerY, JOYSTICK_YMIN_VALUE, JOYSTICK_YMAX_VALUE);
+
+    updateButton(millis());
 
 #if DEBUG
-    Serial.println("Joystick Updated: X=" + String(x) + " Y=" + String(y) + " Button=" + (button ? "Pressed" : "Released"));
+    Serial.printf("Joystick: X=%.2f Y=%.2f Button=%d\n", x, y, button);
 #endif
 }
 
-float Joystick::getX()
+float Joystick::getX() const
 {
     return x;
 }
 
-float Joystick::getY()
+float Joystick::getY() const
 {
     return y;
 }
 
-bool Joystick::isButtonPressed()
+bool Joystick::isButtonPressed() const
 {
     return button;
 }
 
-float Joystick::getAxisValue(int rawValue, int center, int minValue, int maxValue)
+ButtonEvent Joystick::takeButtonEvent()
 {
-    int delta = rawValue - center;
-    int absDelta = abs(delta);
+    ButtonEvent event = pendingEvent;
+    pendingEvent = ButtonEvent::None;
+    return event;
+}
+
+int Joystick::readAxis(uint8_t pin) const
+{
+    int sum = 0;
+    for (int i = 0; i < JOYSTICK_OVERSAMPLING; i++)
+    {
+        sum += analogRead(pin);
+    }
+    return sum / JOYSTICK_OVERSAMPLING;
+}
+
+int Joystick::calibrateAxis(uint8_t pin, int fallback) const
+{
+    long sum = 0;
+    for (int i = 0; i < JOYSTICK_CALIBRATION_SAMPLES; i++)
+    {
+        sum += analogRead(pin);
+        delay(1);
+    }
+    int measured = sum / JOYSTICK_CALIBRATION_SAMPLES;
+
+    if (abs(measured - fallback) > JOYSTICK_CALIBRATION_TOLERANCE)
+    {
+        Serial.printf("Joystick calibration on pin %d out of range (%d), using default %d\n",
+                      pin, measured, fallback);
+        return fallback;
+    }
+
+    return measured;
+}
+
+void Joystick::updateButton(unsigned long now)
+{
+    bool raw = digitalRead(PIN_JOYSTICK_BUTTON) == LOW;
+    if (raw != rawButton)
+    {
+        rawButton = raw;
+        rawButtonChangedAt = now;
+    }
+
+    if (rawButton != button && now - rawButtonChangedAt >= BUTTON_DEBOUNCE_MS)
+    {
+        button = rawButton;
+
+        if (button)
+        {
+            buttonPressedAt = now;
+            longPressReported = false;
+        }
+        else if (!longPressReported)
+        {
+            pendingEvent = ButtonEvent::ShortPress;
+        }
+    }
+
+    if (button && !longPressReported && now - buttonPressedAt >= BUTTON_LONG_PRESS_MS)
+    {
+        longPressReported = true;
+        pendingEvent = ButtonEvent::LongPress;
+    }
+}
+
+float Joystick::getAxisValue(float rawValue, int center, int minValue, int maxValue)
+{
+    float delta = rawValue - center;
+    float absDelta = fabsf(delta);
 
     if (absDelta <= JOYSTICK_DEADZONE)
     {
@@ -54,18 +141,8 @@ float Joystick::getAxisValue(int rawValue, int center, int minValue, int maxValu
         return 0.0f;
     }
 
-    int adjusted = absDelta - JOYSTICK_DEADZONE;
-    float value = (float)adjusted / (float)(maxDelta - JOYSTICK_DEADZONE);
-    value = delta >= 0 ? value : -value;
+    float value = (absDelta - JOYSTICK_DEADZONE) / (float)(maxDelta - JOYSTICK_DEADZONE);
+    value = constrain(value, 0.0f, 1.0f);
 
-    if (value > 1.0f)
-    {
-        return 1.0f;
-    }
-    if (value < -1.0f)
-    {
-        return -1.0f;
-    }
-
-    return value;
+    return delta >= 0 ? value : -value;
 }

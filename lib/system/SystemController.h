@@ -11,10 +11,10 @@ class SystemController
 public:
     void begin();
     void update();
-        
+
 private:
-    void updateJoystick();
-    void updateMotionController();
+    void handleButton();
+    void printStatus();
 
     Joystick joystick;
     MotionController motionController;
@@ -22,4 +22,5 @@ private:
 
     unsigned long lastJoystickUpdate = 0;
     unsigned long lastMotionUpdate = 0;
+    unsigned long lastStatusPrint = 0;
 };

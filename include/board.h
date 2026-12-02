@@ -1,3 +1,5 @@
+#pragma once
+
 /* Joystick */
 #define PIN_JOYSTICK_X          35
 #define PIN_JOYSTICK_Y          34

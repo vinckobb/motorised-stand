@@ -1,12 +1,14 @@
 # Motorised Microscope Z-Axis Controller
 
-## ESP32 Firmware (ESP-IDF)
+## ESP32 Firmware (PlatformIO / Arduino)
 
 Firmware for an ESP32-based motorised Z-axis controller using a NEMA17 stepper motor driven by a TMC2209 driver.
 
 The system provides precise manual control of a single Z-axis using a joystick, limit switches, and a 128×64 I2C OLED display.
 
-Built with ESP-IDF.
+Built with PlatformIO (pioarduino platform, Arduino framework). Step pulses are generated in hardware by [FastAccelStepper](https://github.com/gin66/FastAccelStepper), so motion stays smooth regardless of what the main loop is doing.
+
+The microscope camera (MaAnt XJ-03) and the 7" HDMI touch display only carry the video image; they cannot drive the motor, so the ESP32 remains the motion controller.
 
 ## Overview
 
@@ -14,10 +16,11 @@ This firmware controls a single stepper-driven Z-axis with:
 
 - Smooth manual motion control
 - Speed proportional to joystick deflection
-- Acceleration and deceleration ramping
+- Acceleration and deceleration ramping (in steps/s², hardware step generation)
+- Coarse / precise speed mode (short press of the joystick button)
 - End stop protection
 - Homing routine **[Not implemented yet!]**
-- Real-time position tracking **[Not implemented yet!]**
+- Real-time position tracking (in steps, relative to power-on until homing exists)
 - On-device configuration via OLED interface **[Not implemented yet!]**
 
 ## Hardware Configuration
@@ -38,6 +41,8 @@ This firmware controls a single stepper-driven Z-axis with:
 - Top end stop
 - Bottom end stop
 
+End stops are expected to be normally-closed switches to GND. An open switch or a broken wire reads as "triggered" and blocks motion.
+
 ### Display
 
 - 128×64 OLED
@@ -47,10 +52,10 @@ This firmware controls a single stepper-driven Z-axis with:
 
 - Manual Z-axis movement via joystick
 - Adjustable speed based on joystick position
-- Configurable acceleration **[Not implemented yet!]**
+- Configurable acceleration and deceleration (`include/defaults.h`)
 - Homing routine using end stop **[Not implemented yet!]**
 - Hard stop on limit trigger
-- Position tracking in steps **[Not implemented yet!]**
+- Position tracking in steps
 - OLED status display **[Not implemented yet!]**
 - Configuration stored in ESP32 NVS **[Not implemented yet!]**
 
@@ -62,11 +67,15 @@ This firmware controls a single stepper-driven Z-axis with:
 - Joystick down → move axis down
 - Speed proportional to joystick deflection
 - Movement stops when joystick returns to neutral
+- Short press of the joystick button toggles coarse / precise mode
+- Long press is reserved for homing
+- Joystick centre is measured at boot (do not touch the joystick while powering on)
 
 ### Limit Handling
 
 - Motion blocked when end stop is active in corresponding direction
-- Immediate stop if limit is triggered during motion
+- Immediate stop if limit is triggered during motion (checked on every loop iteration)
+- Release of an end stop is debounced before motion is allowed again
 
 ### Homing
 
@@ -114,68 +123,25 @@ The firmware is structured into modular components:
 
 ## Development Environment
 
-- ESP-IDF (v5.x recommended)
-- Visual Studio Code
-- ESP-IDF VS Code Extension
-- Compatible ESP32 development board
+- [PlatformIO](https://platformio.org/) (VS Code extension or CLI)
+- Platform: pioarduino `55.03.x` (Arduino core 3.3 / ESP-IDF 5.5). It is pinned on purpose: FastAccelStepper does not build with Arduino core 4.x yet.
 
-## Build & Flash (VS Code)
+## Build & Flash
 
-This project is intended to be built using the ESP-IDF extension for VS Code.
+```bash
+pio run
+```
 
-### 1) Open Project
+```bash
+pio run -t upload
+```
 
-- Open the project folder in VS Code
-- Ensure ESP-IDF extension is installed
-- Select the correct ESP-IDF version (if prompted)
-
-### 2) Select Target
-
-Use Command Palette:
-
-`ESP-IDF: Set Espressif Device Target`
-
-Select:
-
-`esp32`
-
-### 3) Configure Project (Optional)
-
-Use:
-
-`ESP-IDF: SDK Configuration Editor`
-
-This opens `menuconfig` in GUI form.
-
-### 4) Build
-
-Use one of:
-
-- Status bar → Build
-- Command Palette → `ESP-IDF: Build your project`
-
-### 5) Flash
-
-- Connect ESP32 via USB
-- Select correct serial port
-- Click Flash in status bar
-
-Or use:
-
-`ESP-IDF: Flash your project`
-
-### 6) Monitor
-
-- Click Monitor in status bar
-
-Or use:
-
-`ESP-IDF: Monitor your device`
+```bash
+pio device monitor
+```
 
 ## Project Configuration
 
-Runtime configuration parameters are stored in ESP32 NVS.
-
-SDK configuration options are available via:
-
-- `menuconfig` (through VS Code SDK Configuration Editor)
+- Pin assignment: `include/board.h`
+- Speeds, accelerations, joystick and end stop settings: `include/defaults.h`
+- Set `DEBUG` to `true` in `include/defaults.h` to print position, speed and end stop state over serial.

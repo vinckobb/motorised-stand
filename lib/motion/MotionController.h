@@ -1,28 +1,50 @@
-#include <AccelStepper.h>
+#pragma once
 
+#include <Arduino.h>
+#include <FastAccelStepper.h>
+
+/* Velocity-mode controller for the Z axis.
+ *
+ * Steps are generated in hardware by FastAccelStepper, so step timing does not
+ * depend on how busy loop() is. Acceleration/deceleration ramps are handled by
+ * the library in steps/s^2.
+ *
+ * Call update() every MOTION_CONTROLLER_UPDATE_INTERVAL_MS with the latest
+ * joystick value and enforceLimits() on every loop iteration. */
 class MotionController
 {
 public:
-    MotionController();
+    bool begin();
 
-    void begin();
-    void update();
-
+    /* Normalised velocity request in -1..1, positive = up */
     void setVelocity(float v);
 
-    void limitTop(bool state);
-    void limitBottom(bool state);
+    void setLimits(bool top, bool bottom);
 
-    long getPosition();
-    float getVelocity();
+    /* Recomputes the speed request; call at a fixed interval */
+    void update();
+
+    /* Hard stop if moving into an active endstop; call as often as possible */
+    void enforceLimits();
+
+    void setPreciseMode(bool precise);
+    bool isPreciseMode() const;
+
+    long getPosition() const;
+    /* Current speed in steps/s, positive = up */
+    float getVelocity() const;
+    bool isMoving() const;
+
 private:
-    float applySpeedCurve(float v);
+    static float applySpeedCurve(float v);
 
-    AccelStepper stepper;
+    FastAccelStepperEngine engine;
+    FastAccelStepper *stepper = nullptr;
 
     float targetVelocity = 0.0f;
-    float currentVelocity = 0.0f;
+    int8_t commandedDirection = 0;
 
-    bool topLimit = false;
-    bool bottomLimit = false;
+    bool topLimit = true;
+    bool bottomLimit = true;
+    bool preciseMode = false;
 };
