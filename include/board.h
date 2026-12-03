@@ -1,6 +1,11 @@
 #pragma once
 
-/* Joystick */
+/* Pin assignment for an ESP32 DevKit (ESP32-WROOM-32). See docs/wiring.md.
+ *
+ * Strapping pins (0, 2, 5, 12, 15) and flash pins (6-11) are intentionally
+ * left unused. GPIO 16/17 are not available on WROVER modules (PSRAM). */
+
+/* Joystick (ADC1 only - ADC2 cannot be used together with WiFi) */
 #define PIN_JOYSTICK_X          35
 #define PIN_JOYSTICK_Y          34
 #define PIN_JOYSTICK_BUTTON     18
@@ -10,6 +15,15 @@
 #define PIN_STEPPER_DIR         25
 #define PIN_STEPPER_ENABLE      27
 
-/* Endstops */
+/* TMC2209 single-wire UART (UART2)
+ * RX connects directly to PDN_UART, TX connects to PDN_UART through 1 kOhm */
+#define PIN_DRIVER_UART_RX      16
+#define PIN_DRIVER_UART_TX      17
+
+/* Endstops (normally-closed switches to GND) */
 #define ENDSTOP_UPPER_PIN       32
 #define ENDSTOP_LOWER_PIN       33
+
+/* Reserved for the status display (I2C OLED) */
+#define PIN_I2C_SDA             21
+#define PIN_I2C_SCL             22

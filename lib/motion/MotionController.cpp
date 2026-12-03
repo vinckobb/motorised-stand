@@ -31,15 +31,80 @@ bool MotionController::begin()
     return true;
 }
 
-void MotionController::setVelocity(float v)
-{
-    targetVelocity = constrain(v, -1.0f, 1.0f);
-}
+/* --- Safety ------------------------------------------------------------- */
 
 void MotionController::setLimits(bool top, bool bottom)
 {
     topLimit = top;
     bottomLimit = bottom;
+}
+
+void MotionController::enforceLimits()
+{
+    if (stepper == nullptr || !stepper->isRunning())
+    {
+        return;
+    }
+
+    const int32_t speed = stepper->getCurrentSpeedInMilliHz();
+    const bool movingUp = speed > 0 || (speed == 0 && commandedDirection > 0);
+    const bool movingDown = speed < 0 || (speed == 0 && commandedDirection < 0);
+
+    if ((topLimit && movingUp) || (bottomLimit && movingDown))
+    {
+        /* forceStop() would still drain the command queue (~20 ms), so abort
+         * immediately. The few steps still in flight are not counted; homing
+         * re-establishes the position. */
+        stepper->forceStopAndNewPosition(stepper->getCurrentPosition());
+        commandedDirection = 0;
+#if DEBUG
+        Serial.println("MotionController: endstop hit, forced stop");
+#endif
+        return;
+    }
+
+    if (!stepper->isStopping() &&
+        ((movingUp && blockedBySoftLimit(1.0f)) || (movingDown && blockedBySoftLimit(-1.0f))))
+    {
+        stop();
+    }
+}
+
+void MotionController::setSoftLimits(long min, long max)
+{
+    softLimitsEnabled = true;
+    softLimitMin = min;
+    softLimitMax = max;
+}
+
+void MotionController::clearSoftLimits()
+{
+    softLimitsEnabled = false;
+}
+
+bool MotionController::blockedBySoftLimit(float direction) const
+{
+    if (!softLimitsEnabled || stepper == nullptr)
+    {
+        return false;
+    }
+
+    /* Position where the axis would come to rest if stopped now */
+    const long position = stepper->getCurrentPosition();
+    const long toStop = stepper->isRunning() ? (long)stepper->stepsToStop() : 0;
+
+    if (direction > 0.0f)
+    {
+        return position + toStop >= softLimitMax;
+    }
+    return position - toStop <= softLimitMin;
+}
+
+/* --- Manual control ----------------------------------------------------- */
+
+void MotionController::setVelocity(float v)
+{
+    targetVelocity = constrain(v, -1.0f, 1.0f);
 }
 
 void MotionController::setPreciseMode(bool precise)
@@ -60,7 +125,7 @@ void MotionController::update()
     }
 
     const float maxSpeed = preciseMode ? STEPPER_SPEED_PRECISE : STEPPER_SPEED_STANDARD;
-    const int32_t acceleration = preciseMode ? STEPPER_ACCELERATION_PRECISE : STEPPER_ACCELERATION_STANDARD;
+    const uint32_t acceleration = preciseMode ? STEPPER_ACCELERATION_PRECISE : STEPPER_ACCELERATION_STANDARD;
 
     float targetSpeed = applySpeedCurve(targetVelocity) * maxSpeed;
 
@@ -69,28 +134,45 @@ void MotionController::update()
         targetSpeed = 0.0f;
     }
 
-    const float currentSpeed = getVelocity();
+    if (targetSpeed != 0.0f && blockedBySoftLimit(targetSpeed))
+    {
+        targetSpeed = 0.0f;
+    }
 
     if (fabsf(targetSpeed) < STEPPER_MIN_SPEED)
     {
-        commandedDirection = 0;
-        if (stepper->isRunning() && !stepper->isStopping())
-        {
-            stepper->setAcceleration(STEPPER_DECELERATION);
-            stepper->applySpeedAcceleration();
-            stepper->stopMove();
-        }
+        stop();
         return;
     }
 
-    /* Slowing down or reversing uses the (higher) deceleration */
-    const bool reversing = (targetSpeed > 0.0f) != (currentSpeed > 0.0f) && currentSpeed != 0.0f;
-    const bool slowingDown = fabsf(targetSpeed) < fabsf(currentSpeed);
+    runAt(targetSpeed, acceleration);
+}
 
-    stepper->setSpeedInHz((uint32_t)fabsf(targetSpeed));
+/* --- Direct commands ---------------------------------------------------- */
+
+void MotionController::runAt(float speed, uint32_t acceleration)
+{
+    if (stepper == nullptr)
+    {
+        return;
+    }
+
+    if (fabsf(speed) < STEPPER_MIN_SPEED)
+    {
+        stop();
+        return;
+    }
+
+    const float currentSpeed = getVelocity();
+
+    /* Slowing down or reversing uses the (higher) deceleration */
+    const bool reversing = currentSpeed != 0.0f && (speed > 0.0f) != (currentSpeed > 0.0f);
+    const bool slowingDown = fabsf(speed) < fabsf(currentSpeed);
+
+    stepper->setSpeedInHz((uint32_t)fabsf(speed));
     stepper->setAcceleration((reversing || slowingDown) ? STEPPER_DECELERATION : acceleration);
 
-    if (targetSpeed > 0.0f)
+    if (speed > 0.0f)
     {
         commandedDirection = 1;
         stepper->runForward();
@@ -102,29 +184,69 @@ void MotionController::update()
     }
 }
 
-void MotionController::enforceLimits()
+void MotionController::moveBy(long steps, uint32_t speed, uint32_t acceleration)
 {
-    if (stepper == nullptr || !stepper->isRunning())
+    if (stepper == nullptr || steps == 0)
     {
         return;
     }
 
-    const int32_t speed = stepper->getCurrentSpeedInMilliHz();
-    const bool movingUp = speed > 0 || (speed == 0 && commandedDirection > 0);
-    const bool movingDown = speed < 0 || (speed == 0 && commandedDirection < 0);
+    commandedDirection = steps > 0 ? 1 : -1;
+    stepper->setSpeedInHz(speed);
+    stepper->setAcceleration(acceleration);
+    stepper->move(steps);
+}
 
-    if ((topLimit && movingUp) || (bottomLimit && movingDown))
+void MotionController::stop()
+{
+    commandedDirection = 0;
+
+    if (stepper == nullptr || !stepper->isRunning() || stepper->isStopping())
     {
-        /* forceStop() would still drain the command queue (~20 ms), so abort
-         * immediately. The few steps still in flight are not counted; the
-         * position will be re-established by homing anyway. */
+        return;
+    }
+
+    stepper->setAcceleration(STEPPER_DECELERATION);
+    stepper->applySpeedAcceleration();
+    stepper->stopMove();
+}
+
+void MotionController::abort()
+{
+    commandedDirection = 0;
+
+    if (stepper != nullptr && stepper->isRunning())
+    {
         stepper->forceStopAndNewPosition(stepper->getCurrentPosition());
-        commandedDirection = 0;
-#if DEBUG
-        Serial.println("MotionController: endstop hit, forced stop");
-#endif
     }
 }
+
+void MotionController::setPosition(long position)
+{
+    if (stepper != nullptr)
+    {
+        stepper->setCurrentPosition(position);
+    }
+}
+
+void MotionController::enableOutputs(bool enable)
+{
+    if (stepper == nullptr)
+    {
+        return;
+    }
+
+    if (enable)
+    {
+        stepper->enableOutputs();
+    }
+    else
+    {
+        stepper->disableOutputs();
+    }
+}
+
+/* --- State -------------------------------------------------------------- */
 
 long MotionController::getPosition() const
 {

@@ -19,8 +19,9 @@ This firmware controls a single stepper-driven Z-axis with:
 - Acceleration and deceleration ramping (in steps/s², hardware step generation)
 - Coarse / precise speed mode (short press of the joystick button)
 - End stop protection
-- Homing routine **[Not implemented yet!]**
-- Real-time position tracking (in steps, relative to power-on until homing exists)
+- Two-pass homing to an end stop, soft limits after homing
+- TMC2209 configured over UART (current, microstepping, StealthChop), fault monitoring
+- Real-time position tracking (in steps, 0 = homing switch)
 - On-device configuration via OLED interface **[Not implemented yet!]**
 
 ## Hardware Configuration
@@ -32,8 +33,10 @@ This firmware controls a single stepper-driven Z-axis with:
 ### Motor System
 
 - Stepper motor: NEMA17
-- Driver: TMC2209 (UART controlled)
+- Driver: TMC2209, configured over single-wire UART
 - Single axis (Z-axis only)
+
+See [docs/wiring.md](docs/wiring.md) for the complete wiring and a first power-up checklist.
 
 ### Inputs
 
@@ -53,7 +56,10 @@ End stops are expected to be normally-closed switches to GND. An open switch or 
 - Manual Z-axis movement via joystick
 - Adjustable speed based on joystick position
 - Configurable acceleration and deceleration (`include/defaults.h`)
-- Homing routine using end stop **[Not implemented yet!]**
+- Homing routine using end stop (long press of the joystick button)
+- Soft limits after homing (decelerates before reaching the switch)
+- Motor current, microstepping and chopper mode set over UART
+- Driver over-temperature / short-circuit detection, automatic re-configuration after a driver reset
 - Hard stop on limit trigger
 - Position tracking in steps
 - OLED status display **[Not implemented yet!]**
@@ -68,7 +74,7 @@ End stops are expected to be normally-closed switches to GND. An open switch or 
 - Speed proportional to joystick deflection
 - Movement stops when joystick returns to neutral
 - Short press of the joystick button toggles coarse / precise mode
-- Long press is reserved for homing
+- Long press starts homing
 - Joystick centre is measured at boot (do not touch the joystick while powering on)
 
 ### Limit Handling
@@ -79,20 +85,38 @@ End stops are expected to be normally-closed switches to GND. An open switch or 
 
 ### Homing
 
-- Controlled movement toward configured end stop
-- Position counter reset after homing
-- Optional soft limits enforced after homing
+- Long press of the joystick button starts homing, any press cancels it
+- Direction set by `HOMING_TOWARDS_TOP` (default: upper end stop, away from the sample)
+- Fast approach → back off → slow approach → position 0 → park `HOMING_BACKOFF_STEPS` away from the switch
+- Fails safely if the switch is not reached within `HOMING_MAX_TRAVEL_STEPS`, if the opposite end stop triggers, or if the switch does not release
+- After homing, soft limits stop the axis `SOFT_LIMIT_HOME_MARGIN_STEPS` before the switch; `SOFT_LIMIT_TRAVEL_STEPS` optionally limits the other end
+
+### Driver Faults
+
+- Driver status is read every `DRIVER_CHECK_INTERVAL_MS`
+- Over-temperature shutdown or a short circuit disables the motor and enters the fault state
+- Long press clears the fault
+- If the driver loses its configuration (motor power interrupted) it is configured again automatically
 
 ## Software Architecture
 
 The firmware is structured into modular components:
 
-### Motor Controller
+### Motion Controller (`lib/motion`)
 
-- Step generation
+- Hardware step generation (FastAccelStepper)
 - Acceleration profile
 - Position tracking
-- TMC2209 configuration
+- End stop hard stop and soft limits
+
+### Stepper Driver (`lib/driver`)
+
+- TMC2209 UART configuration (TMCStepper)
+- Status monitoring and fault detection
+
+### Homing (`lib/homing`)
+
+- Homing sequence
 
 ### Input Manager
 
@@ -113,13 +137,11 @@ The firmware is structured into modular components:
 - Status display
 - Configuration menu
 
-### System State
+### System State (`lib/system`)
 
-- Boot
-- Idle
-- Manual move
+- Manual (idle / moving)
 - Homing
-- Menu
+- Fault
 
 ## Development Environment
 
@@ -142,6 +164,7 @@ pio device monitor
 
 ## Project Configuration
 
-- Pin assignment: `include/board.h`
-- Speeds, accelerations, joystick and end stop settings: `include/defaults.h`
+- Pin assignment: `include/board.h` (wiring: [docs/wiring.md](docs/wiring.md))
+- Driver current, microstepping, speeds, homing, soft limits, joystick and end stop settings: `include/defaults.h`
+- Speeds and distances are in microsteps; `FULL_STEPS(x)` converts from full steps
 - Set `DEBUG` to `true` in `include/defaults.h` to print position, speed and end stop state over serial.

@@ -1,0 +1,40 @@
+#pragma once
+
+#include <Arduino.h>
+#include <TMCStepper.h>
+
+/* TMC2209 configuration and monitoring over single-wire UART.
+ *
+ * The driver only answers when motor power (VM) is present, so the
+ * configuration is retried until it responds. If the driver resets (e.g. motor
+ * power was interrupted) the configuration is applied again automatically.
+ * Over-temperature and short-circuit flags are reported as a fault. */
+class StepperDriver
+{
+public:
+    StepperDriver();
+
+    void begin();
+    void update();
+
+    /* Driver responded and was configured */
+    bool isReady() const;
+
+    bool hasFault() const;
+    const char *faultText() const;
+
+    /* Clears the latched fault and configures the driver again */
+    void clearFault();
+
+private:
+    bool configure();
+    void checkStatus();
+    void setFault(const char *text);
+
+    TMC2209Stepper driver;
+
+    bool ready = false;
+    bool overTempWarning = false;
+    const char *fault = nullptr;
+    unsigned long lastCheck = 0;
+};
