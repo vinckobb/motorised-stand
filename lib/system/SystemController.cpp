@@ -2,6 +2,7 @@
 #include "defaults.h"
 
 #include <climits>
+#include <string.h>
 
 SystemController::SystemController()
     : homing(motionController)
@@ -10,13 +11,21 @@ SystemController::SystemController()
 
 void SystemController::begin()
 {
+#if DISPLAY_ENABLED
+    /* Start the display first so the splash screen is visible during the
+     * joystick calibration */
+    splashUntil = millis() + DISPLAY_SPLASH_MS;
+    publishDisplay(millis());
+    display.begin();
+#endif
+
     endstops.begin();
     joystick.begin();
     driver.begin();
 
     if (!motionController.begin())
     {
-        enterFault("stepper init failed");
+        enterFault("stepper init failed", "STEPPER", "INIT FAILED");
     }
 }
 
@@ -27,12 +36,17 @@ void SystemController::update()
     /* Safety first: endstops are checked on every iteration in every state */
     endstops.update();
     motionController.setLimits(endstops.topTriggered(), endstops.bottomTriggered());
-    motionController.enforceLimits();
+    const int8_t limitHit = motionController.enforceLimits();
+    if (limitHit != 0 && state == State::Manual)
+    {
+        limitMessageTop = limitHit > 0;
+        limitMessageUntil = now + DISPLAY_LIMIT_MESSAGE_MS;
+    }
 
     driver.update();
     if (driver.hasFault() && state != State::Fault)
     {
-        enterFault(driver.faultText());
+        enterFault(driver.faultText(), driver.faultLine1(), driver.faultLine2());
     }
 
     if (now - lastJoystickUpdate >= JOYSTICK_UPDATE_INTERVAL_MS)
@@ -40,6 +54,7 @@ void SystemController::update()
         lastJoystickUpdate = now;
         joystick.update();
         handleButton(joystick.takeButtonEvent());
+        handleFlick(joystick.takeFlick());
     }
 
     switch (state)
@@ -60,6 +75,10 @@ void SystemController::update()
     case State::Fault:
         break;
     }
+
+#if DISPLAY_ENABLED
+    publishDisplay(now);
+#endif
 
 #if DEBUG
     if (now - lastStatusPrint >= DEBUG_STATUS_INTERVAL_MS)
@@ -82,12 +101,19 @@ void SystemController::handleButton(ButtonEvent event)
     case State::Manual:
         if (event == ButtonEvent::ShortPress)
         {
+            if (homingFailed)
+            {
+                /* Acknowledge the homing error message */
+                homingFailed = false;
+                break;
+            }
             motionController.setPreciseMode(!motionController.isPreciseMode());
-            Serial.printf("Mode: %s\n", motionController.isPreciseMode() ? "precise" : "standard");
+            Serial.printf("Mode: %s\n", motionController.isPreciseMode() ? "fine" : "coarse");
         }
         else
         {
             homed = false;
+            homingFailed = false;
             homing.start();
             state = State::Homing;
         }
@@ -117,6 +143,26 @@ void SystemController::handleButton(ButtonEvent event)
     }
 }
 
+void SystemController::handleFlick(int8_t flick)
+{
+    if (flick == 0 || state != State::Manual)
+    {
+        return;
+    }
+
+    if (flick > 0)
+    {
+        /* Next main screen */
+        const uint8_t next = (static_cast<uint8_t>(view) + 1) % static_cast<uint8_t>(MainView::Count);
+        view = static_cast<MainView>(next);
+    }
+    else if (view == MainView::Relative)
+    {
+        relativeZero = motionController.getPosition();
+        Serial.println("Relative zero set");
+    }
+}
+
 void SystemController::updateHoming()
 {
     const bool top = endstops.topTriggered();
@@ -132,6 +178,7 @@ void SystemController::updateHoming()
     case Homing::Result::Done:
     {
         homed = true;
+        relativeZero = motionController.getPosition();
         long travel = SOFT_LIMIT_TRAVEL_STEPS;
 #if HOMING_TOWARDS_TOP
         motionController.setSoftLimits(travel > 0 ? -travel : LONG_MIN, -(long)SOFT_LIMIT_HOME_MARGIN_STEPS);
@@ -144,20 +191,79 @@ void SystemController::updateHoming()
 
     case Homing::Result::Failed:
         homed = false;
+        homingFailed = true;
         state = State::Manual;
         return;
     }
 }
 
-void SystemController::enterFault(const char *reason)
+void SystemController::enterFault(const char *reason, const char *line1, const char *line2)
 {
     homing.cancel();
     motionController.abort();
     motionController.enableOutputs(false);
     motionController.clearSoftLimits();
     homed = false;
+    faultLine1 = line1;
+    faultLine2 = line2;
     state = State::Fault;
     Serial.printf("FAULT: %s - motor disabled, long press to clear\n", reason);
+}
+
+void SystemController::publishDisplay(unsigned long now)
+{
+    DisplayModel m;
+    /* Zero padding bytes too: the display task compares models with memcmp */
+    memset(&m, 0, sizeof(m));
+
+    m.view = view;
+    m.fine = motionController.isPreciseMode();
+    m.homed = homed;
+    m.blockedUp = !motionController.canMove(1);
+    m.blockedDown = !motionController.canMove(-1);
+    m.limitTop = limitMessageTop;
+    m.homingStep = homing.step();
+    m.position = motionController.getPosition();
+    m.relativeZero = relativeZero;
+    m.velocity = motionController.getVelocity();
+    m.line1 = "";
+    m.line2 = "";
+
+    /* Highest priority first */
+    if (state == State::Fault)
+    {
+        m.screen = Screen::Fault;
+        m.line1 = faultLine1;
+        m.line2 = faultLine2;
+    }
+    else if (state == State::Homing)
+    {
+        m.screen = Screen::Homing;
+    }
+    else if (homingFailed)
+    {
+        m.screen = Screen::HomingFailed;
+        m.line1 = homing.errorLine1();
+        m.line2 = homing.errorLine2();
+    }
+    else if ((long)(splashUntil - now) > 0)
+    {
+        m.screen = Screen::Boot;
+    }
+    else if (!driver.isReady())
+    {
+        m.screen = Screen::DriverOffline;
+    }
+    else if ((long)(limitMessageUntil - now) > 0)
+    {
+        m.screen = Screen::Limit;
+    }
+    else
+    {
+        m.screen = Screen::Main;
+    }
+
+    display.publish(m);
 }
 
 const char *SystemController::stateName(State state)
@@ -176,14 +282,15 @@ const char *SystemController::stateName(State state)
 
 void SystemController::printStatus()
 {
-    Serial.printf("state=%s homed=%d driver=%s pos=%ld speed=%.1f mode=%s top=%d bottom=%d joyY=%.2f\n",
+    Serial.printf("state=%s homed=%d driver=%s pos=%ld speed=%.1f mode=%s top=%d bottom=%d joyX=%.2f joyY=%.2f\n",
                   stateName(state),
                   homed,
                   driver.hasFault() ? "fault" : (driver.isReady() ? "ok" : "offline"),
                   motionController.getPosition(),
                   motionController.getVelocity(),
-                  motionController.isPreciseMode() ? "precise" : "standard",
+                  motionController.isPreciseMode() ? "fine" : "coarse",
                   endstops.topTriggered(),
                   endstops.bottomTriggered(),
+                  joystick.getX(),
                   joystick.getY());
 }

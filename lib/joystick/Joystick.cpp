@@ -36,6 +36,7 @@ void Joystick::update()
     y = getAxisValue(filteredY, centerY, JOYSTICK_YMIN_VALUE, JOYSTICK_YMAX_VALUE);
 
     updateButton(millis());
+    updateFlick();
 
 #if DEBUG
     Serial.printf("Joystick: X=%.2f Y=%.2f Button=%d\n", x, y, button);
@@ -62,6 +63,30 @@ ButtonEvent Joystick::takeButtonEvent()
     ButtonEvent event = pendingEvent;
     pendingEvent = ButtonEvent::None;
     return event;
+}
+
+int8_t Joystick::takeFlick()
+{
+    int8_t flick = pendingFlick;
+    pendingFlick = 0;
+    return flick;
+}
+
+void Joystick::updateFlick()
+{
+    const float fx = JOYSTICK_INVERT_X ? -x : x;
+
+    if (fabsf(fx) < JOYSTICK_FLICK_RELEASE)
+    {
+        flickArmed = true;
+        return;
+    }
+
+    if (flickArmed && fabsf(fx) > JOYSTICK_FLICK_THRESHOLD && fabsf(y) < JOYSTICK_FLICK_MAX_Y)
+    {
+        flickArmed = false;
+        pendingFlick = fx > 0.0f ? 1 : -1;
+    }
 }
 
 int Joystick::readAxis(uint8_t pin) const

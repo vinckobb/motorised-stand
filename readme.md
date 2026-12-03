@@ -22,7 +22,7 @@ This firmware controls a single stepper-driven Z-axis with:
 - Two-pass homing to an end stop, soft limits after homing
 - TMC2209 configured over UART (current, microstepping, StealthChop), fault monitoring
 - Real-time position tracking (in steps, 0 = homing switch)
-- On-device configuration via OLED interface **[Not implemented yet!]**
+- 128×64 OLED status display with three main screens and status screens
 
 ## Hardware Configuration
 
@@ -62,7 +62,7 @@ End stops are expected to be normally-closed switches to GND. An open switch or 
 - Driver over-temperature / short-circuit detection, automatic re-configuration after a driver reset
 - Hard stop on limit trigger
 - Position tracking in steps
-- OLED status display **[Not implemented yet!]**
+- OLED status display (position in mm, speed, mode, homing, limits, faults)
 - Configuration stored in ESP32 NVS **[Not implemented yet!]**
 
 ## System Behavior
@@ -75,6 +75,8 @@ End stops are expected to be normally-closed switches to GND. An open switch or 
 - Movement stops when joystick returns to neutral
 - Short press of the joystick button toggles coarse / precise mode
 - Long press starts homing
+- Flick the joystick right to switch the main screen (number → travel gauge → relative)
+- On the relative screen, flick the joystick left to set the relative zero
 - Joystick centre is measured at boot (do not touch the joystick while powering on)
 
 ### Limit Handling
@@ -131,11 +133,11 @@ The firmware is structured into modular components:
 - Debouncing
 - Safety enforcement
 
-### Display Manager
+### Display (`lib/display`)
 
-- OLED rendering
-- Status display
-- Configuration menu
+- U8g2 rendering in its own FreeRTOS task on core 0, so I²C transfers never delay the motion loop
+- Redraws only when the shown values change (max. 10 frames/s)
+- Screens: number, travel gauge, relative (main); boot, driver offline, homing, limit, fault, homing failed (status)
 
 ### System State (`lib/system`)
 
@@ -167,4 +169,5 @@ pio device monitor
 - Pin assignment: `include/board.h` (wiring: [docs/wiring.md](docs/wiring.md))
 - Driver current, microstepping, speeds, homing, soft limits, joystick and end stop settings: `include/defaults.h`
 - Speeds and distances are in microsteps; `FULL_STEPS(x)` converts from full steps
+- Millimetre display: set `MOTOR_FULL_STEPS_PER_REV` and `LEADSCREW_LEAD_MM` (default: 200 steps, T8 leadscrew with 8 mm lead) and `DISPLAY_TRAVEL_MM` for the travel gauge
 - Set `DEBUG` to `true` in `include/defaults.h` to print position, speed and end stop state over serial.

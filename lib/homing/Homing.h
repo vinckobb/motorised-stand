@@ -33,7 +33,12 @@ public:
     /* homeSwitch: the endstop used for homing, otherSwitch: the opposite one */
     Result update(bool homeSwitch, bool otherSwitch);
 
-    const char *errorText() const;
+    /* Display text for the last failure (two short lines) */
+    const char *errorLine1() const;
+    const char *errorLine2() const;
+
+    /* 1 = fast approach, 2 = back-off, 3 = slow approach / park */
+    uint8_t step() const;
 
 private:
     enum class State
@@ -48,14 +53,15 @@ private:
     };
 
     void enter(State next);
-    Result fail(const char *text);
+    Result fail(const char *line1, const char *line2);
     void startBackoff();
 
     MotionController &motion;
 
     State state = State::Idle;
     State afterRelease = State::Idle;
-    const char *error = "";
+    const char *error1 = "";
+    const char *error2 = "";
 
     long approachStart = 0;
     bool waitingForRelease = false;

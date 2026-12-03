@@ -23,8 +23,14 @@ public:
     void setLimits(bool top, bool bottom);
 
     /* Hard stop if moving into an active endstop, decelerate before soft
-     * limits. Call as often as possible. */
-    void enforceLimits();
+     * limits. Call as often as possible.
+     * Returns +1 / -1 when the axis was stopped by the upper / lower endstop
+     * in this call, 0 otherwise. */
+    int8_t enforceLimits();
+
+    /* false if motion in this direction (+1 up, -1 down) is blocked by an
+     * endstop or soft limit */
+    bool canMove(int8_t direction) const;
 
     /* Soft limits in steps (active after homing) */
     void setSoftLimits(long min, long max);

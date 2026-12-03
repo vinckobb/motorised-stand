@@ -19,7 +19,8 @@ Homing::Homing(MotionController &motion)
 
 void Homing::start()
 {
-    error = "";
+    error1 = "";
+    error2 = "";
     motion.clearSoftLimits();
     motion.abort();
     enter(State::InitialBackoff);
@@ -41,9 +42,28 @@ bool Homing::isActive() const
     return state != State::Idle;
 }
 
-const char *Homing::errorText() const
+const char *Homing::errorLine1() const
 {
-    return error;
+    return error1;
+}
+
+const char *Homing::errorLine2() const
+{
+    return error2;
+}
+
+uint8_t Homing::step() const
+{
+    switch (state)
+    {
+    case State::SlowApproach:
+    case State::Park:
+        return 3;
+    case State::WaitRelease:
+        return afterRelease == State::SlowApproach ? 2 : 1;
+    default:
+        return 1;
+    }
 }
 
 void Homing::enter(State next)
@@ -52,12 +72,13 @@ void Homing::enter(State next)
     waitingForRelease = false;
 }
 
-Homing::Result Homing::fail(const char *text)
+Homing::Result Homing::fail(const char *line1, const char *line2)
 {
     motion.abort();
-    error = text;
+    error1 = line1;
+    error2 = line2;
     state = State::Idle;
-    Serial.printf("Homing: FAILED - %s\n", text);
+    Serial.printf("Homing: FAILED - %s %s\n", line1, line2);
     return Result::Failed;
 }
 
@@ -76,7 +97,7 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
     case State::InitialBackoff:
         if (homeSwitch && otherSwitch)
         {
-            return fail("both endstops triggered (wiring?)");
+            return fail("BOTH ENDSTOPS", "TRIGGERED");
         }
         if (homeSwitch)
         {
@@ -95,7 +116,7 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
     case State::SlowApproach:
         if (otherSwitch)
         {
-            return fail("opposite endstop hit (direction inverted?)");
+            return fail("WRONG ENDSTOP HIT", "CHECK DIRECTION");
         }
         if (homeSwitch)
         {
@@ -120,7 +141,7 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
         }
         if (labs(motion.getPosition() - approachStart) > HOMING_MAX_TRAVEL_STEPS)
         {
-            return fail("endstop not reached within max travel");
+            return fail("ENDSTOP NOT FOUND", "WITHIN MAX TRAVEL");
         }
         if (!motion.isMoving())
         {
@@ -133,7 +154,7 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
     case State::WaitRelease:
         if (otherSwitch)
         {
-            return fail("opposite endstop hit during back-off");
+            return fail("WRONG ENDSTOP HIT", "DURING BACK-OFF");
         }
         if (motion.isMoving())
         {
@@ -150,7 +171,7 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
             }
             else if (millis() - releaseWaitStart > RELEASE_TIMEOUT_MS)
             {
-                return fail("endstop did not release after back-off");
+                return fail("ENDSTOP STUCK", "AFTER BACK-OFF");
             }
             return Result::Running;
         }
@@ -163,7 +184,7 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
     case State::Park:
         if (otherSwitch)
         {
-            return fail("opposite endstop hit while parking");
+            return fail("WRONG ENDSTOP HIT", "WHILE PARKING");
         }
         if (motion.isMoving())
         {

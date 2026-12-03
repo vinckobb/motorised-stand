@@ -22,6 +22,9 @@ public:
 
     bool hasFault() const;
     const char *faultText() const;
+    /* Short display text (two lines, max. 16 characters each) */
+    const char *faultLine1() const;
+    const char *faultLine2() const;
 
     /* Clears the latched fault and configures the driver again */
     void clearFault();
@@ -29,12 +32,14 @@ public:
 private:
     bool configure();
     void checkStatus();
-    void setFault(const char *text);
+    void setFault(const char *text, const char *line1, const char *line2);
 
     TMC2209Stepper driver;
 
     bool ready = false;
     bool overTempWarning = false;
     const char *fault = nullptr;
+    const char *line1 = "";
+    const char *line2 = "";
     unsigned long lastCheck = 0;
 };

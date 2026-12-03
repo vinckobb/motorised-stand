@@ -88,12 +88,19 @@ With NC wiring a pressed switch **or a broken wire** reads as triggered and
 blocks motion in that direction. The internal pull-ups are used. For longer
 cables, add a 100 nF capacitor from each input to GND close to the ESP32.
 
-## Reserved
+## Display (128×64 I²C OLED)
 
-| Function     | GPIO |
-|--------------|------|
-| I2C SDA (OLED) | 21 |
-| I2C SCL (OLED) | 22 |
+| OLED pin | Connect to | Note |
+|----------|------------|------|
+| VCC      | ESP32 3V3  | |
+| GND      | ESP32 GND  | |
+| SDA      | GPIO 21    | |
+| SCL      | GPIO 22    | |
+
+- SSD1306 (typical 0.96") is the default. For an SH1106 module (typical 1.3"),
+  set `DISPLAY_CONTROLLER_SH1106` to `true` in `include/defaults.h`.
+- The module must use I²C address 0x3C (the default on almost all modules).
+- The pull-up resistors on the module are sufficient; no extra parts needed.
 
 ## First power-up checklist
 

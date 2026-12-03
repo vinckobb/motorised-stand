@@ -120,19 +120,19 @@ void StepperDriver::checkStatus()
 
     if (status & DRV_OT)
     {
-        setFault("over-temperature shutdown");
+        setFault("over-temperature shutdown", "DRIVER", "OVERHEAT");
     }
     else if (status & (DRV_S2GA | DRV_S2GB))
     {
-        setFault("short to GND");
+        setFault("short to GND", "SHORT TO", "GROUND");
     }
     else if (status & (DRV_S2VSA | DRV_S2VSB))
     {
-        setFault("short to supply");
+        setFault("short to supply", "SHORT TO", "SUPPLY");
     }
     else if (gstat & GSTAT_DRV_ERR)
     {
-        setFault("driver error");
+        setFault("driver error", "DRIVER", "ERROR");
     }
 
     const bool warning = status & DRV_OTPW;
@@ -143,11 +143,13 @@ void StepperDriver::checkStatus()
     overTempWarning = warning;
 }
 
-void StepperDriver::setFault(const char *text)
+void StepperDriver::setFault(const char *text, const char *l1, const char *l2)
 {
     if (fault == nullptr)
     {
         fault = text;
+        line1 = l1;
+        line2 = l2;
         Serial.printf("Driver: FAULT - %s\n", text);
     }
 }
@@ -165,6 +167,16 @@ bool StepperDriver::hasFault() const
 const char *StepperDriver::faultText() const
 {
     return fault ? fault : "";
+}
+
+const char *StepperDriver::faultLine1() const
+{
+    return line1;
+}
+
+const char *StepperDriver::faultLine2() const
+{
+    return line2;
 }
 
 void StepperDriver::clearFault()

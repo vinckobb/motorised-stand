@@ -1,5 +1,7 @@
 #pragma once
 
+#define FIRMWARE_VERSION                            "0.3"
+
 #define DEBUG                                       false
 #define DEBUG_STATUS_INTERVAL_MS                    250
 
@@ -102,6 +104,39 @@
 #define SOFT_LIMIT_TRAVEL_STEPS                     0
 
 /* ---------------------------------------------------------------------------
+ * Mechanics / units (used for the display)
+ * ------------------------------------------------------------------------- */
+
+#define MOTOR_FULL_STEPS_PER_REV                    200
+/* Axis travel per motor revolution, e.g. T8 leadscrew = 8 mm */
+#define LEADSCREW_LEAD_MM                           8.0f
+#define STEPS_PER_MM                                (MOTOR_FULL_STEPS_PER_REV * STEPPER_MICROSTEPS / LEADSCREW_LEAD_MM)
+
+/* true = Z is shown in mm growing downwards (away from the upper endstop) */
+#define Z_POSITIVE_DOWN                             true
+
+/* Usable travel between the endstops, for the travel gauge (screen B) */
+#define DISPLAY_TRAVEL_MM                           40.0f
+
+/* ---------------------------------------------------------------------------
+ * Display (128x64 I2C OLED)
+ * ------------------------------------------------------------------------- */
+
+#define DISPLAY_ENABLED                             true
+/* false = SSD1306 (typical 0.96"), true = SH1106 (typical 1.3") */
+#define DISPLAY_CONTROLLER_SH1106                   false
+#define DISPLAY_I2C_CLOCK                           400000
+
+/* Maximum refresh rate. The display runs in its own task on core 0, so
+ * sending a frame (~25 ms) never delays the motion / endstop loop. */
+#define DISPLAY_REFRESH_MS                          100
+#define DISPLAY_SPLASH_MS                           1200
+#define DISPLAY_LIMIT_MESSAGE_MS                    1500
+
+/* Main screen after boot: 0 = number, 1 = travel gauge, 2 = relative */
+#define DISPLAY_DEFAULT_VIEW                        0
+
+/* ---------------------------------------------------------------------------
  * Joystick
  * ------------------------------------------------------------------------- */
 
@@ -124,6 +159,14 @@
 #define JOYSTICK_FILTER_ALPHA                       0.35f
 
 #define JOYSTICK_UPDATE_INTERVAL_MS                 10
+
+/* Sideways flick of the joystick (X axis): right = next main screen,
+ * left = set relative zero (on the relative screen) */
+#define JOYSTICK_FLICK_THRESHOLD                    0.7f
+#define JOYSTICK_FLICK_RELEASE                      0.3f
+/* Flicks are ignored while Y is deflected more than this (diagonal moves) */
+#define JOYSTICK_FLICK_MAX_Y                        0.3f
+#define JOYSTICK_INVERT_X                           false
 
 /* ---------------------------------------------------------------------------
  * Button

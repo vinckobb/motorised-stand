@@ -25,10 +25,14 @@ public:
     /* Returns the next button event (once) */
     ButtonEvent takeButtonEvent();
 
+    /* Returns the next sideways flick (once): +1 = right, -1 = left, 0 = none */
+    int8_t takeFlick();
+
 private:
     int readAxis(uint8_t pin) const;
     int calibrateAxis(uint8_t pin, int fallback) const;
     void updateButton(unsigned long now);
+    void updateFlick();
 
     static float getAxisValue(float rawValue, int center, int minValue, int maxValue);
 
@@ -48,4 +52,8 @@ private:
     unsigned long rawButtonChangedAt = 0;
     unsigned long buttonPressedAt = 0;
     ButtonEvent pendingEvent = ButtonEvent::None;
+
+    /* Flick state: armed once X has returned to centre */
+    bool flickArmed = false;
+    int8_t pendingFlick = 0;
 };

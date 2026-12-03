@@ -39,11 +39,11 @@ void MotionController::setLimits(bool top, bool bottom)
     bottomLimit = bottom;
 }
 
-void MotionController::enforceLimits()
+int8_t MotionController::enforceLimits()
 {
     if (stepper == nullptr || !stepper->isRunning())
     {
-        return;
+        return 0;
     }
 
     const int32_t speed = stepper->getCurrentSpeedInMilliHz();
@@ -60,7 +60,7 @@ void MotionController::enforceLimits()
 #if DEBUG
         Serial.println("MotionController: endstop hit, forced stop");
 #endif
-        return;
+        return (topLimit && movingUp) ? 1 : -1;
     }
 
     if (!stepper->isStopping() &&
@@ -68,6 +68,16 @@ void MotionController::enforceLimits()
     {
         stop();
     }
+    return 0;
+}
+
+bool MotionController::canMove(int8_t direction) const
+{
+    if (direction > 0)
+    {
+        return !topLimit && !blockedBySoftLimit(1.0f);
+    }
+    return !bottomLimit && !blockedBySoftLimit(-1.0f);
 }
 
 void MotionController::setSoftLimits(long min, long max)
