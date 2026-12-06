@@ -8,7 +8,10 @@
  * The driver only answers when motor power (VM) is present, so the
  * configuration is retried until it responds. If the driver resets (e.g. motor
  * power was interrupted) the configuration is applied again automatically.
- * Over-temperature and short-circuit flags are reported as a fault. */
+ * Over-temperature and short-circuit flags are reported as a fault.
+ *
+ * With DRIVER_UART_ENABLED false the driver runs standalone: it is always
+ * reported as ready and no faults are detected. */
 class StepperDriver
 {
 public:

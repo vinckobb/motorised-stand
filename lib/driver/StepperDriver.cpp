@@ -27,6 +27,14 @@ StepperDriver::StepperDriver()
 
 void StepperDriver::begin()
 {
+#if !DRIVER_UART_ENABLED
+    /* Standalone mode: nothing to configure or monitor */
+    ready = true;
+    Serial.printf("Driver: TMC2209 standalone (UART disabled, %d microsteps from MS1/MS2, current from VREF)\n",
+                  STEPPER_MICROSTEPS);
+    return;
+#endif
+
     Serial2.begin(DRIVER_UART_BAUD, SERIAL_8N1, PIN_DRIVER_UART_RX, PIN_DRIVER_UART_TX);
 
     if (!configure())
@@ -38,6 +46,10 @@ void StepperDriver::begin()
 
 void StepperDriver::update()
 {
+#if !DRIVER_UART_ENABLED
+    return;
+#endif
+
     const unsigned long now = millis();
     const unsigned long interval = ready ? DRIVER_CHECK_INTERVAL_MS : DRIVER_RETRY_INTERVAL_MS;
 
@@ -182,5 +194,7 @@ const char *StepperDriver::faultLine2() const
 void StepperDriver::clearFault()
 {
     fault = nullptr;
+#if DRIVER_UART_ENABLED
     configure();
+#endif
 }

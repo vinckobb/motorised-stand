@@ -15,12 +15,14 @@
 #define PIN_STEPPER_DIR         25
 #define PIN_STEPPER_ENABLE      27
 
-/* TMC2209 single-wire UART (UART2)
+/* TMC2209 single-wire UART (UART2), only used with DRIVER_UART_ENABLED.
  * RX connects directly to PDN_UART, TX connects to PDN_UART through 1 kOhm */
 #define PIN_DRIVER_UART_RX      16
 #define PIN_DRIVER_UART_TX      17
 
-/* Endstops (normally-closed switches to GND) */
+/* Endstops (fail-safe: HIGH = triggered). Slotted optical sensors with the
+ * phototransistor collector on the pin and the emitter on GND, or NC switches
+ * to GND. */
 #define ENDSTOP_UPPER_PIN       32
 #define ENDSTOP_LOWER_PIN       33
 

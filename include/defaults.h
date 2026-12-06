@@ -6,28 +6,44 @@
 #define DEBUG_STATUS_INTERVAL_MS                    250
 
 /* ---------------------------------------------------------------------------
- * TMC2209 driver (configured over UART)
+ * TMC2209 driver
+ *
+ * DRIVER_UART_ENABLED false (current wiring, PDN_UART not connected):
+ *   standalone mode. Motor current is set with the VREF potentiometer on the
+ *   module, microstepping by the MS1/MS2 pins (both to 3.3 V = 16) and the
+ *   chopper mode by the SPREAD pin (open/GND = StealthChop). The settings
+ *   below marked "UART only" have no effect, and driver faults (overheat,
+ *   short) are not detected.
+ *   STEPPER_MICROSTEPS must match the MS1/MS2 wiring:
+ *   GND/GND = 8, 3.3V/GND = 32, GND/3.3V = 64, 3.3V/3.3V = 16
+ *   (MS1/MS2).
+ *
+ * DRIVER_UART_ENABLED true: connect PDN_UART to GPIO 16 directly and to
+ *   GPIO 17 through 1 kOhm (see docs/wiring.md). The firmware then sets the
+ *   current, microstepping and chopper mode and monitors driver faults.
  * ------------------------------------------------------------------------- */
 
+#define DRIVER_UART_ENABLED                         false
+
 #define DRIVER_UART_BAUD                            115200
-/* Set by MS1/MS2: both to GND = address 0 */
-#define DRIVER_ADDRESS                              0
-/* Sense resistor on the driver module (most TMC2209 modules: 0.11 Ohm) */
+/* UART address = MS1 + 2 * MS2. Both MS pins to 3.3 V = address 3 */
+#define DRIVER_ADDRESS                              3
+/* UART only. Sense resistor on the driver module (most TMC2209 modules: 0.11 Ohm) */
 #define DRIVER_R_SENSE                              0.11f
 
-/* Motor RMS current in mA. Start low and increase until the axis moves the
+/* UART only. Motor RMS current in mA. Start low and increase until the axis moves the
  * load reliably; check the motor rating (typically 1.0 - 1.7 A for NEMA17). */
 #define DRIVER_RUN_CURRENT_MA                       800
-/* Hold current as a fraction of the run current (applied after standstill) */
+/* UART only. Hold current as a fraction of the run current (applied after standstill) */
 #define DRIVER_HOLD_MULTIPLIER                      0.5f
 
 /* Microsteps per full step (interpolated to 256 internally) */
 #define STEPPER_MICROSTEPS                          16
 
-/* true = StealthChop (silent, low vibration), false = SpreadCycle */
+/* UART only. true = StealthChop (silent, low vibration), false = SpreadCycle */
 #define DRIVER_STEALTHCHOP                          true
 
-/* How often the driver status is checked for faults / reset */
+/* UART only. How often the driver status is checked for faults / reset */
 #define DRIVER_CHECK_INTERVAL_MS                    500
 /* How often the driver is probed while it does not respond (e.g. no motor
  * power yet) */
@@ -178,8 +194,12 @@
 /* ---------------------------------------------------------------------------
  * Endstops
  *
- * Normally-closed switches to GND with internal pull-ups: a closed switch
- * reads LOW, a pressed switch (or a broken wire) reads HIGH and stops motion.
+ * Internal pull-ups, fail-safe wiring: HIGH = triggered.
+ * - Slotted optical sensors (e.g. TCST2103/TCST2106): LED through 100 Ohm
+ *   from 3.3 V, phototransistor emitter to GND, collector to the pin. A free
+ *   slot reads LOW; a blocked slot, a dead LED or a broken wire reads HIGH.
+ * - Normally-closed switches to GND: a closed switch reads LOW, a pressed
+ *   switch or a broken wire reads HIGH.
  * A trigger is reported immediately; release must be stable for
  * ENDSTOP_RELEASE_DEBOUNCE_MS before motion is allowed again.
  * ------------------------------------------------------------------------- */

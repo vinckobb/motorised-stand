@@ -1,120 +1,132 @@
 # Wiring
 
 Target board: ESP32 DevKit (ESP32-WROOM-32). Pin numbers are GPIO numbers and
-match `include/board.h`.
+match `include/board.h`. This document describes the current wiring, which the
+default settings in `include/defaults.h` are made for.
 
 Strapping pins (0, 2, 5, 12, 15) and flash pins (6–11) are left free on
-purpose. GPIO 16/17 do not exist on WROVER modules (they are used by PSRAM);
-use a WROOM-based board.
+purpose.
 
-## Overview
+## Power
 
 ```
-                      +------------------+
-   12-24 V PSU  ------| VM          A1/A2|---- motor coil A
-   PSU GND      ------| GND         B1/B2|---- motor coil B
-                      |                  |
-   ESP32 3V3    ------| VIO   TMC2209    |
-   ESP32 GND    ------| GND              |
-   GPIO 27      ------| EN               |
-   GPIO 26      ------| STEP             |
-   GPIO 25      ------| DIR              |
-   GND          ------| MS1              |
-   GND          ------| MS2              |
-                      |                  |
-   GPIO 16 -----------+-----------------| PDN_UART
-   GPIO 17 ---[1k]----+                  |
-                      +------------------+
+230 V AC --[12 V adapter]--+--------------------------- TMC2209 VM (100 µF at VM/GND)
+                           |
+                           +--[XL6009 module]-- +5 V --[LM1117 3.3 V]-- +3.3 V
+                                                         10 µF in / 10 µF out
 ```
 
-## Stepper driver (TMC2209)
+The +3.3 V rail supplies the ESP32 (3V3 pin), TMC2209 VIO, the joystick, the
+OLED and the optical endstops. All grounds are common.
 
-| TMC2209 pin    | Connect to                      | Note |
-|----------------|---------------------------------|------|
-| VM             | 12–24 V supply +                | 100 µF (≥ 35 V) electrolytic directly at VM/GND |
-| GND (power)    | supply GND                      | |
-| VIO / VDD      | ESP32 3V3                       | logic supply |
-| GND (logic)    | ESP32 GND                       | **all grounds must be common** |
-| EN             | GPIO 27                         | active low, driven by firmware |
-| STEP           | GPIO 26                         | |
-| DIR            | GPIO 25                         | |
-| MS1            | GND                             | UART address bit 0 → address 0 |
-| MS2            | GND                             | UART address bit 1 → address 0 |
-| PDN_UART       | GPIO 16 directly                | UART RX |
-| PDN_UART       | GPIO 17 through **1 kΩ**        | UART TX, the resistor is required |
-| SPREAD / CLK / DIAG / INDEX | not connected      | chopper mode is set over UART |
-| A1, A2 / B1, B2 | motor coils                    | find coil pairs with a multimeter (a pair has a few Ω) |
+- Check the XL6009 output with a multimeter before connecting the LM1117. The
+  common XL6009 modules are boost-only (output ≥ input); a 5 V output from
+  12 V needs a buck or buck-boost (SEPIC) version.
+- When the ESP32 is also connected over USB, its own regulator drives the same
+  3.3 V rail. This is fine for flashing and debugging.
 
-Notes:
+## Stepper driver (TMC2209, standalone)
 
-- On some modules the PDN_UART signal is not on the header by default. It is
-  either on a separate pin on top of the module or needs a solder jumper.
-  Check the module documentation (e.g. BigTreeTech TMC2209 V1.2/V1.3, FYSETC).
-- The current potentiometer (VREF) has no effect: the firmware sets the
-  current over UART (`DRIVER_RUN_CURRENT_MA`).
-- The driver only answers on UART when VM is powered. The firmware keeps
-  retrying, so the order in which ESP32 and motor power are switched on does
-  not matter.
-- Never connect or disconnect the motor while VM is powered: this destroys the
-  driver.
-- Breadboard contacts are not meant for motor current. Wire VM, GND and the
-  motor directly to the driver module (screw terminal or soldered wires) and
-  only use the breadboard for logic signals.
+| TMC2209 pin     | Connect to       | Note |
+|-----------------|------------------|------|
+| VM              | 12 V             | 100 µF electrolytic directly at VM/GND |
+| GND (power)     | 12 V GND         | |
+| VIO             | +3.3 V           | logic supply |
+| GND (logic)     | GND              | |
+| EN              | GPIO 27          | active low, driven by firmware |
+| STEP            | GPIO 26          | |
+| DIR             | GPIO 25          | |
+| MS1             | +3.3 V           | MS1 = MS2 = high → 16 microsteps |
+| MS2             | +3.3 V           | |
+| PDN_UART        | not connected    | standalone mode (`DRIVER_UART_ENABLED false`) |
+| 1A/1B, 2A/2B    | motor coils      | |
 
-## Joystick (analog, with push button)
+In standalone mode:
 
-| Joystick pin | Connect to   | Note |
-|--------------|--------------|------|
-| +5V / VCC    | ESP32 **3V3** | not 5 V: the ESP32 ADC input must stay below 3.3 V |
-| GND          | ESP32 GND    | |
-| VRx          | GPIO 35      | ADC1, input only |
-| VRy          | GPIO 34      | ADC1, input only |
-| SW           | GPIO 18      | internal pull-up, pressed = LOW |
+- **Motor current is set with the VREF potentiometer** on the module. For
+  modules with a 0.11 Ω sense resistor: I<sub>RMS</sub> ≈ 0.71 × V<sub>REF</sub>
+  (e.g. 1.1 V ≈ 0.8 A). Measure V<sub>REF</sub> between the potentiometer and
+  GND with VIO powered.
+- Microstepping comes from MS1/MS2 and must match `STEPPER_MICROSTEPS` (16).
+- StealthChop is active when SPREAD is open or at GND (module default).
+- Driver faults (overheating, short circuit) are not detected by the firmware;
+  the driver still protects itself and disables the outputs.
 
-Do not touch the joystick while powering on: its centre is measured at boot.
+Never connect or disconnect the motor while VM is powered: this destroys the
+driver.
 
-## Endstops (normally closed)
+### Optional: UART (current, fault monitoring)
 
-Use the **NC** contact of the micro switches:
+Two wires enable control over UART; MS1/MS2 stay at +3.3 V (UART address 3,
+`DRIVER_ADDRESS 3`):
 
-| Switch | Contact | Connect to |
-|--------|---------|------------|
-| upper  | COM     | GND        |
-| upper  | NC      | GPIO 32    |
-| lower  | COM     | GND        |
-| lower  | NC      | GPIO 33    |
+| TMC2209 pin | Connect to                 |
+|-------------|----------------------------|
+| PDN_UART    | GPIO 16 directly (RX)      |
+| PDN_UART    | GPIO 17 through **1 kΩ** (TX) |
 
-With NC wiring a pressed switch **or a broken wire** reads as triggered and
-blocks motion in that direction. The internal pull-ups are used. For longer
-cables, add a 100 nF capacitor from each input to GND close to the ESP32.
+Then set `DRIVER_UART_ENABLED` to `true`. The firmware sets the current
+(`DRIVER_RUN_CURRENT_MA`, the potentiometer no longer has an effect),
+microstepping and chopper mode, and shows driver faults on the display. On some
+modules PDN_UART is not on the header by default (separate pin or solder
+jumper).
+
+## Joystick
+
+| Joystick pin | Connect to | Note |
+|--------------|------------|------|
+| +3.3 V       | +3.3 V     | not 5 V: ADC inputs must stay below 3.3 V |
+| GND          | GND        | |
+| VRx          | GPIO 34    | motion axis (up/down) |
+| VRy          | GPIO 35    | screen switching / relative zero (flick left/right) |
+| SW           | GPIO 18    | internal pull-up, pressed = LOW |
+
+The firmware assigns functions by GPIO, not by the joystick label: GPIO 34 is
+the motion axis. Mount the joystick so that this axis points up/down. Do not
+touch the joystick while powering on: its centre is measured at boot.
+
+## Endstops (slotted optical sensors)
+
+| Sensor             | Position | Pin           | Connect to |
+|--------------------|----------|---------------|------------|
+| TCST2106           | upper    | LED anode     | +3.3 V through 100 Ω |
+|                    |          | LED cathode   | GND |
+|                    |          | emitter       | GND |
+|                    |          | collector     | GPIO 32 |
+| TCST2103           | lower    | LED anode     | +3.3 V through 100 Ω |
+|                    |          | LED cathode   | GND |
+|                    |          | emitter       | GND |
+|                    |          | collector     | GPIO 33 |
+
+The internal pull-ups are used. A free slot reads LOW; a blocked slot reads
+HIGH (triggered). This is fail-safe: a dead LED or a broken wire also reads
+as triggered and blocks motion in that direction.
+
+Normally-closed micro switches (COM to GND, NC to the GPIO) work without any
+firmware change.
 
 ## Display (128×64 I²C OLED)
 
 | OLED pin | Connect to | Note |
 |----------|------------|------|
-| VCC      | ESP32 3V3  | |
-| GND      | ESP32 GND  | |
+| VCC      | +3.3 V     | |
+| GND      | GND        | |
 | SDA      | GPIO 21    | |
 | SCL      | GPIO 22    | |
 
 - SSD1306 (typical 0.96") is the default. For an SH1106 module (typical 1.3"),
   set `DISPLAY_CONTROLLER_SH1106` to `true` in `include/defaults.h`.
 - The module must use I²C address 0x3C (the default on almost all modules).
-- The pull-up resistors on the module are sufficient; no extra parts needed.
 
 ## First power-up checklist
 
-1. Set the current in `include/defaults.h` (`DRIVER_RUN_CURRENT_MA`) to a
-   safe value for your motor, and set `DEBUG` to `true`.
-2. Flash with motor power **off** and open the serial monitor. Expected:
-   `Driver: TMC2209 not responding ..., retrying`.
-3. Switch motor power on. Expected:
-   `Driver: TMC2209 configured (800 mA, 16 microsteps, StealthChop)`.
-   If it does not appear, check the PDN_UART wiring, the 1 kΩ resistor, and
-   MS1/MS2 to GND.
-4. Press each endstop by hand and check `top=` / `bottom=` in the status line.
-   Both must read `0` when released.
-5. Move the joystick slightly up. The axis must move up. If it moves down,
+1. Set V<sub>REF</sub> on the driver to a safe value for your motor (start
+   around 0.7 V ≈ 0.5 A) and set `DEBUG` to `true` in `include/defaults.h`.
+2. Flash and open the serial monitor. Expected:
+   `Driver: TMC2209 standalone (UART disabled, 16 microsteps from MS1/MS2, current from VREF)`.
+3. Block each endstop slot by hand and check `top=` / `bottom=` in the status
+   line. Both must read `0` when the slot is free.
+4. Move the joystick slightly up. The axis must move up. If it moves down,
    set `STEPPER_INVERT_DIRECTION` to `true`.
-6. Long-press the joystick button to home. Any press cancels homing.
-7. Increase the current only as much as needed to move the load reliably.
+5. Long-press the joystick button to home. Any press cancels homing.
+6. Increase V<sub>REF</sub> only as much as needed to move the load reliably.

@@ -20,7 +20,7 @@ This firmware controls a single stepper-driven Z-axis with:
 - Coarse / precise speed mode (short press of the joystick button)
 - End stop protection
 - Two-pass homing to an end stop, soft limits after homing
-- TMC2209 configured over UART (current, microstepping, StealthChop), fault monitoring
+- TMC2209 in standalone mode (current from VREF pot, 16 microsteps from MS1/MS2); optional UART mode with current control and fault monitoring (`DRIVER_UART_ENABLED`)
 - Real-time position tracking (in steps, 0 = homing switch)
 - 128×64 OLED status display with three main screens and status screens
 
@@ -33,7 +33,7 @@ This firmware controls a single stepper-driven Z-axis with:
 ### Motor System
 
 - Stepper motor: NEMA17
-- Driver: TMC2209, configured over single-wire UART
+- Driver: TMC2209, standalone (optionally configured over single-wire UART)
 - Single axis (Z-axis only)
 
 See [docs/wiring.md](docs/wiring.md) for the complete wiring and a first power-up checklist.
@@ -44,7 +44,7 @@ See [docs/wiring.md](docs/wiring.md) for the complete wiring and a first power-u
 - Top end stop
 - Bottom end stop
 
-End stops are expected to be normally-closed switches to GND. An open switch or a broken wire reads as "triggered" and blocks motion.
+End stops are slotted optical sensors (TCST2103/TCST2106, phototransistor to GND) or normally-closed switches to GND. A blocked slot, an open switch or a broken wire reads as "triggered" and blocks motion.
 
 ### Display
 
@@ -58,8 +58,7 @@ End stops are expected to be normally-closed switches to GND. An open switch or 
 - Configurable acceleration and deceleration (`include/defaults.h`)
 - Homing routine using end stop (long press of the joystick button)
 - Soft limits after homing (decelerates before reaching the switch)
-- Motor current, microstepping and chopper mode set over UART
-- Driver over-temperature / short-circuit detection, automatic re-configuration after a driver reset
+- With UART enabled: motor current, microstepping and chopper mode set by firmware, driver over-temperature / short-circuit detection, automatic re-configuration after a driver reset
 - Hard stop on limit trigger
 - Position tracking in steps
 - OLED status display (position in mm, speed, mode, homing, limits, faults)
