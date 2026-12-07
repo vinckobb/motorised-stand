@@ -4,7 +4,7 @@
 
 Firmware for an ESP32-based motorised Z-axis controller using a NEMA17 stepper motor driven by a TMC2209 driver.
 
-The system provides precise manual control of a single Z-axis using a joystick, limit switches, and a 128×64 I2C OLED display.
+The system provides precise manual control of a single Z-axis using a joystick, limit switches, and the 128×64 ST7920 LCD of an Ender 3 printer display (EXP3).
 
 Built with PlatformIO (pioarduino platform, Arduino framework). Step pulses are generated in hardware by [FastAccelStepper](https://github.com/gin66/FastAccelStepper), so motion stays smooth regardless of what the main loop is doing.
 
@@ -22,7 +22,7 @@ This firmware controls a single stepper-driven Z-axis with:
 - Two-pass homing to an end stop, soft limits after homing
 - TMC2209 in standalone mode (current from VREF pot, 16 microsteps from MS1/MS2); optional UART mode with current control and fault monitoring (`DRIVER_UART_ENABLED`)
 - Real-time position tracking (in steps, 0 = homing switch)
-- 128×64 OLED status display with three main screens and status screens
+- 128×64 LCD status display (Ender 3 display) with three main screens and status screens
 
 ## Hardware Configuration
 
@@ -48,8 +48,8 @@ End stops are slotted optical sensors (TCST2103/TCST2106, phototransistor to GND
 
 ### Display
 
-- 128×64 OLED
-- I2C interface
+- Ender 3 / 3 Pro display (ST7920 128×64 LCD, encoder, buzzer) on EXP3
+- SPI (hardware SPI on GPIO 21/22/23), test firmware: `pio run -e lcd_test -t upload`
 
 ## Features
 
@@ -61,7 +61,7 @@ End stops are slotted optical sensors (TCST2103/TCST2106, phototransistor to GND
 - With UART enabled: motor current, microstepping and chopper mode set by firmware, driver over-temperature / short-circuit detection, automatic re-configuration after a driver reset
 - Hard stop on limit trigger
 - Position tracking in steps
-- OLED status display (position in mm, speed, mode, homing, limits, faults)
+- LCD status display (position in mm, speed, mode, homing, limits, faults)
 - Configuration stored in ESP32 NVS **[Not implemented yet!]**
 
 ## System Behavior
@@ -134,7 +134,7 @@ The firmware is structured into modular components:
 
 ### Display (`lib/display`)
 
-- U8g2 rendering in its own FreeRTOS task on core 0, so I²C transfers never delay the motion loop
+- U8g2 rendering in its own FreeRTOS task on core 0, so SPI transfers never delay the motion loop
 - Redraws only when the shown values change (max. 10 frames/s)
 - Screens: number, travel gauge, relative (main); boot, driver offline, homing, limit, fault, homing failed (status)
 

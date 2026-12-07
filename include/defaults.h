@@ -135,16 +135,16 @@
 #define DISPLAY_TRAVEL_MM                           40.0f
 
 /* ---------------------------------------------------------------------------
- * Display (128x64 I2C OLED)
+ * Display (Ender 3 display, ST7920 128x64 LCD over SPI)
  * ------------------------------------------------------------------------- */
 
 #define DISPLAY_ENABLED                             true
-/* false = SSD1306 (typical 0.96"), true = SH1106 (typical 1.3") */
-#define DISPLAY_CONTROLLER_SH1106                   false
-#define DISPLAY_I2C_CLOCK                           400000
+/* ST7920 serial clock. 1 MHz is the U8g2 default for this controller; lower
+ * it (e.g. 500000) if the picture shows random pixels with long wires. */
+#define DISPLAY_SPI_CLOCK                           1000000
 
 /* Maximum refresh rate. The display runs in its own task on core 0, so
- * sending a frame (~25 ms) never delays the motion / endstop loop. */
+ * sending a frame (~30 ms) never delays the motion / endstop loop. */
 #define DISPLAY_REFRESH_MS                          100
 #define DISPLAY_SPLASH_MS                           1200
 #define DISPLAY_LIMIT_MESSAGE_MS                    1500

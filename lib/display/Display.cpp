@@ -2,7 +2,7 @@
 #include "BigDigits.h"
 #include "board.h"
 
-#include <Wire.h>
+#include <SPI.h>
 #include <string.h>
 
 namespace
@@ -67,14 +67,19 @@ constexpr int rowsOf(const char *const (&)[N])
 } // namespace
 
 Display::Display()
-    : u8g2(U8G2_R0, U8X8_PIN_NONE)
+    : u8g2(U8G2_R0, PIN_LCD_CS, U8X8_PIN_NONE)
 {
 }
 
 void Display::begin()
 {
     startedAt = millis();
-    /* Display init (I2C) also happens in the task so a missing display can
+
+    /* The buzzer on the display board is not used yet: keep it silent */
+    pinMode(PIN_BUZZER, OUTPUT);
+    digitalWrite(PIN_BUZZER, LOW);
+
+    /* Display init (SPI) also happens in the task so a missing display can
      * never delay startup */
     xTaskCreatePinnedToCore(taskEntry, "display", 4096, this, 1, nullptr, 0);
 }
@@ -94,8 +99,11 @@ void Display::taskEntry(void *arg)
 
 void Display::task()
 {
-    Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
-    u8g2.setBusClock(DISPLAY_I2C_CLOCK);
+    /* Start the SPI bus on our pins before U8g2 does: its own SPI.begin()
+     * would claim the default MISO pin (GPIO 19, the buzzer). The ST7920 has
+     * no data output, so no MISO is needed. */
+    SPI.begin(PIN_LCD_SCK, -1, PIN_LCD_MOSI, -1);
+    u8g2.setBusClock(DISPLAY_SPI_CLOCK);
     u8g2.begin();
     u8g2.setFontMode(1); /* transparent text, needed for inverted text */
     u8g2.setFontPosBaseline();

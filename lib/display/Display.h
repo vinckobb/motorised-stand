@@ -7,9 +7,9 @@
 
 #include "DisplayModel.h"
 
-/* 128x64 I2C OLED status display.
+/* 128x64 status display: ST7920 LCD of the Ender 3 display (EXP3), SPI.
  *
- * Rendering and the I2C transfer run in a separate FreeRTOS task on core 0,
+ * Rendering and the SPI transfer run in a separate FreeRTOS task on core 0,
  * so the main loop (endstops, motion) is never blocked by the display.
  * The main loop only copies a DisplayModel with publish(). */
 class Display
@@ -59,11 +59,7 @@ private:
     static float zMm(int32_t steps);
     static void formatMm(char *buf, size_t len, float mm, bool withSign);
 
-#if DISPLAY_CONTROLLER_SH1106
-    U8G2_SH1106_128X64_NONAME_F_HW_I2C u8g2;
-#else
-    U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2;
-#endif
+    U8G2_ST7920_128X64_F_HW_SPI u8g2;
 
     portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
     DisplayModel shared{};

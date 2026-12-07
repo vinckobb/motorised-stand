@@ -16,8 +16,8 @@ purpose.
                                                          10 µF in / 10 µF out
 ```
 
-The +3.3 V rail supplies the ESP32 (3V3 pin), TMC2209 VIO, the joystick, the
-OLED and the optical endstops. All grounds are common.
+The +3.3 V rail supplies the ESP32 (3V3 pin), TMC2209 VIO, the joystick and the
+optical endstops. The display runs from +5 V. All grounds are common.
 
 - Check the XL6009 output with a multimeter before connecting the LM1117. The
   common XL6009 modules are boost-only (output ≥ input); a 5 V output from
@@ -105,18 +105,49 @@ as triggered and blocks motion in that direction.
 Normally-closed micro switches (COM to GND, NC to the GPIO) work without any
 firmware change.
 
-## Display (128×64 I²C OLED)
+## Display (Ender 3 / 3 Pro display, EXP3)
 
-| OLED pin | Connect to | Note |
-|----------|------------|------|
-| VCC      | +3.3 V     | |
-| GND      | GND        | |
-| SDA      | GPIO 21    | |
-| SCL      | GPIO 22    | |
+The stock Ender 3 / 3 Pro display (board ENH12864Z-1: ST7920 128×64 LCD,
+rotary encoder with push button, buzzer) is connected with the printer's
+10-wire cable to the **EXP3** connector. EXP1 and EXP2 are not used.
 
-- SSD1306 (typical 0.96") is the default. For an SH1106 module (typical 1.3"),
-  set `DISPLAY_CONTROLLER_SH1106` to `true` in `include/defaults.h`.
-- The module must use I²C address 0x3C (the default on almost all modules).
+| EXP3 pin | Signal          | Connect to | Note |
+|----------|-----------------|------------|------|
+| 1        | GND             | GND        | |
+| 2        | +5 V            | +5 V (XL6009 output) | the ST7920 needs 5 V, not 3.3 V |
+| 3        | LCD MOSI (expected) | GPIO 21 | order of pins 3/4/5 not verified yet: run the `lcd_test` firmware |
+| 4        | LCD CS (expected)   | GPIO 22 | active high |
+| 5        | LCD SCK (expected)  | GPIO 23 | |
+| 6        | encoder A       | GPIO 16    | internal pull-up |
+| 7        | –               | –          | not connected |
+| 8        | encoder B       | GPIO 17    | internal pull-up |
+| 9        | encoder button  | GPIO 5     | internal pull-up, pressed = LOW |
+| 10       | buzzer          | GPIO 19    | drives transistor Q1 on the display board |
+
+- Before connecting, check with a multimeter (display unpowered) that EXP3
+  pins 6, 8 and 9 have no pull-up to +5 V (no ~10 kΩ to pin 2). A pull-up to
+  5 V would put 5 V on the ESP32 inputs.
+- The ST7920 runs at 5 V and the ESP32 drives it with 3.3 V. This usually
+  works (the board has 330 Ω series resistors on the lines), but is below the
+  ST7920's input-high level. If the picture is unreliable, put a 74AHCT125
+  (3.3 V in, 5 V out) in the SCK, MOSI and CS lines.
+- GPIO 16/17 are taken by the encoder, so the optional TMC2209 UART needs
+  other pins while this display is connected.
+
+### Display test firmware
+
+```bash
+pio run -e lcd_test -t upload
+```
+
+The test tries the six possible orders of SCK / MOSI / CS on EXP3 pins 3–5,
+3 s each. When the display shows a picture, press the encoder button: the
+order is stored and shown (`EXP3 3:… 4:… 5:…`, also on the serial monitor).
+If it differs from the table above, swap the wires so the main firmware
+works. The function test then shows the encoder (count and dial), the encoder
+button (beeps), the joystick, the joystick button (switches test patterns) and
+the endstops. Hold the encoder button for 2 s to search again. The motor
+driver stays disabled during the test.
 
 ## First power-up checklist
 
