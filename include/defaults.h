@@ -139,12 +139,15 @@
  * ------------------------------------------------------------------------- */
 
 #define DISPLAY_ENABLED                             true
-/* ST7920 serial clock. 1 MHz is the U8g2 default for this controller; lower
- * it (e.g. 500000) if the picture shows random pixels with long wires. */
-#define DISPLAY_SPI_CLOCK                           1000000
+/* ST7920 serial clock. The ESP32 hardware SPI sends the bytes back to back,
+ * and the ST7920 needs ~72 us to store each byte (16 clocks): above ~200 kHz
+ * bytes get lost and the picture scatters or shifts. A full frame takes
+ * ~90 ms at 200 kHz; the display has its own task, so motion is not slowed.
+ * The lcd_test firmware can try other values at run time. */
+#define DISPLAY_SPI_CLOCK                           200000
 
 /* Maximum refresh rate. The display runs in its own task on core 0, so
- * sending a frame (~30 ms) never delays the motion / endstop loop. */
+ * sending a frame (~90 ms) never delays the motion / endstop loop. */
 #define DISPLAY_REFRESH_MS                          100
 #define DISPLAY_SPLASH_MS                           1200
 #define DISPLAY_LIMIT_MESSAGE_MS                    1500

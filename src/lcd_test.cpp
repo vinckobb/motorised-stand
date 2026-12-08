@@ -9,6 +9,9 @@
  *    button): the assignment is stored in NVS and the function test starts.
  * 2. Function test: encoder count and dial, encoder button (beeps), joystick,
  *    joystick button (switches through test patterns), endstops.
+ * 3. SPI clock page (last page of the joystick button cycle): the encoder
+ *    changes the ST7920 clock at run time. Too fast a clock shows up as
+ *    scattered or shifted pixels. The chosen clock is stored in NVS.
  *    Hold the encoder button for 2 s (or send 'r' over serial) to forget the
  *    stored assignment and start the pin search again.
  *
@@ -61,7 +64,14 @@ enum class Phase
 Phase phase = Phase::Search;
 int mapping = 0;
 unsigned long phaseSince = 0;
-int pattern = 0; /* 0 = function screen, 1..3 = test patterns */
+int pattern = 0; /* 0 = function screen, 1..3 = test patterns, 4 = SPI clock */
+constexpr int PATTERN_COUNT = 5;
+constexpr int PATTERN_CLOCK = 4;
+
+const uint32_t CLOCKS[] = {50000, 100000, 150000, 200000, 300000, 400000, 600000, 800000, 1000000, 1500000};
+constexpr int CLOCK_COUNT = sizeof(CLOCKS) / sizeof(CLOCKS[0]);
+uint32_t spiClock = DISPLAY_SPI_CLOCK;
+unsigned long lastSendUs = 0;
 
 /* --- Encoder (quadrature, decoded in an interrupt) ---------------------- */
 
@@ -158,7 +168,7 @@ void attachLcd(int index)
      * default MISO pin (GPIO 19, the buzzer). */
     SPI.begin(LINE_GPIO[m.sck], -1, LINE_GPIO[m.mosi], -1);
     lcd = new U8G2_ST7920_128X64_F_HW_SPI(U8G2_R0, LINE_GPIO[m.cs], U8X8_PIN_NONE);
-    lcd->setBusClock(DISPLAY_SPI_CLOCK);
+    lcd->setBusClock(spiClock);
     lcd->begin();
     lcd->setFontMode(1);
     lcd->setFontPosBaseline();
@@ -166,6 +176,29 @@ void attachLcd(int index)
     Serial.printf("[%d/%d] EXP3 pin3=%s pin4=%s pin5=%s | SCK=GPIO%u MOSI=GPIO%u CS=GPIO%u\n",
                   index + 1, MAPPING_COUNT, roleOf(m, 0), roleOf(m, 1), roleOf(m, 2),
                   LINE_GPIO[m.sck], LINE_GPIO[m.mosi], LINE_GPIO[m.cs]);
+}
+
+void send()
+{
+    const unsigned long t = micros();
+    lcd->sendBuffer();
+    lastSendUs = micros() - t;
+}
+
+int clockIndex()
+{
+    for (int i = 0; i < CLOCK_COUNT; i++)
+        if (CLOCKS[i] >= spiClock)
+            return i;
+    return CLOCK_COUNT - 1;
+}
+
+void setClock(uint32_t hz)
+{
+    spiClock = hz;
+    lcd->setBusClock(hz);
+    prefs.putUInt("clk", hz);
+    Serial.printf("SPI clock %lu Hz\n", (unsigned long)hz);
 }
 
 void drawMappingLine(int y)
@@ -207,7 +240,7 @@ void drawSearch(unsigned long now)
     lcd->drawFrame(117, 14, 8, 48);
     lcd->drawBox(118, 15 + 46 - h, 6, h);
 
-    lcd->sendBuffer();
+    send();
 }
 
 void drawCheckbox(int x, int y, bool on)
@@ -271,7 +304,7 @@ void drawFunction(unsigned long now)
     lcd->drawStr(1, 57, buf);
 
     drawMappingLine(63);
-    lcd->sendBuffer();
+    send();
 }
 
 void drawPattern(int p)
@@ -298,7 +331,36 @@ void drawPattern(int p)
         lcd->drawStr(37, 36, "128 x 64");
         break;
     }
-    lcd->sendBuffer();
+    send();
+}
+
+/* SPI clock page: fine detail everywhere, so lost or shifted bytes show */
+void drawClockPage()
+{
+    char buf[32];
+    lcd->clearBuffer();
+    for (int y = 0; y < 64; y++)
+        for (int x = (y & 1); x < 128; x += 2)
+            if (x < 20 || x > 107)
+                lcd->drawPixel(x, y);
+    for (int x = 20; x < 108; x += 4)
+        lcd->drawVLine(x, 0, 8);
+    for (int x = 20; x < 108; x += 4)
+        lcd->drawVLine(x, 56, 8);
+
+    lcd->setFont(FONT_TEXT);
+    lcd->drawStr(26, 19, "SPI TAKT");
+    lcd->setFont(FONT_BIG);
+    if (spiClock >= 1000000)
+        snprintf(buf, sizeof(buf), "%lu.%lu", (unsigned long)(spiClock / 1000000), (unsigned long)(spiClock % 1000000 / 100000));
+    else
+        snprintf(buf, sizeof(buf), "%lu", (unsigned long)(spiClock / 1000));
+    const int w = lcd->drawStr(26, 41, buf);
+    lcd->setFont(FONT_SMALL);
+    lcd->drawStr(26 + w + 3, 41, spiClock >= 1000000 ? "MHz" : "kHz");
+    snprintf(buf, sizeof(buf), "snimok %lu ms", lastSendUs / 1000);
+    lcd->drawStr(26, 52, buf);
+    send();
 }
 
 /* --- Phases -------------------------------------------------------------- */
@@ -363,6 +425,8 @@ void setup()
     beep(80);
 
     prefs.begin("lcdtest", false);
+    spiClock = prefs.getUInt("clk", DISPLAY_SPI_CLOCK);
+    Serial.printf("SPI clock %lu Hz (change it on the last test page)\n", (unsigned long)spiClock);
     const int stored = prefs.getInt("map", -1);
     const unsigned long now = millis();
     if (stored >= 0 && stored < MAPPING_COUNT)
@@ -428,7 +492,7 @@ void loop()
         }
         if (joystickButton.fell)
         {
-            pattern = (pattern + 1) % 4;
+            pattern = (pattern + 1) % PATTERN_COUNT;
             Serial.printf("Pattern %d\n", pattern);
         }
 
@@ -438,6 +502,11 @@ void loop()
         const int32_t detent = raw / ENCODER_COUNTS_PER_DETENT;
         if (detent != lastDetent)
         {
+            if (pattern == PATTERN_CLOCK)
+            {
+                const int i = constrain(clockIndex() + (detent > lastDetent ? 1 : -1), 0, CLOCK_COUNT - 1);
+                setClock(CLOCKS[i]);
+            }
             Serial.printf("Encoder raw=%ld detent=%ld\n", (long)raw, (long)detent);
             lastDetent = detent;
         }
@@ -450,6 +519,8 @@ void loop()
             drawSearch(now);
         else if (pattern == 0)
             drawFunction(now);
+        else if (pattern == PATTERN_CLOCK)
+            drawClockPage();
         else
             drawPattern(pattern);
     }

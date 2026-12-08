@@ -149,6 +149,14 @@ button (beeps), the joystick, the joystick button (switches test patterns) and
 the endstops. Hold the encoder button for 2 s to search again. The motor
 driver stays disabled during the test.
 
+The last page of the joystick-button cycle is **SPI TAKT**: the encoder
+changes the ST7920 clock at run time (stored in NVS). A scattered or shifting
+picture means bytes are lost: lower the clock until the fine pattern at the
+edges is clean, then put the value into `DISPLAY_SPI_CLOCK` in
+`include/defaults.h` (default 200 kHz). If even low clocks are not clean, the
+problem is the signal: shorter cable, a good GND, or a 74AHCT125 level
+shifter.
+
 ## First power-up checklist
 
 1. Set V<sub>REF</sub> on the driver to a safe value for your motor (start
