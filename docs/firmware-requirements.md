@@ -84,3 +84,14 @@ It may be added later as a backup when the driver UART is enabled.
 - No "disable when idle" option: the T8 leadscrew is not self-locking, so the
   motor always stays energised (hold current).
 - The UART address is shown in Diagnostics only.
+
+## System and diagnostics
+
+- System actions: export settings (dump all values to the serial port as a
+  backup), discard changes, restart, factory reset. Settings are saved from
+  the Save tile in Settings only.
+- Factory reset erases everything in NVS after a confirmation, including the
+  stored positions P1-P6, the last position and the travel speed slider.
+- **(new)** Backlash measurement wizard in Diagnostics: compensation off,
+  move 0.5 mm down, user steps up by 5 µm until the image moves, the travelled
+  distance is the backlash; "Save" writes it to Mechanics.
