@@ -34,26 +34,28 @@ Required changes:
    task), so the reaction time does not depend on the main loop and the
    display UART traffic. Keep the polled check as a second line of defence.
 
-## Collision protection (objective hitting an object)
+## Collision protection (future, not in the current scope)
 
-Under evaluation, see the options below. Endstops do not protect the objective
-from the sample; something between the endstops does.
+Decided to postpone. Goal: stop the motor when the objective hits an object
+between the endstops (the lower endstop already limits the travel, so a
+user-set lower Z limit is not needed).
 
-| Option | Protects | Cost | Notes |
-|---|---|---|---|
-| A. Lower Z limit set by the user | Always, if set correctly | Firmware only | Like the focus stop on a microscope: "do not go below this Z". Needs a valid zero. Does not help with an unexpected object. |
-| B. Breakaway objective mount with a switch | Any speed, any cause | Small mechanical part + switch | The camera/objective sits on a spring-loaded or magnetic mount; a collision lifts it and opens a switch. Wired fail-safe like the endstops to a free input; handled exactly like the lower endstop. |
-| C. TMC2209 StallGuard (sensorless) | Only at higher speeds, and only after a large force | Needs the optional driver UART + DIAG pin | See the limits below. Useful as a backup for coarse moves, not as the main protection. |
+Preferred solution: a breakaway camera mount.
 
-StallGuard limits on this axis:
+- The camera/objective holder sits on the Z carriage on a kinematic mount
+  (three balls in V-grooves) and is held down by its weight plus 2-3 magnets
+  (preload a few newtons above the camera weight).
+- A collision lifts the holder off the mount; it needs 3-5 mm of free lift.
+  The kinematic mount returns it to the same position afterwards.
+- An optical slot sensor (same type as the endstops) with a flag on the holder
+  detects the lift. Fail-safe wiring: seated = LOW, lifted / broken = HIGH.
+  Own GPIO, not in series with the lower endstop.
+- Firmware: stop at once (interrupt), cancel the move, block motion down,
+  allow motion up, show a "COLLISION" popup with "move up 2 mm"; unblock when
+  the holder is seated again. The zero stays valid (the motor lost no steps).
+  Show the sensor state in Diagnostics.
 
-- StallGuard needs back-EMF, so it does not work at low speeds. At the fine
-  speed (0.8 mm/s = 0.1 rev/s) it detects nothing; the coarse speed (5 mm/s =
-  0.6 rev/s) is borderline and needs tuning (`SGTHRS`, `TCOOLTHRS`).
-- The T8 leadscrew turns the motor torque into a large axial force (several
-  tens of newtons at 800 mA, i.e. several kilograms). The motor stalls only
-  after that force is reached, which is far more than an objective lens or a
-  sample can take.
-
-Recommendation: A (cheap, firmware only) plus B (reliable). C only optionally,
-when the driver UART is enabled.
+TMC2209 StallGuard was rejected as the main protection: it detects nothing at
+the fine speed (0.8 mm/s = 0.1 rev/s), is borderline at 5 mm/s, and the T8
+leadscrew lets the motor push with several tens of newtons before it stalls.
+It may be added later as a backup when the driver UART is enabled.
