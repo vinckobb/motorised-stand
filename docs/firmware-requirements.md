@@ -70,3 +70,17 @@ It may be added later as a backup when the driver UART is enabled.
   attachment change. The "travel speed %" slider on the Move and keypad
   screens scales it.
 - **(new)** The slider value is stored in NVS and restored after power-on.
+
+## Display settings
+
+- Position is always shown in mm with 3 decimals; no unit or precision
+  setting.
+- The display always starts on the Home screen.
+- Settings: language SK/EN, brightness, key sound, dim after (0 = never),
+  beep at limit, dimmed brightness. A touch on a dimmed display only wakes it.
+
+## Driver settings
+
+- No "disable when idle" option: the T8 leadscrew is not self-locking, so the
+  motor always stays energised (hold current).
+- The UART address is shown in Diagnostics only.
