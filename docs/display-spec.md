@@ -56,7 +56,7 @@ selected language is stored in NVS; all page switches add the offset.
 
 | Page | Screen | Canvas artboard |
 |---|---|---|
-| 0 | Start-up (logo, firmware version, "homing…" if enabled) | – (to design) |
+| 0 | Start-up (logo, firmware version, "homing…" if enabled) | Start |
 | 1 | Home | Main |
 | 2 | Move | Pohyb |
 | 3 | Positions | Pozicie |
@@ -71,9 +71,9 @@ selected language is stored in NVS; all page switches add the offset.
 | 12 | Settings › System | System |
 | 13 | Keypad – GO TO | Klavesnica |
 | 14 | Move – while moving (STOP instead of GO TO) | PohybStop |
-| 15 | Positions – while moving (STOP over the top row) | – (to design) |
+| 15 | Positions – while moving (STOP over the top row) | PozicieStop |
 | 16 | Keypad – save to slot | KlavesnicaUloz |
-| 17 | Keypad – setting value (name, unit, range) | – (to design) |
+| 17 | Keypad – setting value (name, unit, range, default) | KlavesnicaNast |
 | 20 | Pop-up: homing in progress | PopHoming |
 | 21 | Pop-up: limit switch | PopLimit |
 | 22 | Pop-up: driver fault | PopChyba |
@@ -132,6 +132,8 @@ homed icon = bit0 of 0x1007, mode chip = 0x1008, UART chip = bit1.
 | 0x1208 | text 32 B | allowed range, e.g. `1.000 – 39.000` |
 | 0x1218 | text 32 B | setting name (page 17) |
 | 0x1228 | text 8 B | unit (page 17) |
+| 0x122C | text 32 B | settings path, e.g. `Nastavenia › Pohyb` (page 17) |
+| 0x123C | text 8 B | default value, e.g. `5.00` (page 17, "default" button) |
 
 The keypad entry is limited to 9 characters and to the decimals of the
 target (3 for positions). OK with a value outside the range beeps and keeps
@@ -208,7 +210,7 @@ does not apply (driver rows without UART) is greyed by a variable icon at
 | 0x015C / 0x015D | keypad backspace / C |
 | 0x015E / 0x015F | keypad OK (GO TO: start the move; slot: save; setting: apply) / CANCEL |
 | 0x0160 / 0x0161 | keypad ABS / REL |
-| 0x0162 | keypad "current position" (page 16) |
+| 0x0162 | keypad "current position" (page 16) / "default" (page 17) |
 | 0x0170–0x0176 | settings tiles: Move, Mechanics, Homing, Driver, Display, Diagnostics, System |
 | 0x0177 | settings tile Save |
 | 0x0180 | calibrate joystick centre |
@@ -295,7 +297,5 @@ restarts.
 
 ## 7. Open items
 
-- Design pages 0 (start-up), 15 (positions while moving) and 17 (keypad for a
-  setting value) on the canvas.
 - Confirm the connector pin order of the CXSW043_02 and that its TX idles at
   3.3 V.
