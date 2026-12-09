@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Nastavenia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EAF0F5}a:hover{color:#FFFFFF}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 480px; height: 272px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Bar" heading="Nastavenia" homed="{{ true }}" mode="JEMNE" uart="UART" z="12.345" hint-size="480px,28px"></dc-import>
+
+  <div style="height: 200px; box-sizing: border-box; padding: 8px 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px">
+    <a href="SetPohyb.dc.html" style="display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v16M6 6l4-4 4 4M6 14l4 4 4-4"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Pohyb</span>
+      <span style="font-size: 12px; color: #A3B1BE; line-height: 1.15">rýchlosti, joystick</span>
+    </a>
+    <a href="SetMechanika.dc.html" style="display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M7 2v16M13 2v16M7 5l6 2M7 9l6 2M7 13l6 2"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Mechanika</span>
+      <span style="font-size: 12px; color: #A3B1BE; line-height: 1.15">skrutka, vôľa, limity</span>
+    </a>
+    <a href="SetHoming.dc.html" style="display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l7-6 7 6M5 8.5V17h10V8.5"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Homing</span>
+      <span style="font-size: 12px; color: #A3B1BE; line-height: 1.15">pri štarte, rýchlosti</span>
+    </a>
+    <a href="SetOvladac.dc.html" style="display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1.5"></rect><path d="M7 1.5v2.5M10 1.5v2.5M13 1.5v2.5M7 16v2.5M10 16v2.5M13 16v2.5M1.5 7h2.5M1.5 13h2.5M16 7h2.5M16 13h2.5"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Ovládač</span>
+      <span style="font-size: 12px; color: #A3B1BE; line-height: 1.15">TMC2209 cez UART</span>
+    </a>
+    <a href="SetDisplej.dc.html" style="display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="10" rx="1.5"></rect><path d="M7 17.5h6M10 14v3.5"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Displej</span>
+      <span style="font-size: 12px; color: #A3B1BE; line-height: 1.15">jas, zvuk, jazyk</span>
+    </a>
+    <a href="Diagnostika.dc.html" style="display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 10h4l2-5 4 10 2-5h5"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Diagnostika</span>
+      <span style="font-size: 12px; color: #A3B1BE; line-height: 1.15">spínače, joystick</span>
+    </a>
+    <a href="System.dc.html" style="display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 10px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 9v5M10 6v.5" stroke-linecap="round"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Systém</span>
+      <span style="font-size: 12px; color: #A3B1BE; line-height: 1.15">info, výrobné</span>
+    </a>
+    <button type="button" style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; padding: 0 10px; background: #F5A524; border: 0; border-radius: 8px; color: #1A1206; text-align: left">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h11l3 3v11H3z"></path><path d="M6 3v5h7V3M6 17v-5h8v5"></path></svg>
+      <span style="font-size: 17px; font-weight: 700">Uložiť</span>
+      <span style="font-size: 12px; line-height: 1.15">2 neuložené zmeny</span>
+    </button>
+  </div>
+
+  <dc-import name="Nav" active="nastavenia" hint-size="480px,44px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

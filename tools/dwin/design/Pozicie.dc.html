@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Pozície</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F5A524}a:hover{color:#FFC35C}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 480px; height: 272px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Bar" heading="Pozície" homed="{{ true }}" mode="JEMNE" uart="UART" z="12.345" hint-size="480px,28px"></dc-import>
+
+  <div style="height: 200px; box-sizing: border-box; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px">
+    <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button type="button" onClick="{{ park }}" style="height: 42px; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; display: flex; align-items: center; gap: 8px; padding: 0 10px; text-align: left">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5M4 18h12"></path></svg>
+          <span style="display: flex; flex-direction: column; line-height: 1.1">
+            <span style="font-size: 15px; font-weight: 700">Výmena nástavca</span>
+            <span style="font-size: 12px; color: #A3B1BE; font-variant-numeric: tabular-nums">park hore · 1.000 mm</span>
+          </span>
+        </button>
+        <button type="button" onClick="{{ last }}" style="height: 42px; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; display: flex; align-items: center; gap: 8px; padding: 0 10px; text-align: left">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3h3"></path></svg>
+          <span style="display: flex; flex-direction: column; line-height: 1.1">
+            <span style="font-size: 15px; font-weight: 700">Posledná poloha</span>
+            <span style="font-size: 12px; color: #A3B1BE; font-variant-numeric: tabular-nums">pred vypnutím · 14.820 mm</span>
+          </span>
+        </button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ moving }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ stop }}" style="height: 42px; box-sizing: border-box; padding: 0 12px; position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; border: none; border-radius: 8px; background: #D93036; color: #FFFFFF; text-align: left">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2" fill="#FFFFFF"></rect></svg>
+        <span style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em">STOP</span>
+        <span style="flex-grow: 1; text-align: right; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{ targetLabel }}</span>
+        <span style="position: absolute; left: 0; bottom: 0; height: 4px; width: 45%; background: rgba(255,255,255,0.55)"></span>
+      </button>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px">
+      <sc-for list="{{ slots }}" as="p" hint-placeholder-count="6">
+        <div style="height: 40px; box-sizing: border-box; padding: 0 3px 0 8px; display: flex; align-items: center; gap: 5px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px">
+          <span style="width: 20px; font-size: 15px; font-weight: 700; color: #F5A524">{{ p.id }}</span>
+          <span style="flex-grow: 1; min-width: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: {{ p.color }}">{{ p.value }}</span>
+          <a href="KlavesnicaUloz.dc.html" style="width: 48px; height: 34px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #2E3A46; border-radius: 6px; background: #212B35; color: #A3B1BE; text-decoration: none; font-size: 13px; font-weight: 700">ULOŽ</a>
+          <button type="button" onClick="{{ p.go }}" style="width: 48px; height: 34px; border: 0; border-radius: 6px; background: {{ p.goBg }}; color: {{ p.goFg }}; opacity: {{ p.goOp }}; font-size: 13px; font-weight: 700">CHOĎ</button>
+        </div>
+      </sc-for>
+    </div>
+      </div>
+
+  <dc-import name="Nav" active="pozicie" hint-size="480px,44px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { moving: !!props.moving, label: props.moving ? '→ P2 · 18.075' : '' };
+    this.timer = null;
+  }
+  renderVals() {
+    const values = ['12.350', '18.075', '20.400', null, null, null];
+    const moving = this.state.moving;
+    const start = (label) => {
+      if (this.state.moving) return;
+      clearTimeout(this.timer);
+      this.setState({ moving: true, label });
+      this.timer = setTimeout(() => this.setState({ moving: false }), 2500);
+    };
+    const slots = values.map((v, i) => ({
+      id: 'P' + (i + 1),
+      value: v ? v + ' mm' : 'prázdna',
+      color: v ? '#EAF0F5' : '#8A98A6',
+      goBg: v ? '#F5A524' : '#212B35',
+      goFg: v ? '#1A1206' : '#8A98A6',
+      goOp: moving && v ? 0.4 : 1,
+      go: () => {
+        if (!v) return;
+        start('→ P' + (i + 1) + ' · ' + v);
+      }
+    }));
+    return {
+      slots,
+      moving,
+      idle: !moving,
+      targetLabel: this.state.label,
+      park: () => start('→ park · 1.000'),
+      last: () => start('→ 14.820'),
+      stop: () => { clearTimeout(this.timer); this.setState({ moving: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

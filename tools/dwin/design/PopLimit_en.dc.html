@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Limit switch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 480px; height: 272px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; overflow: hidden">
+  <dc-import name="Bar" lang="en" heading="Home" homed="{{ false }}" mode="JEMNE" uart="UART" z="0.000" hint-size="480px,28px"></dc-import>
+  <div style="position: absolute; left: 0; right: 0; top: 28px; bottom: 0; background: rgba(5, 7, 9, 0.72)"></div>
+  <div role="dialog" aria-labelledby="dlg-title" style="position: absolute; left: 60px; top: 50px; width: 360px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #182028; border: 1px solid #2E3A46; border-top: 4px solid #F5A524; border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5)">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l8 14.5H2z"></path><path d="M10 8v4.5M10 14.5v.5" stroke-linecap="round"></path></svg>
+      <span id="dlg-title" style="font-size: 20px; font-weight: 700">TOP limit switch</span>
+    </div>
+    <span style="font-size: 15px; line-height: 1.3; color: #C9D3DC">Upward motion is blocked; you can still move the other way. Steps may have been lost in the hit, so the zero was cleared.</span>
+    
+    <div style="display: flex; gap: 8px; margin-top: 6px">
+      <button type="button" style="flex: 1; height: 44px; border: 1px solid #2E3A46; background: #212B35; color: #EAF0F5; border-radius: 8px; font-size: 16px; font-weight: 700">OK</button>
+      <button type="button" style="flex: 1; height: 44px; border: 0; background: #F5A524; color: #1A1206; border-radius: 8px; font-size: 16px; font-weight: 700">START HOMING</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Systém</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 480px; height: 272px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Bar" heading="Nastavenia › Systém" back="Nastavenia.dc.html" homed="{{ true }}" mode="JEMNE" uart="UART" z="12.345" hint-size="480px,28px"></dc-import>
+
+  <div style="height: 200px; box-sizing: border-box; padding: 8px 10px; display: flex; gap: 12px">
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; box-sizing: border-box; background: #182028; border: 1px solid #2E3A46; border-radius: 8px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #A3B1BE">INFORMÁCIE</span>
+      <sc-for list="{{ info }}" as="i" hint-placeholder-count="6">
+        <div style="height: 23px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #212B35; font-size: 14px">
+          <span style="color: #A3B1BE">{{ i.k }}</span>
+          <span style="font-weight: 600; font-variant-numeric: tabular-nums; color: {{ i.color }}">{{ i.v }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="width: 170px; display: flex; flex-direction: column; gap: 6px">
+      <button type="button" style="height: 40px; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; font-size: 15px; font-weight: 700">EXPORT NASTAVENÍ</button>
+      <button type="button" style="height: 40px; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; font-size: 15px; font-weight: 700">ZAHODIŤ ZMENY</button>
+      <button type="button" style="height: 40px; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; font-size: 15px; font-weight: 700">REŠTART</button>
+      <button type="button" style="height: 40px; border: 2px solid #E5484D; border-radius: 8px; background: #2A1416; color: #FF8A8E; font-size: 15px; font-weight: 700">VÝROBNÉ NASTAVENIA</button>
+    </div>
+  </div>
+
+  <dc-import name="Nav" active="nastavenia" hint-size="480px,44px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ok = '#3DD68C';
+    const t = '#EAF0F5';
+    const info = [
+      { k: 'Firmvér', v: '0.4', color: t },
+      { k: 'Displej (DGUS)', v: 'T5L · 0x54', color: t },
+      { k: 'Ovládač', v: 'TMC2209 · UART', color: t },
+      { k: 'Nastavenia', v: '2 neuložené', color: '#F5A524' },
+      { k: 'Prevádzka', v: '3 h 12 min', color: t },
+      { k: 'Posledný homing', v: 'OK pred 41 min', color: ok }
+    ];
+    return { info };
+  }
+}
+</script>
+</body>
+</html>
