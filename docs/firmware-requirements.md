@@ -59,3 +59,14 @@ TMC2209 StallGuard was rejected as the main protection: it detects nothing at
 the fine speed (0.8 mm/s = 0.1 rev/s), is borderline at 5 mm/s, and the T8
 leadscrew lets the motor push with several tens of newtons before it stalls.
 It may be added later as a backup when the driver UART is enabled.
+
+## Motion settings
+
+- **(new) Three motion modes**: COARSE / FINE / MICRO, selected on the home
+  screen (replaces the coarse/fine toggle). Each mode has its own maximum
+  joystick speed and acceleration. Defaults: 5.0 / 0.80 / 0.10 mm/s and
+  10 / 4 / 2 mm/s². One deceleration (20 mm/s²) for all modes.
+- One travel speed (3.0 mm/s) for GO TO, steps, stored positions and the
+  attachment change. The "travel speed %" slider on the Move and keypad
+  screens scales it.
+- **(new)** The slider value is stored in NVS and restored after power-on.
