@@ -13,7 +13,7 @@ background; the dynamic parts listed in pages.py become DGUS controls:
            screen region (selected segment, state text, bar position …)
   Slider   variable icon with 101 positions plus a drag touch area
   touches  every <button>/<a> of the design becomes a Return-key-code touch
-           area writing its key code to VP 0x5000
+           area writing its key code to VP 0x1F00
 
 The VP addresses and key codes are those of docs/display-spec.md.
 """
@@ -34,7 +34,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 EN_OFFSET = 50
 BG_ICL = 32
-KEY_VP = 0x5000
+KEY_VP = 0x1F00
 GLYPHS = "0123456789-."   # icon order of an artistic variable
 
 NAV = {"Main": 0x0101, "Pohyb": 0x0102, "Pozicie": 0x0103, "Nastavenia": 0x0104}

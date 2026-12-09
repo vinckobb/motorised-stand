@@ -13,7 +13,7 @@ addresses, key codes): `docs/display-spec.md`.
 | File | What |
 |---|---|
 | `T5LCFG_272480.CFG` | configuration: rotation 180° (checked on the display), 115200 baud, backgrounds in file 32, touch sound on, auto upload on |
-| `13TouchFile.bin` | touch areas: every button sends its key code to VP 0x5000; travel speed slider |
+| `13TouchFile.bin` | touch areas: every button sends its key code to VP 0x1F00; travel speed slider |
 | `14ShowFile.bin` | display controls: numbers and state icons |
 | `32_Screens.ICL` | page backgrounds, SK pages 0–25, EN pages 50–75 |
 | `38_Icons0.ICL` … | digit and state icons |
@@ -68,7 +68,7 @@ display on GPIO 16 / 17) works with this project:
 
 - `p <n>` shows page n (decimal: SK 0–25, EN 50–75, see
   `docs/display-spec.md`); `a` stops the automatic page cycling,
-- touching a button prints `<- VP 0x5000 (1 words): 0101` with its key code,
+- touching a button prints `<- VP 0x1F00 (1 words): 0101` with its key code,
 - `w <vp> <words…>` writes values (all hex), e.g. `w 1008 2` selects MICRO on
   the Home page, `w 1000 0 3039` shows Z = 12.345 (a 32-bit value is two
   words, high word first), `w 100E B` shows HOMED · MICRO · UART in the

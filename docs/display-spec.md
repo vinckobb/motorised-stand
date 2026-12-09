@@ -29,9 +29,11 @@ Related: `docs/firmware-requirements.md` (behaviour), `docs/wiring.md`.
 - All user VPs are 16-bit words, big-endian. 32-bit values take two words,
   high word first.
 - **Touches**: every button is a DGUS *Return key code* control that writes
-  its key code to the event VP **0x5000** with automatic upload. The display
-  sends `5A A5 06 83 50 00 01 KK KK`. The firmware dispatches on the key code
+  its key code to the event VP **0x1F00** with automatic upload. The display
+  sends `5A A5 06 83 1F 00 01 KK KK`. The firmware dispatches on the key code
   (section 5). The only other auto-uploaded VP is the travel speed slider.
+  VP 0x5000 (planned first) is outside the variable memory of this display:
+  writes there read back 0.
 - **Numbers are entered on the firmware keypad**, not with the DGUS built-in
   keyboard: the keypad keys send key codes and the firmware writes the edited
   string back. This keeps the keypad identical in both languages and lets the
@@ -215,7 +217,7 @@ firmware switches between them.
 | 0x1528 | uint16 | number of unsaved changes 0..20 (pop-up 24, Save tile, system page) |
 | 0x1529 | uint16 | not-homed target 0..5 slot P1..P6, 6 attachment change, 7 last position, 8 GO TO |
 
-## 5. Key codes (VP 0x5000)
+## 5. Key codes (VP 0x1F00)
 
 | Code | Key |
 |---|---|

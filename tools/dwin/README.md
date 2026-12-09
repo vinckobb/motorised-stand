@@ -26,7 +26,7 @@ python3 selftest.py <a CR-6 DWIN_SET folder>   # optional, see below
    icons (`0123456789-.`) of every number in its own font, size and colours.
    Touch areas are taken from the `<button>` / `<a>` boxes.
 4. `dgus.py` writes the files: ICL libraries (JPEG icons), `13TouchFile.bin`
-   (Return key code controls → VP 0x5000, drag control for the slider),
+   (Return key code controls → VP 0x1F00, drag control for the slider),
    `14ShowFile.bin` (variable icons, artistic variables) and the CFG.
 
 The binary formats follow the T5L DGUS II application guide and were checked
