@@ -32,8 +32,6 @@ Related: `docs/firmware-requirements.md` (behaviour), `docs/wiring.md`.
   its key code to the event VP **0x1F00** with automatic upload. The display
   sends `5A A5 06 83 1F 00 01 KK KK`. The firmware dispatches on the key code
   (section 5). The only other auto-uploaded VP is the travel speed slider.
-  VP 0x5000 (planned first) is outside the variable memory of this display:
-  writes there read back 0.
 - **Numbers are entered on the firmware keypad**, not with the DGUS built-in
   keyboard: the keypad keys send key codes and the firmware writes the edited
   string back. This keeps the keypad identical in both languages and lets the
