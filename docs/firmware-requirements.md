@@ -1,8 +1,8 @@
 # Firmware requirements (touch display version)
 
 Requirements collected while designing the DWIN touch display screens. They
-apply to the firmware that drives the CXSW043_02 display. Items marked
-**(new)** are not in the current firmware yet.
+apply to the firmware that drives the CXSW043_02 display. Firmware 0.4
+implements them, except the items marked **(open)**.
 
 ## Endstops
 
@@ -25,11 +25,15 @@ What the current firmware already does (`lib/endstops`, `lib/motion`,
 
 Required changes:
 
-1. **(new) Invalidate the zero on an unexpected hit.** With a valid zero the
+1. **Invalidate the zero on an unexpected hit** (done). With a valid zero the
    soft limits stop the axis before an endstop. If an endstop is hit outside
    homing anyway, steps may have been lost: clear `homed`, show "NOT HOMED" in
    the status bar and ask for homing before GO TO or stored positions.
-2. **(new) Stop from an interrupt.** Attach a pin-change interrupt to both
+2. **(open) Stop from an interrupt.** Not done yet: FastAccelStepper is not
+   safe to call from an ISR or a second task while the main loop also drives
+   it. The main loop stays short (the display UART never blocks; Diagnostics
+   shows the longest loop time), so the polled stop reacts within about a
+   millisecond. Attach a pin-change interrupt to both
    endstop pins and stop the stepper from the ISR (or from a high-priority
    task), so the reaction time does not depend on the main loop and the
    display UART traffic. Keep the polled check as a second line of defence.
@@ -62,14 +66,14 @@ It may be added later as a backup when the driver UART is enabled.
 
 ## Motion settings
 
-- **(new) Three motion modes**: COARSE / FINE / MICRO, selected on the home
+- **Three motion modes**: COARSE / FINE / MICRO, selected on the home
   screen (replaces the coarse/fine toggle). Each mode has its own maximum
   joystick speed and acceleration. Defaults: 5.0 / 0.80 / 0.10 mm/s and
   10 / 4 / 2 mm/s². One deceleration (20 mm/s²) for all modes.
 - One travel speed (3.0 mm/s) for GO TO, steps, stored positions and the
   attachment change. The "travel speed %" slider on the Move and keypad
   screens scales it.
-- **(new)** The slider value is stored in NVS and restored after power-on.
+- The slider value is stored in NVS and restored after power-on.
 
 ## Display settings
 
@@ -92,6 +96,6 @@ It may be added later as a backup when the driver UART is enabled.
   the Save tile in Settings only.
 - Factory reset erases everything in NVS after a confirmation, including the
   stored positions P1-P6, the last position and the travel speed slider.
-- **(new)** Backlash measurement wizard in Diagnostics: compensation off,
+- Backlash measurement wizard in Diagnostics: compensation off,
   move 0.5 mm down, user steps up by 5 µm until the image moves, the travelled
   distance is the backlash; "Save" writes it to Mechanics.

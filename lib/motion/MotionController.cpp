@@ -13,7 +13,7 @@ bool MotionController::begin()
         return false;
     }
 
-    stepper->setDirectionPin(PIN_STEPPER_DIR, !STEPPER_INVERT_DIRECTION);
+    stepper->setDirectionPin(PIN_STEPPER_DIR, !directionInverted);
     stepper->setEnablePin(PIN_STEPPER_ENABLE, true); /* TMC2209 EN is active low */
 
 #if STEPPER_AUTO_DISABLE
@@ -24,8 +24,8 @@ bool MotionController::begin()
     stepper->enableOutputs();
 #endif
 
-    stepper->setSpeedInHz(STEPPER_SPEED_STANDARD);
-    stepper->setAcceleration(STEPPER_ACCELERATION_STANDARD);
+    stepper->setSpeedInHz((uint32_t)speeds[0]);
+    stepper->setAcceleration(accelerations[0]);
     stepper->setCurrentPosition(0);
 
     return true;
@@ -61,6 +61,16 @@ int8_t MotionController::enforceLimits()
         Serial.println("MotionController: endstop hit, forced stop");
 #endif
         return (topLimit && movingUp) ? 1 : -1;
+    }
+
+    /* A move to a position inside the soft limits stops there by itself */
+    if (positionMode && softLimitsEnabled)
+    {
+        const long target = stepper->targetPos();
+        if (target >= softLimitMin && target <= softLimitMax)
+        {
+            return 0;
+        }
     }
 
     if (!stepper->isStopping() &&
@@ -117,14 +127,61 @@ void MotionController::setVelocity(float v)
     targetVelocity = constrain(v, -1.0f, 1.0f);
 }
 
-void MotionController::setPreciseMode(bool precise)
+void MotionController::setModeProfile(uint8_t m, float speed, uint32_t acceleration)
 {
-    preciseMode = precise;
+    if (m < 3)
+    {
+        speeds[m] = speed;
+        accelerations[m] = max<uint32_t>(acceleration, 1);
+    }
 }
 
-bool MotionController::isPreciseMode() const
+void MotionController::setDeceleration(uint32_t d)
 {
-    return preciseMode;
+    deceleration = max<uint32_t>(d, 1);
+}
+
+void MotionController::setMode(uint8_t m)
+{
+    if (m < 3)
+    {
+        mode = m;
+    }
+}
+
+uint8_t MotionController::getMode() const
+{
+    return mode;
+}
+
+float MotionController::modeSpeed() const
+{
+    return speeds[mode];
+}
+
+void MotionController::setExpoCurve(bool e)
+{
+    expo = e;
+}
+
+void MotionController::setDirectionInverted(bool inverted)
+{
+    if (inverted == directionInverted)
+    {
+        return;
+    }
+    directionInverted = inverted;
+    directionPending = true;
+    applyDirection();
+}
+
+void MotionController::applyDirection()
+{
+    if (directionPending && stepper != nullptr && !stepper->isRunning())
+    {
+        stepper->setDirectionPin(PIN_STEPPER_DIR, !directionInverted);
+        directionPending = false;
+    }
 }
 
 void MotionController::update()
@@ -134,8 +191,8 @@ void MotionController::update()
         return;
     }
 
-    const float maxSpeed = preciseMode ? STEPPER_SPEED_PRECISE : STEPPER_SPEED_STANDARD;
-    const uint32_t acceleration = preciseMode ? STEPPER_ACCELERATION_PRECISE : STEPPER_ACCELERATION_STANDARD;
+    const float maxSpeed = speeds[mode];
+    const uint32_t acceleration = accelerations[mode];
 
     float targetSpeed = applySpeedCurve(targetVelocity) * maxSpeed;
 
@@ -166,6 +223,7 @@ void MotionController::runAt(float speed, uint32_t acceleration)
     {
         return;
     }
+    applyDirection();
 
     if (fabsf(speed) < STEPPER_MIN_SPEED)
     {
@@ -180,8 +238,9 @@ void MotionController::runAt(float speed, uint32_t acceleration)
     const bool slowingDown = fabsf(speed) < fabsf(currentSpeed);
 
     stepper->setSpeedInHz((uint32_t)fabsf(speed));
-    stepper->setAcceleration((reversing || slowingDown) ? STEPPER_DECELERATION : acceleration);
+    stepper->setAcceleration((reversing || slowingDown) ? deceleration : acceleration);
 
+    positionMode = false;
     if (speed > 0.0f)
     {
         commandedDirection = 1;
@@ -200,11 +259,28 @@ void MotionController::moveBy(long steps, uint32_t speed, uint32_t acceleration)
     {
         return;
     }
+    applyDirection();
 
     commandedDirection = steps > 0 ? 1 : -1;
-    stepper->setSpeedInHz(speed);
-    stepper->setAcceleration(acceleration);
+    positionMode = true;
+    stepper->setSpeedInHz(max<uint32_t>(speed, 1));
+    stepper->setAcceleration(max<uint32_t>(acceleration, 1));
     stepper->move(steps);
+}
+
+void MotionController::moveTo(long position, uint32_t speed, uint32_t acceleration)
+{
+    if (stepper == nullptr || position == stepper->getCurrentPosition())
+    {
+        return;
+    }
+    applyDirection();
+
+    commandedDirection = position > stepper->getCurrentPosition() ? 1 : -1;
+    positionMode = true;
+    stepper->setSpeedInHz(max<uint32_t>(speed, 1));
+    stepper->setAcceleration(max<uint32_t>(acceleration, 1));
+    stepper->moveTo(position);
 }
 
 void MotionController::stop()
@@ -216,7 +292,7 @@ void MotionController::stop()
         return;
     }
 
-    stepper->setAcceleration(STEPPER_DECELERATION);
+    stepper->setAcceleration(deceleration);
     stepper->applySpeedAcceleration();
     stepper->stopMove();
 }
@@ -273,7 +349,7 @@ bool MotionController::isMoving() const
     return stepper && stepper->isRunning();
 }
 
-float MotionController::applySpeedCurve(float v)
+float MotionController::applySpeedCurve(float v) const
 {
-    return v * v * v;
+    return expo ? v * v * v : v;
 }

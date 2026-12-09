@@ -2,7 +2,7 @@
 #include "board.h"
 #include "defaults.h"
 
-void Joystick::begin()
+void Joystick::begin(int fallbackX, int fallbackY)
 {
     pinMode(PIN_JOYSTICK_X, INPUT);
     pinMode(PIN_JOYSTICK_Y, INPUT);
@@ -11,8 +11,8 @@ void Joystick::begin()
     analogReadResolution(12);
     analogSetAttenuation(ADC_11db);
 
-    centerX = calibrateAxis(PIN_JOYSTICK_X, JOYSTICK_CENTER_X);
-    centerY = calibrateAxis(PIN_JOYSTICK_Y, JOYSTICK_CENTER_Y);
+    centerX = calibrateAxis(PIN_JOYSTICK_X, fallbackX);
+    centerY = calibrateAxis(PIN_JOYSTICK_Y, fallbackY);
 
     filteredX = centerX;
     filteredY = centerY;
@@ -34,9 +34,12 @@ void Joystick::update()
 
     x = getAxisValue(filteredX, centerX, JOYSTICK_XMIN_VALUE, JOYSTICK_XMAX_VALUE);
     y = getAxisValue(filteredY, centerY, JOYSTICK_YMIN_VALUE, JOYSTICK_YMAX_VALUE);
+    if (invertY)
+    {
+        y = -y;
+    }
 
     updateButton(millis());
-    updateFlick();
 
 #if DEBUG
     Serial.printf("Joystick: X=%.2f Y=%.2f Button=%d\n", x, y, button);
@@ -65,30 +68,6 @@ ButtonEvent Joystick::takeButtonEvent()
     return event;
 }
 
-int8_t Joystick::takeFlick()
-{
-    int8_t flick = pendingFlick;
-    pendingFlick = 0;
-    return flick;
-}
-
-void Joystick::updateFlick()
-{
-    const float fx = JOYSTICK_INVERT_X ? -x : x;
-
-    if (fabsf(fx) < JOYSTICK_FLICK_RELEASE)
-    {
-        flickArmed = true;
-        return;
-    }
-
-    if (flickArmed && fabsf(fx) > JOYSTICK_FLICK_THRESHOLD && fabsf(y) < JOYSTICK_FLICK_MAX_Y)
-    {
-        flickArmed = false;
-        pendingFlick = fx > 0.0f ? 1 : -1;
-    }
-}
-
 int Joystick::readAxis(uint8_t pin) const
 {
     int sum = 0;
@@ -99,7 +78,26 @@ int Joystick::readAxis(uint8_t pin) const
     return sum / JOYSTICK_OVERSAMPLING;
 }
 
-int Joystick::calibrateAxis(uint8_t pin, int fallback) const
+void Joystick::calibrate()
+{
+    centerX = measureAxis(PIN_JOYSTICK_X);
+    centerY = measureAxis(PIN_JOYSTICK_Y);
+    filteredX = centerX;
+    filteredY = centerY;
+    Serial.printf("Joystick centre calibrated: X=%d Y=%d\n", centerX, centerY);
+}
+
+void Joystick::setDeadzone(float fraction)
+{
+    deadzone = constrain(fraction, 0.0f, 0.5f);
+}
+
+void Joystick::setInvertY(bool invert)
+{
+    invertY = invert;
+}
+
+int Joystick::measureAxis(uint8_t pin) const
 {
     long sum = 0;
     for (int i = 0; i < JOYSTICK_CALIBRATION_SAMPLES; i++)
@@ -107,7 +105,12 @@ int Joystick::calibrateAxis(uint8_t pin, int fallback) const
         sum += analogRead(pin);
         delay(1);
     }
-    int measured = sum / JOYSTICK_CALIBRATION_SAMPLES;
+    return sum / JOYSTICK_CALIBRATION_SAMPLES;
+}
+
+int Joystick::calibrateAxis(uint8_t pin, int fallback) const
+{
+    int measured = measureAxis(pin);
 
     if (abs(measured - fallback) > JOYSTICK_CALIBRATION_TOLERANCE)
     {
@@ -150,23 +153,23 @@ void Joystick::updateButton(unsigned long now)
     }
 }
 
-float Joystick::getAxisValue(float rawValue, int center, int minValue, int maxValue)
+float Joystick::getAxisValue(float rawValue, int center, int minValue, int maxValue) const
 {
-    float delta = rawValue - center;
-    float absDelta = fabsf(delta);
-
-    if (absDelta <= JOYSTICK_DEADZONE)
+    const float delta = rawValue - center;
+    const int maxDelta = delta >= 0 ? (maxValue - center) : (center - minValue);
+    if (maxDelta <= 0)
     {
         return 0.0f;
     }
 
-    int maxDelta = delta >= 0 ? (maxValue - center) : (center - minValue);
-    if (maxDelta <= JOYSTICK_DEADZONE)
+    /* Deflection 0..1, dead zone removed */
+    const float n = fabsf(delta) / (float)maxDelta;
+    if (n <= deadzone || deadzone >= 1.0f)
     {
         return 0.0f;
     }
 
-    float value = (absDelta - JOYSTICK_DEADZONE) / (float)(maxDelta - JOYSTICK_DEADZONE);
+    float value = (n - deadzone) / (1.0f - deadzone);
     value = constrain(value, 0.0f, 1.0f);
 
     return delta >= 0 ? value : -value;

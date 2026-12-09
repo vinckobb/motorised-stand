@@ -24,7 +24,22 @@ public:
         Failed
     };
 
+    /* Distances in steps, speeds in steps/s, acceleration in steps/s^2 */
+    struct Params
+    {
+        int direction = 1; /* +1 = towards the upper switch */
+        uint32_t fastSpeed = 1600;
+        uint32_t slowSpeed = 160;
+        uint32_t acceleration = 4000;
+        long backoff = 1600;
+        long maxTravel = 24000;
+    };
+
     explicit Homing(MotionController &motion);
+
+    /* Takes effect at the next start() */
+    void configure(const Params &params);
+    int direction() const { return params.direction; }
 
     void start();
     void cancel();
@@ -37,7 +52,7 @@ public:
     const char *errorLine1() const;
     const char *errorLine2() const;
 
-    /* 1 = fast approach, 2 = back-off, 3 = slow approach / park */
+    /* 1 = fast approach, 2 = slow approach, 3 = back-off to the park point */
     uint8_t step() const;
 
 private:
@@ -57,6 +72,8 @@ private:
     void startBackoff();
 
     MotionController &motion;
+    Params params;
+    Params active;
 
     State state = State::Idle;
     State afterRelease = State::Idle;

@@ -16,8 +16,9 @@ purpose.
                                                          10 µF in / 10 µF out
 ```
 
-The +3.3 V rail supplies the ESP32 (3V3 pin), TMC2209 VIO, the joystick, the
-OLED and the optical endstops. All grounds are common.
+The +3.3 V rail supplies the ESP32 (3V3 pin), TMC2209 VIO, the joystick and
+the optical endstops. The touch display needs its own 5 V supply (see below).
+All grounds are common.
 
 - Check the XL6009 output with a multimeter before connecting the LM1117. The
   common XL6009 modules are boost-only (output ≥ input); a 5 V output from
@@ -65,8 +66,8 @@ Two wires enable control over UART; MS1/MS2 stay at +3.3 V (UART address 3,
 | PDN_UART    | GPIO 16 directly (RX)      |
 | PDN_UART    | GPIO 17 through **1 kΩ** (TX) |
 
-Then set `DRIVER_UART_ENABLED` to `true`. The firmware sets the current
-(`DRIVER_RUN_CURRENT_MA`, the potentiometer no longer has an effect),
+Then set Settings › Driver › UART link to ON. The firmware sets the current
+(setting "motor current", the potentiometer no longer has an effect),
 microstepping and chopper mode, and shows driver faults on the display. On some
 modules PDN_UART is not on the header by default (separate pin or solder
 jumper).
@@ -78,7 +79,7 @@ jumper).
 | +3.3 V       | +3.3 V     | not 5 V: ADC inputs must stay below 3.3 V |
 | GND          | GND        | |
 | VRx          | GPIO 34    | motion axis (up/down) |
-| VRy          | GPIO 35    | screen switching / relative zero (flick left/right) |
+| VRy          | GPIO 35    | shown in Diagnostics only |
 | SW           | GPIO 18    | internal pull-up, pressed = LOW |
 
 The firmware assigns functions by GPIO, not by the joystick label: GPIO 34 is
@@ -105,28 +106,28 @@ as triggered and blocks motion in that direction.
 Normally-closed micro switches (COM to GND, NC to the GPIO) work without any
 firmware change.
 
-## Display (128×64 I²C OLED)
+## Touch display (DWIN T5L, CR-6 SE)
 
-| OLED pin | Connect to | Note |
-|----------|------------|------|
-| VCC      | +3.3 V     | |
-| GND      | GND        | |
-| SDA      | GPIO 21    | |
-| SCL      | GPIO 22    | |
+| Display pin | Connect to | Note |
+|-------------|------------|------|
+| +5 V        | separate 5 V supply, ≥ 1 A | the ESP32 5 V pin is not enough: the display restarts while it is flashed |
+| GND         | GND        | common with the ESP32 |
+| RX          | GPIO 21 (UART1 TX) | |
+| TX          | GPIO 22 (UART1 RX) | 3.3 V TTL |
 
-- SSD1306 (typical 0.96") is the default. For an SH1106 module (typical 1.3"),
-  set `DISPLAY_CONTROLLER_SH1106` to `true` in `include/defaults.h`.
-- The module must use I²C address 0x3C (the default on almost all modules).
+115200 8N1. The screens are flashed from an SD card (`display/README.md`);
+the interface is described in `docs/display-spec.md`.
 
 ## First power-up checklist
 
 1. Set V<sub>REF</sub> on the driver to a safe value for your motor (start
    around 0.7 V ≈ 0.5 A) and set `DEBUG` to `true` in `include/defaults.h`.
 2. Flash and open the serial monitor. Expected:
-   `Driver: TMC2209 standalone (UART disabled, 16 microsteps from MS1/MS2, current from VREF)`.
-3. Block each endstop slot by hand and check `top=` / `bottom=` in the status
-   line. Both must read `0` when the slot is free.
+   `Driver: TMC2209 standalone (UART link off, ...)` and `Display: online`.
+3. Block each endstop slot by hand and check Settings › Diagnostics (or
+   `top=` / `bottom=` in the status line). Both must read free when the slot
+   is free.
 4. Move the joystick slightly up. The axis must move up. If it moves down,
-   set `STEPPER_INVERT_DIRECTION` to `true`.
+   set Settings › Move › Motor direction to INVERT.
 5. Long-press the joystick button to home. Any press cancels homing.
 6. Increase V<sub>REF</sub> only as much as needed to move the load reliably.

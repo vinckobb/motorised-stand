@@ -3,13 +3,8 @@
 
 namespace
 {
-constexpr int HOME_DIRECTION = HOMING_TOWARDS_TOP ? 1 : -1;
-
 /* How long the switch may take to release after a back-off move finished */
 constexpr unsigned long RELEASE_TIMEOUT_MS = 500;
-
-static_assert(HOMING_BACKOFF_STEPS > SOFT_LIMIT_HOME_MARGIN_STEPS,
-              "HOMING_BACKOFF_STEPS must be larger than SOFT_LIMIT_HOME_MARGIN_STEPS");
 } // namespace
 
 Homing::Homing(MotionController &motion)
@@ -17,8 +12,14 @@ Homing::Homing(MotionController &motion)
 {
 }
 
+void Homing::configure(const Params &p)
+{
+    params = p;
+}
+
 void Homing::start()
 {
+    active = params;
     error1 = "";
     error2 = "";
     motion.clearSoftLimits();
@@ -57,6 +58,7 @@ uint8_t Homing::step() const
     switch (state)
     {
     case State::SlowApproach:
+        return 2;
     case State::Park:
         return 3;
     case State::WaitRelease:
@@ -84,7 +86,7 @@ Homing::Result Homing::fail(const char *line1, const char *line2)
 
 void Homing::startBackoff()
 {
-    motion.moveBy(-HOME_DIRECTION * (long)HOMING_BACKOFF_STEPS, HOMING_SPEED_SLOW * 4, HOMING_ACCELERATION);
+    motion.moveBy(-active.direction * active.backoff, active.slowSpeed * 4, active.acceleration);
 }
 
 Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
@@ -108,7 +110,7 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
             return Result::Running;
         }
         approachStart = motion.getPosition();
-        motion.runAt(HOME_DIRECTION * (float)HOMING_SPEED_FAST, HOMING_ACCELERATION);
+        motion.runAt(active.direction * (float)active.fastSpeed, active.acceleration);
         enter(State::FastApproach);
         return Result::Running;
 
@@ -139,15 +141,15 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
             }
             return Result::Running;
         }
-        if (labs(motion.getPosition() - approachStart) > HOMING_MAX_TRAVEL_STEPS)
+        if (labs(motion.getPosition() - approachStart) > active.maxTravel)
         {
             return fail("ENDSTOP NOT FOUND", "WITHIN MAX TRAVEL");
         }
         if (!motion.isMoving())
         {
             /* Stopped without reaching the switch (e.g. soft limit) - resume */
-            motion.runAt(HOME_DIRECTION * (float)(state == State::FastApproach ? HOMING_SPEED_FAST : HOMING_SPEED_SLOW),
-                         HOMING_ACCELERATION);
+            motion.runAt(active.direction * (float)(state == State::FastApproach ? active.fastSpeed : active.slowSpeed),
+                         active.acceleration);
         }
         return Result::Running;
 
@@ -176,8 +178,8 @@ Homing::Result Homing::update(bool homeSwitch, bool otherSwitch)
             return Result::Running;
         }
         approachStart = motion.getPosition();
-        motion.runAt(HOME_DIRECTION * (float)(afterRelease == State::FastApproach ? HOMING_SPEED_FAST : HOMING_SPEED_SLOW),
-                     HOMING_ACCELERATION);
+        motion.runAt(active.direction * (float)(afterRelease == State::FastApproach ? active.fastSpeed : active.slowSpeed),
+                     active.acceleration);
         enter(afterRelease);
         return Result::Running;
 

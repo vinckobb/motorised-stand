@@ -45,8 +45,18 @@ public:
      * interval */
     void update();
 
-    void setPreciseMode(bool precise);
-    bool isPreciseMode() const;
+    /* Joystick speed and acceleration per motion mode (0 COARSE, 1 FINE,
+     * 2 MICRO) in steps/s and steps/s^2, and the common deceleration */
+    void setModeProfile(uint8_t mode, float speed, uint32_t acceleration);
+    void setDeceleration(uint32_t deceleration);
+    void setMode(uint8_t mode);
+    uint8_t getMode() const;
+    float modeSpeed() const;
+
+    /* true = cubic joystick curve (EXPO), false = linear */
+    void setExpoCurve(bool expo);
+    /* Applied only while the axis is at rest */
+    void setDirectionInverted(bool inverted);
 
     /* --- Direct commands ------------------------------------------------ */
 
@@ -54,6 +64,8 @@ public:
     void runAt(float speed, uint32_t acceleration);
     /* Relative move by a signed number of steps */
     void moveBy(long steps, uint32_t speed, uint32_t acceleration);
+    /* Absolute move */
+    void moveTo(long position, uint32_t speed, uint32_t acceleration);
     /* Decelerated stop */
     void stop();
     /* Immediate stop */
@@ -70,8 +82,9 @@ public:
     bool isMoving() const;
 
 private:
-    static float applySpeedCurve(float v);
+    float applySpeedCurve(float v) const;
     bool blockedBySoftLimit(float direction) const;
+    void applyDirection();
 
     FastAccelStepperEngine engine;
     FastAccelStepper *stepper = nullptr;
@@ -81,7 +94,15 @@ private:
 
     bool topLimit = true;
     bool bottomLimit = true;
-    bool preciseMode = false;
+    uint8_t mode = 0;
+    float speeds[3] = {1000.0f, 200.0f, 50.0f};
+    uint32_t accelerations[3] = {2000, 800, 400};
+    uint32_t deceleration = 4000;
+    bool expo = true;
+    bool directionInverted = false;
+    bool directionPending = false;
+    /* Running a move to a position (moveTo / moveBy), not continuously */
+    bool positionMode = false;
 
     bool softLimitsEnabled = false;
     long softLimitMin = 0;

@@ -26,6 +26,6 @@
 #define ENDSTOP_UPPER_PIN       32
 #define ENDSTOP_LOWER_PIN       33
 
-/* Reserved for the status display (I2C OLED) */
-#define PIN_I2C_SDA             21
-#define PIN_I2C_SCL             22
+/* DWIN touch display (UART1): ESP32 TX -> display RX, display TX -> ESP32 RX */
+#define PIN_DISPLAY_TX          21
+#define PIN_DISPLAY_RX          22

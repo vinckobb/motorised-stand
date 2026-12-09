@@ -12,9 +12,24 @@ enum class ButtonEvent
 class Joystick
 {
 public:
-    /* Measures the axis centres; the joystick must not be touched */
-    void begin();
+    /* Measures the axis centres; the joystick must not be touched. The
+     * fallback centres are used if the measurement is far off (joystick held
+     * during boot). */
+    void begin(int fallbackX, int fallbackY);
     void update();
+
+    /* Measures the centres again (diagnostics, the joystick must not be
+     * touched). Blocks for about 2 x JOYSTICK_CALIBRATION_SAMPLES ms. */
+    void calibrate();
+
+    /* Dead zone as a fraction of the deflection (0..0.5) */
+    void setDeadzone(float fraction);
+    void setInvertY(bool invert);
+
+    int rawX() const { return (int)filteredX; }
+    int rawY() const { return (int)filteredY; }
+    int centerXValue() const { return centerX; }
+    int centerYValue() const { return centerY; }
 
     /* Normalised axis values in -1..1 with deadzone applied */
     float getX() const;
@@ -25,16 +40,16 @@ public:
     /* Returns the next button event (once) */
     ButtonEvent takeButtonEvent();
 
-    /* Returns the next sideways flick (once): +1 = right, -1 = left, 0 = none */
-    int8_t takeFlick();
-
 private:
     int readAxis(uint8_t pin) const;
     int calibrateAxis(uint8_t pin, int fallback) const;
+    int measureAxis(uint8_t pin) const;
     void updateButton(unsigned long now);
-    void updateFlick();
 
-    static float getAxisValue(float rawValue, int center, int minValue, int maxValue);
+    float getAxisValue(float rawValue, int center, int minValue, int maxValue) const;
+
+    float deadzone = 0.1f;
+    bool invertY = false;
 
     int centerX = 0;
     int centerY = 0;
@@ -52,8 +67,4 @@ private:
     unsigned long rawButtonChangedAt = 0;
     unsigned long buttonPressedAt = 0;
     ButtonEvent pendingEvent = ButtonEvent::None;
-
-    /* Flick state: armed once X has returned to centre */
-    bool flickArmed = false;
-    int8_t pendingFlick = 0;
 };
