@@ -12,12 +12,12 @@ addresses, key codes): `docs/display-spec.md`.
 
 | File | What |
 |---|---|
-| `T5LCFG_272480.CFG` | configuration: rotation 90° (landscape on the portrait panel), 115200 baud, backgrounds in file 32, touch sound on, auto upload on |
+| `T5LCFG_272480.CFG` | configuration: rotation 180° (checked on the display), 115200 baud, backgrounds in file 32, touch sound on, auto upload on |
 | `13TouchFile.bin` | touch areas: every button sends its key code to VP 0x5000; travel speed slider |
 | `14ShowFile.bin` | display controls: numbers and state icons |
 | `32_Screens.ICL` | page backgrounds, SK pages 0–25, EN pages 50–75 |
 | `38_Icons0.ICL` … | digit and state icons |
-| `rotated_270/T5LCFG_272480.CFG` | the same configuration with rotation 270° (picture turned by 180° against the default) |
+| `rotated_0/T5LCFG_272480.CFG` | the same configuration with rotation 0° (for a display mounted the other way up) |
 | `preview.jpg`, `preview_en.jpg` | all pages as the generator expects the display to draw them, with example values |
 | `preview_touch.jpg` | the same with the touch areas and their key codes |
 
@@ -29,7 +29,7 @@ addresses, key codes): `docs/display-spec.md`.
    `mkfs.vfat -F 32 -s 8 /dev/sdX1`).
 2. Copy the whole `DWIN_SET` folder to the root of the card (the card then
    holds `/DWIN_SET/13TouchFile.bin`, …). Nothing else needs to be on it.
-3. Power the display off, put the card into its slot (on the back of the
+3. Power the display off (separate 5 V supply, see Power below), put the card into its slot (on the back of the
    display board), power it on.
 4. The screen turns blue and shows the files being written; it takes about a
    minute (≈ 5 MB). Wait for `SD card process ... END!` (or until the
@@ -42,11 +42,24 @@ no longer used.
 
 ### Picture upside down
 
-The panel is portrait (272 × 480); the configuration turns the picture by
-90° to landscape. If it comes out upside down, copy
-`rotated_270/T5LCFG_272480.CFG` over `DWIN_SET/T5LCFG_272480.CFG` on the card
-and flash again (a card with just `DWIN_SET/T5LCFG_272480.CFG` is enough).
-Touch is rotated together with the picture.
+The default (180°) is right for the display as tested. For a display mounted
+the other way up, copy `rotated_0/T5LCFG_272480.CFG` over
+`DWIN_SET/T5LCFG_272480.CFG` and flash again (always the whole `DWIN_SET`:
+a card with only the CFG file was not taken). Touch is rotated together with
+the picture.
+
+### Power
+
+While it reads the card the display draws much more current (full
+backlight, card and flash writes). Powered from the 5 V pin of the ESP32
+board it only flashed the blue screen and restarted over and over. Use a
+separate 5 V supply (≥ 1 A) for the display, and connect its GND to the
+ESP32 GND when both are connected.
+
+### macOS
+
+Finder adds hidden files to the card; they did not disturb the display, but
+copying with `cp -RX DWIN_SET /Volumes/<card>/` avoids them.
 
 ## Trying it without the stand firmware
 

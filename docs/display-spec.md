@@ -11,11 +11,12 @@ Related: `docs/firmware-requirements.md` (behaviour), `docs/wiring.md`.
 
 | Display | ESP32 | Note |
 |---|---|---|
-| +5 V | +5 V | a few hundred mA with backlight |
+| +5 V | separate 5 V supply | ≥ 1 A; the ESP32 5 V pin is not enough (the display restarts while flashing) |
 | GND | GND | |
 | RX | GPIO 21 (UART1 TX) | |
 | TX | GPIO 22 (UART1 RX) | 3.3 V TTL |
 
+- Orientation: the CFG uses 180° (checked on the display).
 - UART1, 115200 8N1. GPIO 16/17 (UART2) stay reserved for the optional
   TMC2209 UART. GPIO 21/22 are free because the OLED (I2C) is dropped.
 - The display beeps itself on a touch if key sound is on (DGUS touch
@@ -325,9 +326,6 @@ restarts.
 
 - Confirm the connector pin order of the CXSW043_02 and that its TX idles at
   3.3 V.
-- Orientation: the panel is portrait; at 0° the picture stood on its side,
-  so the DWIN_SET uses 90°. If it is upside down, use the 270° configuration
-  file in `display/rotated_270/` (section in `display/README.md`).
 - Check on the display that artistic variables draw no leading zeros
   (Integer_Digits is the maximum) and that each digit uses its own icon
   width; `tools/dwin/preview.py` assumes both.
