@@ -12,12 +12,12 @@ addresses, key codes): `docs/display-spec.md`.
 
 | File | What |
 |---|---|
-| `T5LCFG_272480.CFG` | configuration: landscape 0°, 115200 baud, backgrounds in file 32, touch sound on, auto upload on |
+| `T5LCFG_272480.CFG` | configuration: rotation 90° (landscape on the portrait panel), 115200 baud, backgrounds in file 32, touch sound on, auto upload on |
 | `13TouchFile.bin` | touch areas: every button sends its key code to VP 0x5000; travel speed slider |
 | `14ShowFile.bin` | display controls: numbers and state icons |
 | `32_Screens.ICL` | page backgrounds, SK pages 0–25, EN pages 50–75 |
 | `38_Icons0.ICL` … | digit and state icons |
-| `rotated_180/T5LCFG_272480.CFG` | the same configuration turned by 180° |
+| `rotated_270/T5LCFG_272480.CFG` | the same configuration with rotation 270° (picture turned by 180° against the default) |
 | `preview.jpg`, `preview_en.jpg` | all pages as the generator expects the display to draw them, with example values |
 | `preview_touch.jpg` | the same with the touch areas and their key codes |
 
@@ -42,10 +42,11 @@ no longer used.
 
 ### Picture upside down
 
-Copy `rotated_180/T5LCFG_272480.CFG` over `DWIN_SET/T5LCFG_272480.CFG` on the
-card and flash again (only the CFG file is needed: a card with just
-`DWIN_SET/T5LCFG_272480.CFG` is enough). Touch is rotated together with
-the picture.
+The panel is portrait (272 × 480); the configuration turns the picture by
+90° to landscape. If it comes out upside down, copy
+`rotated_270/T5LCFG_272480.CFG` over `DWIN_SET/T5LCFG_272480.CFG` on the card
+and flash again (a card with just `DWIN_SET/T5LCFG_272480.CFG` is enough).
+Touch is rotated together with the picture.
 
 ## Trying it without the stand firmware
 

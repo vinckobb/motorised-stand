@@ -280,10 +280,11 @@ def main(out):
         pages_recs[pid] = recs
     (dwin / "13TouchFile.bin").write_bytes(dgus.touch_file(touch_recs))
     (dwin / "14ShowFile.bin").write_bytes(dgus.display_file(pages_recs, max(pages_recs)))
-    (dwin / "T5LCFG_272480.CFG").write_bytes(dgus.cfg_bytes(rotation=dgus.ROT_0))
-    alt = out / "rotated_180"
+    # the panel is portrait (272 x 480): rotation 90° gives the landscape UI
+    (dwin / "T5LCFG_272480.CFG").write_bytes(dgus.cfg_bytes(rotation=dgus.ROT_90))
+    alt = out / "rotated_270"
     alt.mkdir(exist_ok=True)
-    (alt / "T5LCFG_272480.CFG").write_bytes(dgus.cfg_bytes(rotation=dgus.ROT_180))
+    (alt / "T5LCFG_272480.CFG").write_bytes(dgus.cfg_bytes(rotation=dgus.ROT_270))
     print(f"{len(touch_recs)} touch areas, {sum(map(len, pages_recs.values()))} display controls")
 
 

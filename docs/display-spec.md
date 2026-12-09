@@ -325,9 +325,9 @@ restarts.
 
 - Confirm the connector pin order of the CXSW043_02 and that its TX idles at
   3.3 V.
-- Orientation: the DWIN_SET is built for 0° (`display/DWIN_SET`). If the
-  picture is upside down, use the 180° configuration file in
-  `display/rotated_180/` (section in `display/README.md`).
+- Orientation: the panel is portrait; at 0° the picture stood on its side,
+  so the DWIN_SET uses 90°. If it is upside down, use the 270° configuration
+  file in `display/rotated_270/` (section in `display/README.md`).
 - Check on the display that artistic variables draw no leading zeros
   (Integer_Digits is the maximum) and that each digit uses its own icon
   width; `tools/dwin/preview.py` assumes both.
