@@ -160,6 +160,7 @@ private:
     bool noReplyEvent = false;
     bool activity = false;
 
+    unsigned long takeoverSince = 0;
     uint32_t loopMaxUs = 0;
     uint32_t lastLoopStart = 0;
     unsigned long lastJoystickUpdate = 0;

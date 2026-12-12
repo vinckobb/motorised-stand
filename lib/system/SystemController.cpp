@@ -48,6 +48,10 @@ void SystemController::update()
     const int8_t limitHit = motionController.enforceLimits();
     if (limitHit != 0 && currentState == State::Manual)
     {
+        if (move.active)
+        {
+            Serial.println("Move: stopped by an endstop");
+        }
         move.active = false;
         limitEvent = limitHit;
         invalidateZero(limitHit > 0 ? "upper endstop hit" : "lower endstop hit");
@@ -72,7 +76,7 @@ void SystemController::update()
         lastJoystickUpdate = now;
         joystick.update();
         handleButton(joystick.takeButtonEvent());
-        if (joystick.getY() != 0.0f || joystick.isButtonPressed())
+        if (fabsf(joystick.getY()) >= JOYSTICK_TAKEOVER_DEFLECTION || joystick.isButtonPressed())
         {
             activity = true;
         }
@@ -83,12 +87,28 @@ void SystemController::update()
     case State::Manual:
         if (move.active)
         {
-            /* The joystick takes over from a positioning move */
-            if (joystick.getY() != 0.0f)
+            /* The joystick takes over from a positioning move, but only on a
+             * clear, deliberate deflection: single noisy ADC readings
+             * (stepper noise) must not stop the move */
+            if (fabsf(joystick.getY()) >= JOYSTICK_TAKEOVER_DEFLECTION)
             {
-                stopMotion();
+                if (takeoverSince == 0)
+                {
+                    takeoverSince = now | 1;
+                }
+                else if (now - takeoverSince >= JOYSTICK_TAKEOVER_MS)
+                {
+                    Serial.println("Move: stopped, joystick took over");
+                    takeoverSince = 0;
+                    move.active = false;
+                    motionController.stop();
+                }
             }
             else
+            {
+                takeoverSince = 0;
+            }
+            if (move.active)
             {
                 updatePositioning();
             }
@@ -346,6 +366,10 @@ void SystemController::cancelHoming()
 
 void SystemController::stopMotion()
 {
+    if (move.active)
+    {
+        Serial.println("Move: stopped (STOP)");
+    }
     move.active = false;
     if (currentState == State::Manual)
     {
@@ -458,6 +482,7 @@ void SystemController::updatePositioning()
         }
     }
     move.active = false;
+    Serial.printf("Move: ended at Z %ld um (target %ld um)\n", (long)zUm(), (long)move.targetUm);
 }
 
 uint8_t SystemController::moveProgress() const

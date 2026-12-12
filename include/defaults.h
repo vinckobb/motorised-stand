@@ -92,6 +92,13 @@
 
 #define JOYSTICK_UPDATE_INTERVAL_MS                 10
 
+/* A positioning move (GO TO, steps, stored positions) is stopped by the
+ * joystick only after a deflection of at least this much (0..1) lasting
+ * JOYSTICK_TAKEOVER_MS, so ADC noise from the running motor cannot stop it.
+ * The same deflection wakes a dimmed display. */
+#define JOYSTICK_TAKEOVER_DEFLECTION                0.25f
+#define JOYSTICK_TAKEOVER_MS                        150
+
 /* ---------------------------------------------------------------------------
  * Button
  * ------------------------------------------------------------------------- */
