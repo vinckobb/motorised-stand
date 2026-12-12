@@ -88,6 +88,9 @@ private:
     bool isOnline = false;
     bool resync = false;
     unsigned long lastRx = 0;
+    /* Time of the current poll(): frames are stamped with it, so lastRx is
+     * never ahead of the time the offline check uses */
+    unsigned long pollTime = 0;
     unsigned long lastKeepAlive = 0;
     int lastReportedPage = -1;
 };

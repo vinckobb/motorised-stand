@@ -234,12 +234,14 @@ void DwinLink::poll(unsigned long now)
         return;
     }
 
+    pollTime = now;
     /* Bounded, so a flood of bytes cannot stall the loop */
     for (int n = 0; n < 128 && serial->available() > 0; n++)
     {
         handleByte(serial->read());
     }
 
+    /* lastRx is set from pollTime, never later than now */
     if (isOnline && now - lastRx > OFFLINE_AFTER_MS)
     {
         isOnline = false;
@@ -290,7 +292,7 @@ void DwinLink::handleByte(uint8_t b)
 
 void DwinLink::handleFrame()
 {
-    lastRx = millis();
+    lastRx = pollTime;
     if (!isOnline)
     {
         isOnline = true;
