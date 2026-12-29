@@ -1,11 +1,7 @@
 Oznacenie,Hodnota,Puzdro,Pocet
-J1,MAIN,IDC-Header_2x08_P2.54mm_Vertical,1
+J1,MAIN,IDC-Header_2x05_P2.54mm_Vertical,1
 C1,220uF/16V,CP_Radial_D6.3mm_P2.50mm,1
-C2 C4,100nF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,2
-C3,10uF/25V,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1
+C2 C3,100nF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,2
 JS1,RKJXV1224,RKJXV1224_Joystick,1
 J2,DISPLEJ,JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,1
-C5,10uF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1
-F1,PTC 1A/6V,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,1
-J3,USB LED,USB_A_CONNFLY_DS1095-WNR0,1
-J4,12V OUT XJ-03,BarrelJack_Horizontal,1
+C4,10uF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1

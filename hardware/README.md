@@ -1,18 +1,21 @@
-# Hardvér – rev A (návrh, zatiaľ nevyrobený)
+# Hardvér – rev B (návrh, zatiaľ nevyrobený)
 
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
-| `main/` pri základni | 100 × 80 mm | 4× M3, rozstup 93 × 73 mm | 12 V vstup, XL6009, ESP32-WROOM-32E, USB-C, TMC2209, motor, koncáky |
-| `head/` pri displeji | 80 × 50 mm | 4× M3, rozstup 73 × 43 mm | joystick (predná strana); vzadu displej, USB-A 5 V, 12 V výstup pre XJ-03 |
+| `main/` vzadu pri stĺpiku | 100 × 80 mm | 4× M3, rozstup 93 × 73 mm | 12 V vstup, XL6009, ESP32-WROOM-32E, USB-C, TMC2209, motor, koncáky, 12 V výstup pre XJ-03, USB-A 5 V pre svetlo |
+| `head/` panel vpredu, vpravo od displeja | 46 × 47 mm | 4× M3, rozstup 39 × 40 mm | joystick (predná strana), konektory displeja a kábla (zadná strana) |
 
-Projekty sú pre KiCad 7 a novší. Dosky spája plochý kábel IDC 2×8, zapojený 1:1.
+Obe dosky aj displej sú na základnej platni. Na držiak mikroskopu vedú z hlavnej dosky iba káble pre XJ-03 a svetlo.
+Popis „HORE“ na paneli označuje stranu smerom od používateľa.
+
+Projekty sú pre KiCad 7 a novší. Dosky spája plochý kábel IDC 2×5, zapojený 1:1.
 V každom priečinku je schéma v PDF, STEP model a vo `vyroba/` gerbery, BOM a pozície súčiastok.
 V STEP modeli chýbajú telá ESP32, USB konektorov, TMC2209, XL6009 a joysticku.
 
 ## Napájanie
 
-12 V jack → PTC 3 A → ochrana proti prepólovaniu (AO4407A) → `+12V` (motor, XL6009, XJ-03 cez PTC 1,5 A).
-XL6009 → jumper JP1 → `+5V` (displej, USB svetlo, ESP32).
+12 V jack → PTC 3 A → ochrana proti prepólovaniu (AO4407A) → `+12V` (motor, XL6009, J9 pre XJ-03 cez PTC 1,5 A).
+XL6009 → jumper JP1 → `+5V` (displej cez PTC 1 A, USB svetlo cez PTC 1 A, ESP32).
 USB-C napája iba 3,3 V vetvu cez diódu, takže ESP32 sa dá programovať aj bez 12 V.
 
 ## Piny ESP32
@@ -27,18 +30,15 @@ Piny z `include/board.h` sa nezmenili. Nové:
 | Stavová LED | 2 |
 | Rozširujúci konektor J7 | 19, 23, 13, 14 |
 
-## Kábel IDC 2×8
+## Kábel IDC 2×5
 
 | Pin | Signál | Pin | Signál |
 |---|---|---|---|
-| 1 | 12 V | 2 | 12 V |
-| 3 | GND | 4 | GND |
-| 5 | 5 V | 6 | 5 V |
-| 7 | GND | 8 | GND |
-| 9 | 3,3 V joystick | 10 | joystick X |
-| 11 | GND joystick | 12 | joystick Y |
-| 13 | tlačidlo | 14 | GND |
-| 15 | ESP TX → displej | 16 | displej → ESP RX |
+| 1 | 5 V | 2 | GND |
+| 3 | 3,3 V joystick | 4 | GND joystick |
+| 5 | joystick X | 6 | joystick Y |
+| 7 | tlačidlo | 8 | GND |
+| 9 | ESP TX → displej | 10 | displej → ESP RX |
 
 ## Skontrolovať pred objednaním
 
@@ -49,9 +49,11 @@ Piny z `include/board.h` sa nezmenili. Nové:
 5. **Displej:** overiť, že TX2 má úroveň 3,3 V.
 6. **ERC** spustiť v KiCade (verzia 7 ho z príkazového riadka nepodporuje).
 
+J1 (vstup, ľavá hrana) a J9 (výstup, horná hrana) sú rovnaké 12 V jacky. Adaptér patrí iba do J1, J9 obchádza ochranu proti prepólovaniu.
+
 ## Prvé oživenie
 
-1. Bez JP1, bez TMC2209 a bez kábla k displeju pripojiť 12 V.
+1. Bez JP1, bez TMC2209 a bez kábla k panelu pripojiť 12 V.
 2. Trimrom na XL6009 nastaviť 5,1 V na výstupe OUT+. Nový modul môže mať z výroby vyššie napätie.
 3. Odpojiť 12 V, nasadiť JP1, znovu pripojiť a zmerať 5 V a 3,3 V.
 4. Až potom osadiť TMC2209 a pripojiť kábel.
