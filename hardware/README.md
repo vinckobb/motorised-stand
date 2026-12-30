@@ -46,7 +46,7 @@ Piny z `include/board.h` sa nezmenili. Nové:
 
 ## Skontrolovať pred objednaním
 
-1. **XL6009:** rozstup plôšok 45,0 × 19,3 mm, používateľ potvrdil, že približne sedí. Otvory 2,2 mm dovoľujú odchýlku asi ±0,6 mm.
+1. **XL6009:** musí to byť verzia step up/down (buck-boost, zvyčajne dve cievky). Bežná step-up verzia z 12 V nespraví 5 V. Rozstup plôšok 45,0 × 19,3 mm, používateľ potvrdil, že približne sedí. Otvory 2,2 mm dovoľujú odchýlku asi ±0,6 mm.
 2. **Koncáky:** poradie J4/J5 je GND – SIG – 3,3 V, potvrdené. Kontakt musí byť NC medzi SIG a GND (nepotvrdené).
 3. **Motor:** poradie J3 je A2 – A1 – B1 – B2.
 4. **Joystick:** Ginfull Hall pre Xbox 360. Footprint je z merania a fotiek, otvory majú vôľu asi ±0,35 mm. Vytlačiť `head/sablona-1-1.pdf` v mierke 100 % a joystick priložiť.
