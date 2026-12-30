@@ -1165,75 +1165,75 @@
             (type none))))))
   (rectangle
     (start 15.24 20.32)
-    (end 97.79 63.5)
+    (end 119.38 63.5)
     (stroke
       (width 0.15)
       (type dash))
     (fill
       (type none))
-    (uuid 65dbc54e-7fbe-4acc-9ada-8bef65605527))
+    (uuid 87e153e1-aa70-4701-9db1-093bd40f8d64))
   (text "1. Kábel z hlavnej dosky (IDC 2x5, 1:1)"
     (at 16.740000000000002 23.52 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left))
-    (uuid e71009fc-8346-4dc5-8eb4-736912118a32))
+    (uuid c7154f7b-8cf4-4569-aaa3-cb0361931e10))
   (text "JGND je samostatný návrat joysticku, s GND sa spája až na hlavnej doske"
     (at 16.740000000000002 27.12 0)
     (effects
       (font
         (size 1.2 1.2))
       (justify left))
-    (uuid ff40ba2f-dd40-4c03-a016-9a1b6b5c502b))
+    (uuid 130e888a-36d9-4088-a416-97c2245307a4))
   (symbol
     (lib_id "Connector_Generic:Conn_02x05_Odd_Even")
-    (at 34.29 46.99 0)
+    (at 43.18 46.99 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 7b50f15d-7d72-5d58-b244-92d2bf6472b2)
     (property "Reference" "J1"
-      (at 34.29 38.1 0)
+      (at 43.18 38.1 0)
       (effects
         (font
           (size 1.27 1.27) bold)))
     (property "Value" "MAIN"
-      (at 34.29 55.88 0)
+      (at 43.18 55.88 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
-      (at 34.29 46.99 0)
+      (at 43.18 46.99 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 34.29 46.99 0)
+      (at 43.18 46.99 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid e9fbc0a3-2273-479f-8be3-972147b20c64))
+      (uuid 33c3bf9c-7f21-4534-9582-23033b4732e5))
     (pin "10"
-      (uuid 0b121486-2064-400c-af15-e500a618ffcd))
+      (uuid fb4804d5-9eba-41eb-9b4f-1643853541c1))
     (pin "2"
-      (uuid 04626383-faa4-4f97-b58e-ed323c0e4e46))
+      (uuid 1d579d52-36d1-49ab-aa4d-351dc4292731))
     (pin "3"
-      (uuid b94fab85-0db0-434f-b2c3-d850730282db))
+      (uuid 4236da9f-e002-4771-881b-d65d0c5bed43))
     (pin "4"
-      (uuid 2ba1adc8-aa6c-4c08-95f7-814bdde1c7b5))
+      (uuid d4419ee8-b72c-46a1-bdde-49c86a64e8fb))
     (pin "5"
-      (uuid f9c8fda8-f8fd-48db-92aa-21907cb8b716))
+      (uuid 0b289154-aef6-456b-a0da-7de22a16c1e7))
     (pin "6"
-      (uuid de017f86-cefa-4fff-9738-0d860593c6d0))
+      (uuid 79a4a854-2246-491c-b2ba-f395a2697ef3))
     (pin "7"
-      (uuid c7f3f3d5-c9f7-4a46-8ff2-5048a6ceef74))
+      (uuid 48b15f26-5489-4a6c-99f6-0d6de49838be))
     (pin "8"
-      (uuid f5c61287-a4df-4326-8dd3-3fb1ef5a4e15))
+      (uuid 8a5c43d1-7031-4f83-9d84-3070ce835b7d))
     (pin "9"
-      (uuid d406eedb-70d7-469b-baab-4295d18cfe3e))
+      (uuid ca6a35d7-2ba4-48cb-8039-512c1b2a301a))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1241,191 +1241,191 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 29.21 41.91)
-      (xy 26.67 41.91))
+      (xy 38.1 41.91)
+      (xy 25.4 41.91))
     (stroke
       (width 0)
       (type default))
-    (uuid 052c2852-c8ce-4f2f-9958-379d20f24053))
+    (uuid 215f6aaf-1bde-4b56-a70d-8836c047f6d2))
   (global_label "+5V"
     (shape input)
-    (at 26.67 41.91 180)
+    (at 25.4 41.91 180)
     (effects
       (font
         (size 1.0 1.0))
       (justify right))
-    (uuid f9ee11e1-6ca7-40ec-9e77-f3e2e9cd1d56))
+    (uuid 3ad34fb7-9272-4eb1-9a3f-edef707422a0))
   (wire
     (pts
-      (xy 41.91 52.07)
-      (xy 44.45 52.07))
+      (xy 50.8 52.07)
+      (xy 53.34 52.07))
     (stroke
       (width 0)
       (type default))
-    (uuid 96db382a-b296-4769-b46d-0f10fe9b620c))
+    (uuid 11e1d427-1c59-4fec-9a93-eb5f83089552))
   (label "DISP_RX"
-    (at 44.45 52.07 0)
+    (at 53.34 52.07 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 73c823fa-4b4d-4ff7-89d0-10168867100d))
+    (uuid 4f4a47c1-48bd-4020-921e-e89175ef7deb))
   (wire
     (pts
-      (xy 41.91 41.91)
-      (xy 44.45 41.91))
+      (xy 50.8 41.91)
+      (xy 63.5 41.91))
     (stroke
       (width 0)
       (type default))
-    (uuid 7d2d5102-6c53-418e-860c-a09c900319c0))
+    (uuid 68006abf-2007-410a-a7a3-149ea09c50b2))
   (global_label "GND"
     (shape input)
-    (at 44.45 41.91 0)
+    (at 63.5 41.91 0)
     (effects
       (font
         (size 1.0 1.0))
       (justify left))
-    (uuid 7a499fd8-8971-4c0a-ba4f-573625fbab6c))
+    (uuid 399535c3-664f-4e16-abed-ca7cecf496d9))
   (wire
     (pts
-      (xy 29.21 44.45)
-      (xy 26.67 44.45))
+      (xy 38.1 44.45)
+      (xy 35.56 44.45))
     (stroke
       (width 0)
       (type default))
-    (uuid 514d9ce8-7d5f-4824-8352-06f3859f2ac9))
+    (uuid c7ef56a4-7c23-4d3c-805e-7f0ea82a32af))
   (label "JOY_3V3"
-    (at 26.67 44.45 180)
+    (at 35.56 44.45 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 48b38215-ea3e-4fa7-ba4e-9f1461eb2b8c))
+    (uuid 363b3da9-4253-4eab-b4bb-6e4da8c0dd83))
   (wire
     (pts
-      (xy 41.91 44.45)
-      (xy 44.45 44.45))
+      (xy 50.8 44.45)
+      (xy 53.34 44.45))
     (stroke
       (width 0)
       (type default))
-    (uuid 8669c419-049d-4168-8ca9-cc30f1ca1e3d))
+    (uuid a69bb159-dd7c-4819-83df-65e27eeeddfc))
   (label "JGND"
-    (at 44.45 44.45 0)
+    (at 53.34 44.45 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid d0612052-facb-4e80-8119-3700a033d545))
+    (uuid d53c30f4-9966-41b7-8845-3e7b141528c1))
   (wire
     (pts
-      (xy 29.21 46.99)
-      (xy 26.67 46.99))
+      (xy 38.1 46.99)
+      (xy 35.56 46.99))
     (stroke
       (width 0)
       (type default))
-    (uuid a1f0d4c1-7e61-43dd-b714-d6319e56b87a))
+    (uuid 3134bccc-dc0c-4e9b-85db-f58ac1fc8b56))
   (label "JOY_X"
-    (at 26.67 46.99 180)
+    (at 35.56 46.99 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid e7d76de6-e2e1-406f-b172-65724209d8a2))
+    (uuid 5184b093-0265-4e60-b4d1-b23015e1340c))
   (wire
     (pts
-      (xy 41.91 46.99)
-      (xy 44.45 46.99))
+      (xy 50.8 46.99)
+      (xy 53.34 46.99))
     (stroke
       (width 0)
       (type default))
-    (uuid 7c56e738-98c9-4be6-86f1-23227a940eeb))
+    (uuid 5539a9cc-3c14-4c79-af3f-f6907e4511d3))
   (label "JOY_Y"
-    (at 44.45 46.99 0)
+    (at 53.34 46.99 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid ddc643a5-2f12-42f4-8318-eb8f34793ab2))
+    (uuid a8fae95c-5f8d-4e2f-8f8f-f6249868bf81))
   (wire
     (pts
-      (xy 29.21 49.53)
-      (xy 26.67 49.53))
+      (xy 38.1 49.53)
+      (xy 35.56 49.53))
     (stroke
       (width 0)
       (type default))
-    (uuid 737831f3-a37c-4809-8d0c-2645f504ee99))
+    (uuid 6be319ad-57a8-44bb-8061-960991675e71))
   (label "JOY_SW"
-    (at 26.67 49.53 180)
+    (at 35.56 49.53 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 4818c729-c495-41f5-a5a2-861f70abca24))
+    (uuid c5fe8478-0f43-470b-98f1-fd68f00eea05))
   (wire
     (pts
-      (xy 41.91 49.53)
-      (xy 44.45 49.53))
+      (xy 50.8 49.53)
+      (xy 63.5 49.53))
     (stroke
       (width 0)
       (type default))
-    (uuid ab361396-61ae-41a8-89c2-b5d80d4a58f9))
+    (uuid cec617f5-5f53-4e0e-b1dd-a57a93c07626))
   (global_label "GND"
     (shape input)
-    (at 44.45 49.53 0)
+    (at 63.5 49.53 0)
     (effects
       (font
         (size 1.0 1.0))
       (justify left))
-    (uuid 4d95cb17-13d2-46af-99d7-b31630f2efad))
+    (uuid 6a957ec6-bd20-45e1-980e-dc7c2f343232))
   (wire
     (pts
-      (xy 29.21 52.07)
-      (xy 26.67 52.07))
+      (xy 38.1 52.07)
+      (xy 35.56 52.07))
     (stroke
       (width 0)
       (type default))
-    (uuid ba8f257e-3369-485c-82e6-88f181600a20))
+    (uuid 4b7ac81d-96cf-4c05-929d-1cb12cd8659f))
   (label "DISP_TX"
-    (at 26.67 52.07 180)
+    (at 35.56 52.07 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 6246a8de-47a3-46de-9229-ebbf321c3191))
+    (uuid b4798d7d-28bf-4e4c-97f8-ecae383f8e3f))
   (symbol
     (lib_id "Device:C_Polarized")
-    (at 63.5 46.99 0)
+    (at 81.28 46.99 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid d00b53ff-253d-5ce3-a8a0-893e15d3de1d)
     (property "Reference" "C1"
-      (at 66.04 45.72 0)
+      (at 83.82000000000001 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "220uF/16V"
-      (at 66.04 48.260000000000005 0)
+      (at 83.82000000000001 48.260000000000005 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-      (at 63.5 46.99 0)
+      (at 81.28 46.99 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 63.5 46.99 0)
+      (at 81.28 46.99 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid ad550024-af02-44d1-bf23-6488bbf74493))
+      (uuid 0fe78fa6-585e-45b9-b25c-0923ac051748))
     (pin "2"
-      (uuid c794a331-588a-44f5-a73f-0356209b55f3))
+      (uuid dd9afa4b-67fd-43b7-b5b5-8fd77603dcd6))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1433,42 +1433,42 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 63.5 43.18)
-      (xy 63.5 40.64))
+      (xy 81.28 43.18)
+      (xy 81.28 40.64))
     (stroke
       (width 0)
       (type default))
-    (uuid ef0ff550-a12c-44fa-a93a-33b2e1b639e3))
+    (uuid 4965e3bf-7b17-42bf-b524-0511884384cd))
   (symbol
     (lib_id "power:+5V")
-    (at 63.5 40.64 0)
+    (at 81.28 40.64 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid d5895035-5a03-4ae5-b543-9132e78a7122)
+    (uuid c5afdd84-778c-4f87-b107-755117adec91)
     (property "Reference" "#PWR001"
-      (at 63.5 40.64 0)
+      (at 81.28 40.64 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+5V"
-      (at 63.5 37.04 0)
+      (at 81.28 37.04 0)
       (effects
         (font
           (size 1.0 1.0))))
     (property "Footprint" ""
-      (at 63.5 40.64 0)
+      (at 81.28 40.64 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 63.5 40.64 0)
+      (at 81.28 40.64 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid e55d221f-49bb-42d6-89e8-e60ad2deef76))
+      (uuid ea791386-d244-4a69-ab91-8ae4edaf8eed))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1476,42 +1476,42 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 63.5 50.8)
-      (xy 63.5 53.34))
+      (xy 81.28 50.8)
+      (xy 81.28 53.34))
     (stroke
       (width 0)
       (type default))
-    (uuid 065ac9db-d958-4f27-ac24-aa2dfe72c5f9))
+    (uuid d5df39e7-de90-4290-9672-240216f02e98))
   (symbol
     (lib_id "power:GND")
-    (at 63.5 53.34 0)
+    (at 81.28 53.34 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 4e384c01-4431-4c7a-a9c7-79ea214f6ae6)
+    (uuid c9143208-5e12-41b5-a6de-3ceda463189a)
     (property "Reference" "#PWR002"
-      (at 63.5 53.34 0)
+      (at 81.28 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 63.5 57.14 0)
+      (at 81.28 57.14 0)
       (effects
         (font
           (size 1.0 1.0))))
     (property "Footprint" ""
-      (at 63.5 53.34 0)
+      (at 81.28 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 63.5 53.34 0)
+      (at 81.28 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid fafd8aa1-cf0c-4e86-8b5d-4929a572a40f))
+      (uuid 9205b507-8090-45c2-8576-5639a6b850c4))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1519,38 +1519,38 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
-    (at 78.74 46.99 0)
+    (at 105.41 46.99 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 70c965b6-5a74-5535-bce0-f449dbb8fbd4)
     (property "Reference" "C2"
-      (at 81.28 45.72 0)
+      (at 107.95 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "100nF"
-      (at 81.28 48.260000000000005 0)
+      (at 107.95 48.260000000000005 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-      (at 78.74 46.99 0)
+      (at 105.41 46.99 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 78.74 46.99 0)
+      (at 105.41 46.99 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 2146fcd5-46d8-4985-91ce-4190df69b0ba))
+      (uuid 93896f14-3c51-4c96-b331-7da16f858188))
     (pin "2"
-      (uuid f9f9dde8-8098-4351-80d4-35c3e29013b7))
+      (uuid a597a306-461c-4910-b3db-ccbfba9f9184))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1558,42 +1558,42 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 78.74 43.18)
-      (xy 78.74 40.64))
+      (xy 105.41 43.18)
+      (xy 105.41 40.64))
     (stroke
       (width 0)
       (type default))
-    (uuid db5e52b0-317b-431b-881f-4264d0a553a3))
+    (uuid 9f8bda06-89c6-48ed-84ce-762e87cc7858))
   (symbol
     (lib_id "power:+5V")
-    (at 78.74 40.64 0)
+    (at 105.41 40.64 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 9ebe3245-1b4c-4726-a0a9-58d252dfc0b3)
+    (uuid 94ba96cc-0218-4874-98c4-c0352c58884b)
     (property "Reference" "#PWR003"
-      (at 78.74 40.64 0)
+      (at 105.41 40.64 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+5V"
-      (at 78.74 37.04 0)
+      (at 105.41 37.04 0)
       (effects
         (font
           (size 1.0 1.0))))
     (property "Footprint" ""
-      (at 78.74 40.64 0)
+      (at 105.41 40.64 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 78.74 40.64 0)
+      (at 105.41 40.64 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid b85fc4c3-6331-4467-a891-5ea724327c46))
+      (uuid fda7f1bc-08dc-4f3c-8e26-a6b2a628e99a))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1601,42 +1601,42 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 78.74 50.8)
-      (xy 78.74 53.34))
+      (xy 105.41 50.8)
+      (xy 105.41 53.34))
     (stroke
       (width 0)
       (type default))
-    (uuid 7c8914d1-782c-49ee-86c0-5b2af2121a6f))
+    (uuid 231e3850-7a48-4a4c-9816-be54284d02ce))
   (symbol
     (lib_id "power:GND")
-    (at 78.74 53.34 0)
+    (at 105.41 53.34 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 7c1f945c-4203-42f6-8d84-d494d3c480ae)
+    (uuid 36b7fd83-8be9-4800-a94c-6beb26ad979c)
     (property "Reference" "#PWR004"
-      (at 78.74 53.34 0)
+      (at 105.41 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 78.74 57.14 0)
+      (at 105.41 57.14 0)
       (effects
         (font
           (size 1.0 1.0))))
     (property "Footprint" ""
-      (at 78.74 53.34 0)
+      (at 105.41 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 78.74 53.34 0)
+      (at 105.41 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 261e99f7-b22b-45a3-831c-e9e0e12fc8ee))
+      (uuid ab210ae1-dbb0-490e-8f6e-11e8774006d5))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1644,27 +1644,27 @@
           (unit 1)))))
   (rectangle
     (start 15.24 67.31)
-    (end 135.89 147.32)
+    (end 143.51 147.32)
     (stroke
       (width 0.15)
       (type dash))
     (fill
       (type none))
-    (uuid 64787266-4786-4dde-9b4c-c1a67a1aa586))
+    (uuid 3e9c119c-1c8d-4f6c-bbea-481bc250c642))
   (text "2. Hallov joystick Ginfull (Xbox 360)"
     (at 16.740000000000002 70.51 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left))
-    (uuid e0cc70ca-1ee8-467d-9f96-096e6e4391be))
+    (uuid 773ebe2b-7be4-4005-9d4e-4188abd62009))
   (text "Polarita: oba mostíky snímača na A, alebo oba na B. Najprv zmerať na prototype!"
     (at 16.740000000000002 74.11 0)
     (effects
       (font
         (size 1.2 1.2))
       (justify left))
-    (uuid af7c9329-3800-49a4-930c-7f5f8228a0e0))
+    (uuid 8cfbc94d-6d13-4ccc-a4b4-3696bddf5b09))
   (symbol
     (lib_id "mikroskop:RKJXV_Joystick")
     (at 41.91 93.98 0)
@@ -1694,27 +1694,27 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "3"
-      (uuid 8956b6c2-e664-4093-aef3-f9536fb5be7b))
+      (uuid 9efd869c-38e7-48bf-bf5d-4d5c2ca3bd41))
     (pin "2"
-      (uuid 738a7428-7165-4d09-991f-513916419cb4))
+      (uuid 62d4978f-c30e-40e3-bea7-d9042eb86ff5))
     (pin "1"
-      (uuid 52ae3147-a02d-4b2b-bafd-2ed8491950df))
+      (uuid 1030a75d-6487-44d9-b21a-e0ca6c710de4))
     (pin "6"
-      (uuid 27128f99-8c70-4d89-8b80-cdeb43de02c6))
+      (uuid ad2d5586-32c1-4c0e-ab98-83d048e26647))
     (pin "5"
-      (uuid cab228a4-6233-44e6-b69b-fb0059d8b5a7))
+      (uuid e9dd253c-e46a-45b5-a050-e0d0a1cbfa4b))
     (pin "4"
-      (uuid 6c5868b6-dae6-48e3-a9f1-cc8c6c73f36c))
+      (uuid c1b03fe5-3cb7-43a8-aa10-f9713d126213))
     (pin "A"
-      (uuid 61b3f02f-4f72-4da1-8cce-33959e2a6a5e))
+      (uuid 07e321a8-fea8-42db-98ea-369958682984))
     (pin "B"
-      (uuid 0285e679-f727-4aaf-9be9-fd261e1fa2bb))
+      (uuid 320047aa-8b69-425e-b4f2-1129bcdfb5a3))
     (pin "C"
-      (uuid e055b774-536b-4b30-b9a1-51afabb54713))
+      (uuid 0eada069-48b7-40f1-92ac-e15131cf44a4))
     (pin "D"
-      (uuid 0bca22a2-c0f4-42b7-bb25-e1fa5df67514))
+      (uuid 1c515bd2-a4a2-4c79-bee9-827892722f8e))
     (pin "MP"
-      (uuid d4da4b79-fcc4-4b6a-a64a-f7e20dddd841))
+      (uuid ca20ccec-989f-40e0-8089-21e33264ea0c))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1727,14 +1727,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid dfa99b9a-aab6-47f4-84ac-eb0f52e0ae5f))
+    (uuid cff9e1b3-17b9-4a3b-a5c4-ac4ba731075a))
   (label "ORG_3"
     (at 24.13 88.9 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 8758ecff-d04e-4127-a311-4523b05516d3))
+    (uuid 8a88f997-45fc-4d21-b6d4-0599cef7de4b))
   (wire
     (pts
       (xy 26.67 91.44)
@@ -1742,14 +1742,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid e3bb6544-8643-420b-aa1e-d1fd327499f8))
+    (uuid caf6bc1a-5c04-490a-be80-9eb39c018149))
   (label "JOY_Y"
     (at 24.13 91.44 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid ec7ab6ff-1d5f-48f0-9742-7f3f776ebb1f))
+    (uuid 1d416bdf-6db2-4b01-aeb1-d39d0269d1b0))
   (wire
     (pts
       (xy 26.67 93.98)
@@ -1757,14 +1757,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid b6328bf1-92a6-43b0-a154-8332f3b32613))
+    (uuid 124a2423-5459-4a4b-9ccf-b97ef56b55cb))
   (label "ORG_1"
     (at 24.13 93.98 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 42fe6dfc-8ec3-493f-9762-7849971d104e))
+    (uuid 23232baa-20cc-45fe-b773-43edfa7bd19f))
   (wire
     (pts
       (xy 26.67 96.52)
@@ -1772,14 +1772,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid a70dc6a2-8df7-4078-9a18-8f35a975800d))
+    (uuid 5e48607d-60a2-4d2d-83a7-ab6a1c484626))
   (label "BLK_3"
     (at 24.13 96.52 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid b60c221a-0cf3-437f-ad1f-fa8dc89787f4))
+    (uuid c6009905-d17e-4b96-bd30-e29b71d38a8d))
   (wire
     (pts
       (xy 26.67 99.06)
@@ -1787,14 +1787,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid d84b2a13-b93f-4270-894c-93ca70482003))
+    (uuid a6f96959-421f-41d5-b9af-2d0bd13afcf3))
   (label "JOY_X"
     (at 24.13 99.06 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 9b02bf43-be80-4b63-a66a-0f86e082abf1))
+    (uuid 1e28b7aa-4f35-4e45-9649-f3ca557e502f))
   (wire
     (pts
       (xy 26.67 101.6)
@@ -1802,14 +1802,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 1bd14497-1808-4374-a5c1-7a085c7756ee))
+    (uuid 2409289c-3f09-4f11-98e7-58489f375cfd))
   (label "BLK_1"
     (at 24.13 101.6 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid b760af86-cbf1-4ead-89a0-7e4f34f9c572))
+    (uuid b1b9eb19-80f8-4c63-976b-61e1b682fc11))
   (wire
     (pts
       (xy 57.15 88.9)
@@ -1817,88 +1817,88 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 60134e4a-c611-4ac9-93ec-4426559a5848))
+    (uuid cf96731c-6062-4d0f-bd14-73a787f31317))
   (label "JOY_SW"
     (at 59.69 88.9 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 5479332b-1f0a-4181-9f06-a10c2ddae0ae))
+    (uuid 4573e034-b9c5-4f6e-a2c7-87163c10966e))
   (no_connect
     (at 57.15 91.44)
-    (uuid d3e60628-f7ff-47ae-96d1-7393a42bc88f))
+    (uuid 4f38eb45-7327-44ae-99da-7d95c0f5bc6a))
   (no_connect
     (at 57.15 93.98)
-    (uuid 26e0fca7-dc08-4d03-9f3f-e5fa73f3897d))
+    (uuid 1311c31f-f9a7-4bf0-8720-18dc27e8a75e))
   (wire
     (pts
       (xy 57.15 96.52)
-      (xy 59.69 96.52))
+      (xy 67.31 96.52))
     (stroke
       (width 0)
       (type default))
-    (uuid f52216bd-8bec-49ab-bade-ab66239fca73))
+    (uuid 1ff24ce4-1aa0-4782-9961-36adf2ec4a3b))
   (global_label "GND"
     (shape input)
-    (at 59.69 96.52 0)
+    (at 67.31 96.52 0)
     (effects
       (font
         (size 1.0 1.0))
       (justify left))
-    (uuid e4752389-36d1-4f17-8e0b-f5159fa1fa75))
+    (uuid 60a2c97e-68f8-42de-81a5-fe8f067a397b))
   (wire
     (pts
       (xy 57.15 99.06)
-      (xy 59.69 99.06))
+      (xy 67.31 99.06))
     (stroke
       (width 0)
       (type default))
-    (uuid bf701f6f-b234-4650-8414-49116c03d08d))
+    (uuid 24b8b404-99ef-4492-86b4-3c1030c779e0))
   (global_label "GND"
     (shape input)
-    (at 59.69 99.06 0)
+    (at 67.31 99.06 0)
     (effects
       (font
         (size 1.0 1.0))
       (justify left))
-    (uuid 9bb23cb8-493a-4cfe-bc30-27e6e0efb9ed))
+    (uuid 406ce3a3-2988-4289-85bf-1b97ec05cc8b))
   (symbol
     (lib_id "Jumper:SolderJumper_3_Open")
-    (at 87.63 93.98 0)
+    (at 95.25 93.98 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid b2cd6c01-d462-5b7d-8801-156c06613e72)
     (property "Reference" "JP1"
-      (at 93.21 97.29 0)
+      (at 100.83 97.29 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "A/B"
-      (at 93.21 99.39 0)
+      (at 100.83 99.39 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
-      (at 87.63 93.98 0)
+      (at 95.25 93.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 87.63 93.98 0)
+      (at 95.25 93.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 2f85bd85-3e06-4df1-958b-ef88f2d30bc5))
+      (uuid 65f17dfb-4f9d-4d28-b648-ba57368148e4))
     (pin "2"
-      (uuid dcf81a0a-d605-4d43-ba4a-f5c8b29f77fc))
+      (uuid 0841489d-78b4-47f7-89fe-e88337f9d858))
     (pin "3"
-      (uuid aa5edfa7-bf61-4cc6-be5e-c5858496c5e5))
+      (uuid 10885a95-b36e-47a9-a240-65e71155f641))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1906,85 +1906,85 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 82.55 93.98)
-      (xy 80.01 93.98))
+      (xy 90.17 93.98)
+      (xy 87.63 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid 4720fc10-1624-4fe0-a917-d1058b4e1aa8))
+    (uuid 095a441b-1626-44d9-b59b-83e741f3591f))
   (label "JOY_3V3"
-    (at 80.01 93.98 180)
+    (at 87.63 93.98 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 9e2ad522-f392-49b7-8fb5-a3d88f67fc28))
+    (uuid 399a8d80-2dac-4394-af3b-93b204496ae1))
   (wire
     (pts
-      (xy 87.63 97.79)
-      (xy 87.63 100.33))
+      (xy 95.25 97.79)
+      (xy 95.25 100.33))
     (stroke
       (width 0)
       (type default))
-    (uuid f0c2d2ba-b303-473f-9ebc-e2e88989b0fe))
+    (uuid d5f2df03-cd82-4ec4-bf1e-83917fe8240b))
   (label "ORG_1"
-    (at 87.63 100.33 270)
+    (at 95.25 100.33 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 491e9e22-e1e8-4fc2-947d-ed07ff7edbba))
+    (uuid 6139f5bb-9157-4e13-b0e5-2c13efe6014e))
   (wire
     (pts
-      (xy 92.71 93.98)
-      (xy 95.25 93.98))
+      (xy 100.33 93.98)
+      (xy 102.87 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid 1112b7d2-3267-4a4e-b28c-cc49bc98f9b8))
+    (uuid a888b00c-e4e1-416b-95d6-97e858ea15d6))
   (label "JGND"
-    (at 95.25 93.98 0)
+    (at 102.87 93.98 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid cec2edb8-6648-4d68-a868-6d315e443c61))
+    (uuid c4e289c5-872a-42ba-b22d-450009f0684e))
   (symbol
     (lib_id "Jumper:SolderJumper_3_Open")
-    (at 116.84 93.98 0)
+    (at 124.46 93.98 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid d0f21a99-1fc1-5c8e-b8c0-2e8b83932d11)
     (property "Reference" "JP2"
-      (at 122.42 97.29 0)
+      (at 130.04 97.29 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "A/B"
-      (at 122.42 99.39 0)
+      (at 130.04 99.39 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
-      (at 116.84 93.98 0)
+      (at 124.46 93.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 116.84 93.98 0)
+      (at 124.46 93.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid da830d59-075f-429b-b706-23c07d4b33bd))
+      (uuid cbed3aa5-bcff-491e-b184-76df7d9a6e30))
     (pin "2"
-      (uuid 51283e24-7e0f-48e2-8000-32a286e7c0df))
+      (uuid 5714cf85-3d5b-4e60-a292-adb296385a92))
     (pin "3"
-      (uuid 982564e6-8ae9-40d4-8fdb-8253168dfd35))
+      (uuid c2023196-bd10-4c99-96be-94d2d384565b))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -1992,49 +1992,49 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 111.76 93.98)
-      (xy 109.22 93.98))
+      (xy 119.38 93.98)
+      (xy 116.84 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid 4cff5ade-fe1a-48ea-a34c-b0a463e8bf86))
+    (uuid e71bf08d-bed8-4b2a-8d5b-446e92c22011))
   (label "JGND"
-    (at 109.22 93.98 180)
+    (at 116.84 93.98 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 1aa22cbd-67bb-4c9d-acd0-3d711cab116e))
+    (uuid 7c59397c-3ba0-41c5-a349-bc274d897ec1))
   (wire
     (pts
-      (xy 116.84 97.79)
-      (xy 116.84 100.33))
+      (xy 124.46 97.79)
+      (xy 124.46 100.33))
     (stroke
       (width 0)
       (type default))
-    (uuid 41da3c65-b8a2-4dc4-be6e-f96321dfa09f))
+    (uuid ea06b22d-7f16-4a61-ae7f-419daceff88d))
   (label "ORG_3"
-    (at 116.84 100.33 270)
+    (at 124.46 100.33 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid d18dbcff-1ddb-4c85-a379-da45d06627d0))
+    (uuid 0550dc42-6e4c-4662-9cd8-da6e9a46ec1c))
   (wire
     (pts
-      (xy 121.92 93.98)
-      (xy 124.46 93.98))
+      (xy 129.54 93.98)
+      (xy 132.08 93.98))
     (stroke
       (width 0)
       (type default))
-    (uuid 73097c47-65e2-446f-bbd4-afd4a2156d6a))
+    (uuid 5fd47c35-a0cf-4d88-8bee-8070ffa3425c))
   (label "JOY_3V3"
-    (at 124.46 93.98 0)
+    (at 132.08 93.98 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid ad925d68-b128-493b-8bc1-8e75a0cd396f))
+    (uuid f6da72d3-03bd-4534-980d-856cf8aecb9b))
   (symbol
     (lib_id "Jumper:SolderJumper_3_Open")
     (at 34.29 128.27 0)
@@ -2066,11 +2066,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 7ce40c10-81b5-42eb-a617-3296ccd175d3))
+      (uuid 637833e0-ae5e-49ed-b3bf-64bf48f0eb92))
     (pin "2"
-      (uuid bff03616-5855-4da2-a451-76f652a0b542))
+      (uuid 519652c4-7a4a-46d2-a20e-baa676266a97))
     (pin "3"
-      (uuid 71a77f68-3537-41d2-9794-51eac3801448))
+      (uuid b617d1c6-0b77-4355-af6c-8d639a2e4ac7))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2083,14 +2083,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid a3847285-37c1-4b98-9a60-a97a23bff686))
+    (uuid ad09a8d8-79c2-4150-81c8-84be448e83e7))
   (label "JOY_3V3"
     (at 26.67 128.27 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid b07ab6bc-437d-437c-934f-796306e27602))
+    (uuid 368cebe5-413b-4072-ade1-9552e54d7e12))
   (wire
     (pts
       (xy 34.29 132.08)
@@ -2098,14 +2098,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 25f53c2f-1c1a-4791-a79b-a1f4bf18f687))
+    (uuid d29b5adf-c395-457f-823f-a29a9d2f23c4))
   (label "BLK_1"
     (at 34.29 134.62 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 492bf40d-a7a1-4c87-9d70-af5192e56462))
+    (uuid 8047a459-7b7c-446a-be37-319ef44707f0))
   (wire
     (pts
       (xy 39.37 128.27)
@@ -2113,14 +2113,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 0872db25-1804-4325-94c7-b554246e5169))
+    (uuid 692fb6ae-7a11-4d00-94c2-8ad49c4dda75))
   (label "JGND"
     (at 41.91 128.27 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 10e05793-3dc6-4b6e-926d-0d8faa695a52))
+    (uuid caf46c85-b52d-4516-9aac-c11917ddb8a2))
   (symbol
     (lib_id "Jumper:SolderJumper_3_Open")
     (at 63.5 128.27 0)
@@ -2152,11 +2152,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid f6dde0ff-c9fb-4361-88d4-885b95129d4c))
+      (uuid a13d2816-0e6f-4ba9-9514-c3ca8110e020))
     (pin "2"
-      (uuid 0953dd8a-1dc5-483c-a61c-88477fddd986))
+      (uuid 0ee3cf48-b09a-44e0-b2a0-2caff7fe96f0))
     (pin "3"
-      (uuid 6e1e2bf2-c082-44fb-aaa2-1a6c9d68ad25))
+      (uuid 19835e43-67a3-417f-9ddc-775ac241aaf1))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2169,14 +2169,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 760a791a-816d-43e8-9bd5-c21dbe8f23b7))
+    (uuid b6fd5b87-23a7-48ab-b2fb-ffe3913ce328))
   (label "JGND"
     (at 55.88 128.27 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid e6ff25b2-2ee2-458e-acc8-4d58802fdcd2))
+    (uuid 240a8736-2077-439e-97eb-04e987f7db39))
   (wire
     (pts
       (xy 63.5 132.08)
@@ -2184,14 +2184,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 86bef1a0-bb98-4daa-b789-a64a24a7251a))
+    (uuid 43b5de42-ad84-470d-bbbb-553a605b4945))
   (label "BLK_3"
     (at 63.5 134.62 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 420bb4e1-e502-467d-977a-293100d63ceb))
+    (uuid 3a6ef2f7-772d-4397-9a57-253c7cae5a64))
   (wire
     (pts
       (xy 68.58 128.27)
@@ -2199,14 +2199,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid e6eaa357-f5ed-44fa-977f-f7470f0c7abe))
+    (uuid 63457b61-59c8-4ad1-b25a-6d81d4bab103))
   (label "JOY_3V3"
     (at 71.12 128.27 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 4c4f6583-6127-4cfb-8c27-7b61b7a92171))
+    (uuid 0966932e-a1f7-413a-8be4-9fa9f0deba22))
   (symbol
     (lib_id "Device:C")
     (at 90.17 128.27 0)
@@ -2238,9 +2238,9 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid c72881ab-5461-47a5-9fc7-bc4165c5686f))
+      (uuid edab0f2e-8c3c-42d9-a3b6-0de07907f19c))
     (pin "2"
-      (uuid f6f0fed4-4323-466c-b76f-864c25673a1f))
+      (uuid a5531bbc-8914-44bb-873d-f1d7c215cc70))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2253,14 +2253,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid ea7cb56b-eb6c-4c2a-abce-28747d84010c))
+    (uuid c4752da2-168f-4118-a22c-9907d968f241))
   (label "JOY_3V3"
     (at 90.17 121.92 90)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 0ec0987b-f2e3-4b5d-8967-9619ad7aff48))
+    (uuid 998124f3-2dc8-48da-addf-01988cc81d2c))
   (wire
     (pts
       (xy 90.17 132.08)
@@ -2268,14 +2268,14 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 4b11da49-f4fa-4a14-a3da-40af02e80839))
+    (uuid baf2aa83-8113-48fe-8741-d63cbffcd65c))
   (label "JGND"
     (at 90.17 134.62 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 3d5da251-de3b-4b46-b571-62868d08bd04))
+    (uuid 94925eda-67ed-4eaf-9e9f-e41e4880495a))
   (rectangle
     (start 15.24 151.13)
     (end 85.09 196.85)
@@ -2284,61 +2284,61 @@
       (type dash))
     (fill
       (type none))
-    (uuid c63651eb-4bd6-4b9e-8379-e37e3fb37ef6))
+    (uuid 082ea623-8466-4297-9346-7376c1d3b231))
   (text "3. Displej DWIN 4.3 palca (UART2)"
     (at 16.740000000000002 154.32999999999998 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left))
-    (uuid dc778f85-e9cc-4df4-9c68-99d1b2f627b0))
+    (uuid d791c315-f38b-45e0-b0f1-eec65b9304cf))
   (text "Poradie pinov rovnaké ako na displeji: GND TX4 TX2 RX2 RX4 +5V"
     (at 16.740000000000002 157.93 0)
     (effects
       (font
         (size 1.2 1.2))
       (justify left))
-    (uuid 943356d7-06f6-4e6c-8f0e-ff70bf45d4bf))
+    (uuid 532c93b7-9b5a-4c64-b939-2180b066080e))
   (symbol
     (lib_id "Connector_Generic:Conn_01x06")
-    (at 34.29 177.8 0)
+    (at 43.18 177.8 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid b6410f37-ba23-5df0-94ef-4edbf19a21d3)
     (property "Reference" "J2"
-      (at 34.29 168.91 0)
+      (at 43.18 168.91 0)
       (effects
         (font
           (size 1.27 1.27) bold)))
     (property "Value" "DISPLEJ"
-      (at 34.29 189.23 0)
+      (at 43.18 189.23 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
-      (at 34.29 177.8 0)
+      (at 43.18 177.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 34.29 177.8 0)
+      (at 43.18 177.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 12785e1c-51bf-4bbb-88ea-0e236287bd51))
+      (uuid 011aaf88-ae2a-4905-bc66-6d4130b34e9a))
     (pin "2"
-      (uuid e21cc68c-5857-4843-8bf0-66cf34bb2e05))
+      (uuid 308f7c00-a327-4da9-96d3-776e9f71fb60))
     (pin "3"
-      (uuid 952a690e-42e6-4ca6-8085-45e7c23ce426))
+      (uuid bf262453-d521-4a07-a6fb-04aaa66a526b))
     (pin "4"
-      (uuid c78db36c-5dcb-4c89-b8db-41cad2dfa605))
+      (uuid 0e720e07-7c87-4645-a41d-15253021c2b9))
     (pin "5"
-      (uuid af70b461-b302-4625-b736-dd16df22cb1c))
+      (uuid daead604-3c0f-42ff-be0b-da63a0f12cdb))
     (pin "6"
-      (uuid 82ceb1b8-ff5f-4d40-9afc-734b5329b832))
+      (uuid 7999f654-876c-4cca-a303-47bcbe032282))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2346,106 +2346,106 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 29.21 172.72)
-      (xy 26.67 172.72))
+      (xy 38.1 172.72)
+      (xy 25.4 172.72))
     (stroke
       (width 0)
       (type default))
-    (uuid 09cf7b10-8bcb-47b8-b2ac-7084f1cb4453))
+    (uuid e71a57fc-97ee-4cd1-8830-526dc34f1a96))
   (global_label "GND"
     (shape input)
-    (at 26.67 172.72 180)
+    (at 25.4 172.72 180)
     (effects
       (font
         (size 1.0 1.0))
       (justify right))
-    (uuid edd62009-cd82-4003-98b3-6e912e60e32a))
+    (uuid fb8ee36d-1a6c-4dbf-9799-262a75d8ee4c))
   (no_connect
-    (at 29.21 175.26)
-    (uuid fbbdc01a-34b0-4171-bcb7-3c629ff43772))
+    (at 38.1 175.26)
+    (uuid 8b45aa23-05c5-4359-b2ad-ca79a6d0b884))
   (wire
     (pts
-      (xy 29.21 177.8)
-      (xy 26.67 177.8))
+      (xy 38.1 177.8)
+      (xy 35.56 177.8))
     (stroke
       (width 0)
       (type default))
-    (uuid bfe2e5b6-8963-449a-a6da-cba01a0e080b))
+    (uuid 1a65d49a-4bd9-4fc0-bbe3-886f8d9b4276))
   (label "DISP_RX"
-    (at 26.67 177.8 180)
+    (at 35.56 177.8 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid ab0f8ddd-3afe-4e63-9a9d-71c48c62f1ce))
+    (uuid 4a96bfb2-9513-4b10-908a-eb4f1fc3dc81))
   (wire
     (pts
-      (xy 29.21 180.34)
-      (xy 26.67 180.34))
+      (xy 38.1 180.34)
+      (xy 35.56 180.34))
     (stroke
       (width 0)
       (type default))
-    (uuid 3280f486-cadb-4154-bd68-708c18627545))
+    (uuid 5b297bf8-301f-40b0-a92a-0db385240560))
   (label "DISP_TX"
-    (at 26.67 180.34 180)
+    (at 35.56 180.34 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid efaf9c49-4dff-43a8-8ec4-913719822d05))
+    (uuid 65ecadff-947e-4e2b-82ab-785e5d2a1441))
   (no_connect
-    (at 29.21 182.88)
-    (uuid 7348a441-b099-42f1-ab89-7f357c26db82))
+    (at 38.1 182.88)
+    (uuid 6a3275c9-74d2-475c-80bb-2faade9c5fdb))
   (wire
     (pts
-      (xy 29.21 185.42)
-      (xy 26.67 185.42))
+      (xy 38.1 185.42)
+      (xy 25.4 185.42))
     (stroke
       (width 0)
       (type default))
-    (uuid e8b16fd1-f373-4d9e-a8d4-5e1cba9b61c4))
+    (uuid 3b6fcc12-29c8-4e66-9ddc-cd6d9f69f242))
   (global_label "+5V"
     (shape input)
-    (at 26.67 185.42 180)
+    (at 25.4 185.42 180)
     (effects
       (font
         (size 1.0 1.0))
       (justify right))
-    (uuid b766f010-c18f-413b-b82d-bd3529b91a07))
+    (uuid 2ae0d610-58fa-4b1f-960e-2c81e0fe9122))
   (symbol
     (lib_id "Device:C")
-    (at 50.8 177.8 0)
+    (at 59.69 177.8 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid f357514e-3da5-5ceb-ab1d-65c0c0f4a490)
     (property "Reference" "C4"
-      (at 53.339999999999996 176.53 0)
+      (at 62.23 176.53 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "10uF"
-      (at 53.339999999999996 179.07000000000002 0)
+      (at 62.23 179.07000000000002 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-      (at 50.8 177.8 0)
+      (at 59.69 177.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 50.8 177.8 0)
+      (at 59.69 177.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid b9863968-3102-4767-ac0f-0799b32a5954))
+      (uuid 3cdbe6ce-9601-4976-9956-d25e613984b6))
     (pin "2"
-      (uuid 62d31417-018c-4488-a14c-661e5e8fa762))
+      (uuid b2758136-89d0-447a-9a91-7202cd18672c))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2453,42 +2453,42 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 50.8 173.99)
-      (xy 50.8 171.45))
+      (xy 59.69 173.99)
+      (xy 59.69 171.45))
     (stroke
       (width 0)
       (type default))
-    (uuid d06c2f11-f027-48e9-9dcb-9d86bca74004))
+    (uuid 9f59408d-2c78-4645-b658-2b1e9cd248e5))
   (symbol
     (lib_id "power:+5V")
-    (at 50.8 171.45 0)
+    (at 59.69 171.45 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid ed424a2a-f734-4c8d-b565-9c145d79e765)
+    (uuid 819c5476-8266-4730-b809-e07908c9fa58)
     (property "Reference" "#PWR005"
-      (at 50.8 171.45 0)
+      (at 59.69 171.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+5V"
-      (at 50.8 167.85 0)
+      (at 59.69 167.85 0)
       (effects
         (font
           (size 1.0 1.0))))
     (property "Footprint" ""
-      (at 50.8 171.45 0)
+      (at 59.69 171.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 50.8 171.45 0)
+      (at 59.69 171.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 9d359e94-29cf-4ead-bb1a-07db91346711))
+      (uuid 45e88b95-b0af-4c45-a38a-3fd8b0a729ea))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2496,42 +2496,42 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 50.8 181.61)
-      (xy 50.8 184.15))
+      (xy 59.69 181.61)
+      (xy 59.69 184.15))
     (stroke
       (width 0)
       (type default))
-    (uuid 55f51c71-a997-4c7f-b48e-ca3d080c8eab))
+    (uuid fd9dce84-054c-4303-89c2-0ce71426e6c2))
   (symbol
     (lib_id "power:GND")
-    (at 50.8 184.15 0)
+    (at 59.69 184.15 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
-    (uuid 90283761-0563-4d80-a7a8-24fb251ee5aa)
+    (uuid 2a488575-9ee1-472d-bb17-657fd3ad4e5a)
     (property "Reference" "#PWR006"
-      (at 50.8 184.15 0)
+      (at 59.69 184.15 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 50.8 187.95000000000002 0)
+      (at 59.69 187.95000000000002 0)
       (effects
         (font
           (size 1.0 1.0))))
     (property "Footprint" ""
-      (at 50.8 184.15 0)
+      (at 59.69 184.15 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 50.8 184.15 0)
+      (at 59.69 184.15 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid a43f93b0-55e2-40d4-b041-09a89ffac2ea))
+      (uuid 2e092518-a361-409c-82d4-96e05ec52e51))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2545,14 +2545,14 @@
       (type dash))
     (fill
       (type none))
-    (uuid 4331cfa1-e0da-4452-a6e9-6554411cef12))
+    (uuid eb33382b-4bf1-4889-8e03-c584ed17871a))
   (text "4. Montáž"
     (at 16.740000000000002 203.85999999999999 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left))
-    (uuid c3fa9c6a-5e32-46e6-8d9e-a7ae3c9e1e50))
+    (uuid 806c0330-45a7-4235-9970-d8dd26d46055))
   (symbol
     (lib_id "Mechanical:MountingHole")
     (at 24.13 217.17 0)
@@ -2714,7 +2714,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid af2a7a96-66ec-4c5a-95de-f874c1d9bc4c))
+      (uuid 3242ec61-73e3-4e0a-b3cf-1ece7ab245ce))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2727,42 +2727,15 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 3f138ab9-c883-457d-858e-c64811f9ae20))
-  (symbol
-    (lib_id "power:+5V")
-    (at 87.63 219.71 0)
-    (unit 1)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (uuid a89ef35e-06c7-4dbe-bffc-a70680833685)
-    (property "Reference" "#PWR007"
-      (at 87.63 219.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "+5V"
-      (at 87.63 216.11 0)
-      (effects
-        (font
-          (size 1.0 1.0))))
-    (property "Footprint" ""
-      (at 87.63 219.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 87.63 219.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 2f7ffef3-1f91-4401-be30-8ec3f937f5b4))
-    (instances
-      (project "mikroskop-head"
-        (path "/27006843-d408-5a75-8313-e95cd3db670c"
-          (reference "#PWR007")
-          (unit 1)))))
+    (uuid 5828668a-e5f0-47be-ab21-8107e3a8b512))
+  (global_label "+5V"
+    (shape input)
+    (at 87.63 219.71 270)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right))
+    (uuid 3e730f46-e933-4034-bb34-00df44c2c637))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 104.14 217.17 0)
@@ -2792,7 +2765,7 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 4dc78b2c-e698-4204-8777-4bdf69479bc2))
+      (uuid 0693ed34-245c-4d66-a660-59fb0470ce41))
     (instances
       (project "mikroskop-head"
         (path "/27006843-d408-5a75-8313-e95cd3db670c"
@@ -2805,42 +2778,15 @@
     (stroke
       (width 0)
       (type default))
-    (uuid 0146246b-f73b-42c9-9a64-c0c274358a51))
-  (symbol
-    (lib_id "power:GND")
-    (at 104.14 219.71 0)
-    (unit 1)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (uuid 376c2763-2750-4c6c-a2ce-770ecd4e839a)
-    (property "Reference" "#PWR008"
-      (at 104.14 219.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 104.14 223.51000000000002 0)
-      (effects
-        (font
-          (size 1.0 1.0))))
-    (property "Footprint" ""
-      (at 104.14 219.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 104.14 219.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 2779ce36-0cfa-4ae7-be03-850d10c206c1))
-    (instances
-      (project "mikroskop-head"
-        (path "/27006843-d408-5a75-8313-e95cd3db670c"
-          (reference "#PWR008")
-          (unit 1)))))
+    (uuid 5321e32a-9256-40b1-9cf8-60408d947845))
+  (global_label "GND"
+    (shape input)
+    (at 104.14 219.71 270)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right))
+    (uuid f40cbe9d-4e07-4ab2-b80b-d61baa18b41b))
   (sheet_instances
     (path "/"
       (page "1"))))

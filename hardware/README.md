@@ -1,6 +1,7 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
 Hlavná doska je rev D, panel rev C.
+Na tlač: `schema-a-osadenie.pdf` (schéma a osadzovacie výkresy na A4), `suciastky.pdf` (súčiastky a dôvod použitia).
 
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
