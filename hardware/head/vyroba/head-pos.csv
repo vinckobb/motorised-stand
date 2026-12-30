@@ -1,8 +1,8 @@
 Ref,Val,Package,PosX,PosY,Rot,Side
 "C1","220uF/16V","CP_Radial_D6.3mm_P2.50mm",57.000000,-74.000000,0.000000,bottom
 "C2","100nF","C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",57.000000,-79.500000,0.000000,bottom
-"C3","100nF","C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",88.500000,-66.000000,90.000000,bottom
+"C3","100nF","C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",88.700000,-85.500000,90.000000,bottom
 "C4","10uF","C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",57.000000,-67.500000,0.000000,bottom
-"J1","MAIN","IDC-Header_2x05_P2.54mm_Vertical",78.100000,-90.200000,90.000000,bottom
+"J1","MAIN","IDC-Header_2x05_P2.54mm_Vertical",78.100000,-91.200000,90.000000,bottom
 "J2","DISPLEJ","JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",66.750000,-54.700000,0.000000,bottom
-"JS1","RKJXV1224","RKJXV1224_Joystick",73.000000,-70.500000,0.000000,top
+"JS1","Ginfull Hall X360","Ginfull_Hall_X360_Joystick",73.000000,-70.500000,0.000000,top

@@ -1,6 +1,6 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
-Hlavná doska je rev C, panel rev B.
+Hlavná doska aj panel sú rev C.
 
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
@@ -47,9 +47,21 @@ Piny z `include/board.h` sa nezmenili. Nové:
 1. **XL6009:** rozstup plôšok 45,0 × 19,3 mm, používateľ potvrdil, že približne sedí. Otvory 2,2 mm dovoľujú odchýlku asi ±0,6 mm.
 2. **Koncáky:** poradie J4/J5 je GND – SIG – 3,3 V, potvrdené. Kontakt musí byť NC medzi SIG a GND (nepotvrdené).
 3. **Motor:** poradie J3 je A2 – A1 – B1 – B2.
-4. **Joystick – panel neobjednávať.** Footprint je pre potenciometrový Alps RKJXV122400R. Skutočný joystick je Hallov modul Ginfull pre Xbox 360: má iný rozstup nožičiek (asi 15 × 13,5 mm) a oranžový a čierny snímač majú podľa návodu ConsoleMods navzájom prehodené napájanie a GND. Treba premerať a prerobiť.
+4. **Joystick:** Ginfull Hall pre Xbox 360. Footprint je z merania a fotiek, otvory majú vôľu asi ±0,35 mm. Vytlačiť `head/sablona-1-1.pdf` v mierke 100 % a joystick priložiť.
 5. **Displej:** overiť, že TX2 má úroveň 3,3 V.
 6. **ERC** spustiť v KiCade (verzia 7 ho z príkazového riadka nepodporuje).
+
+## Polarita joysticku (JP1–JP4 na zadnej strane panela)
+
+Oranžový a čierny snímač môžu mať napájanie zapojené opačne. Pred osadením treba polaritu zistiť na prototype, bez napájania, multimetrom na prepískanie.
+
+| Snímač | Krajný pin | Mostíky | 3,3 V na tomto pine | GND na tomto pine |
+|---|---|---|---|---|
+| Oranžový | bližší k tlačidlu | JP1 + JP2 | oba na A | oba na B |
+| Čierny | bližší k oranžovému snímaču | JP3 + JP4 | oba na A | oba na B |
+
+Mostíky sú z výroby otvorené. Nikdy nespájať všetky tri plôšky jedného mostíka, skratuje to 3,3 V a GND.
+Ak sa os hýbe opačne, zmení sa smer vo firmvéri, nie mostíky.
 
 ## Konektory na zadnej hrane
 
@@ -65,7 +77,7 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 - Krabička hlavnej dosky: 107 × 87 × 41 mm, vzadu vľavo, asi 46 mm od stĺpika kvôli zástrčke USB-C. `case_tray`, `case_lid`.
 - Tlač: kryt pultu šikmým čelom nadol, veko vrchom nadol. STL nie sú otočené, 3MF sú rozložené pre podložku 256 × 256 mm.
 - Skrutky do plastu: príchytky, panel, kryt pultu a veko M3×10, hlavná doska M3×8, na platňu M4 so zápustnou hlavou.
-- Zatiaľ netlačiť. Otvor pre joystick sa môže zmeniť, poloha otvorov a okna displeja je z fotiek a výšky modulov sú odhad.
+- Zatiaľ netlačiť. Poloha otvorov a okna displeja je z fotiek a výšky modulov sú odhad.
 
 ## Prvé oživenie
 
