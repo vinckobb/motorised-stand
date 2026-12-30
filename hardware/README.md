@@ -5,7 +5,7 @@ Hlavná doska je rev C, panel rev B.
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
 | `main/` vzadu pri stĺpiku | 100 × 80 mm | 4× M3, rozstup 93 × 73 mm | 12 V vstup, XL6009, ESP32-WROOM-32E, USB-C, TMC2209, motor, koncáky, 12 V výstup pre XJ-03, USB-A 5 V pre svetlo |
-| `head/` panel v pulte vpredu, vpravo od displeja | 46 × 47 mm | 4× M3, rozstup 39 × 40 mm | joystick (predná strana), konektory displeja a kábla (zadná strana) |
+| `head/` panel v pulte vzadu vpravo pri stĺpiku, vpravo od displeja | 46 × 47 mm | 4× M3, rozstup 39 × 40 mm | joystick (predná strana), konektory displeja a kábla (zadná strana) |
 
 Obe dosky aj displej sú na základnej platni. Na držiak mikroskopu vedú z hlavnej dosky iba káble pre XJ-03 a svetlo.
 Popis „HORE“ na paneli označuje stranu smerom od používateľa.
@@ -59,13 +59,14 @@ Footprint oboch jackov je rovnaký, pri osádzaní ich nezameniť.
 
 ## Pult pre displej a joystick (`pult/`)
 
-184 × 96 × 67 mm, sklon 25°, displej na šírku s konektorom vpravo, joystick vpravo od neho.
+184 × 86 × 90 mm, sklon 40°, stojí vzadu vpravo pri stĺpiku. Displej na šírku s konektorom vpravo, joystick vpravo od neho.
 `panel.py` je parametrický model (CadQuery), z neho sú STL a `pult-zostava.step`.
 
 - Tlač: `skelet.stl` čelom nadol, `dno.stl`, `prichytka-4x.stl` 4×.
 - Displej držia 4 príchytky s čapmi 2,7 mm v rohových otvoroch. Medzi sklo a rám patrí penová páska 0,8 mm.
-- Skrutky do plastu: 4× M3×10 (príchytky), 4× M3×10 (panel), 4× M3×10 so zápustnou hlavou (boky). Dno na platňu 2× M4 so zápustnou hlavou.
+- Skrutky do plastu: 4× M3×10 (príchytky), 4× M3×10 (panel), 4× M3×10 so zápustnou hlavou (2 vpredu, 2 vzadu). Dno na platňu 2× M4 so zápustnou hlavou.
 - Montáž: najprv priskrutkovať dno na platňu, potom naň nasadiť skelet.
+- Kábel k hlavnej doske vychádza vľavo dole popred stĺpik. K microSD sa dá dostať až po zložení skeletu.
 - Obrys displeja 122 × 73 mm je zmeraný, poloha otvorov, okna a microSD je odčítaná z fotiek.
 
 ## Prvé oživenie

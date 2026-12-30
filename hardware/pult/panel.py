@@ -1,6 +1,6 @@
 """Pult pre displej a joystick. Lokalna sustava: u sirka, v hore po sklone, w von z celnej plochy."""
 import cadquery as cq, math, os
-A=25.0; W=184.0; L=106.0; H0=22.0; T=3.0            # sklon, sirka, dlzka cela, predna vyska, stena
+A=40.0; W=184.0; L=112.0; H0=18.0; T=3.0            # sklon, sirka, dlzka cela, predna vyska, stena
 FO=0.8; LCD=5.9; PCB=1.6                            # pena, hrubka LCD pred doskou, doska
 ca,sa=math.cos(math.radians(A)),math.sin(math.radians(A)); D=L*ca; HB=H0+L*sa
 pl=cq.Plane(origin=(0,0,H0),xDir=(1,0,0),normal=(0,-sa,ca))   # w=0 je vonkajsia plocha
@@ -35,17 +35,19 @@ sd=P(-T-FO-LCD-PCB-7).center(0,dv+25.5).rect(12,20).extrude(12); shell=shell.cut
 # dno so 4 blokmi, skrutky M3 z bokov
 gap=.3
 bottom=cq.Workplane('XY').box(W-2*T-2*gap,D-2*T-2*gap,F,centered=False).translate((T+gap,T+gap,0)).edges('|Z').fillet(1)
-YS=(16.0,D-14.0); ZS=9.0
-for y in YS:
+XS=(20.0,W-14.0); ZS=9.0
+def ycyl(x,y,r,l): return cq.Workplane('XZ',origin=(x,y,ZS)).circle(r).extrude(-l)      # valec v smere +y
+for x in XS:
     for s in(0,1):
-        x0=T+gap if s==0 else W-T-gap-9
-        bottom=bottom.union(cq.Workplane('XY').box(9,10,10.5,centered=False).translate((x0,y-5,F-.5)))
-        xs=0 if s==0 else W
-        d=1 if s==0 else -1
-        shell=shell.cut(cq.Workplane('YZ',origin=(xs-d,0,0)).center(y,ZS).circle(1.7).extrude(d*(T+2)))
-        shell=shell.cut(cq.Workplane('YZ',origin=(xs-d*.01,0,0)).center(y,ZS).circle(3.1).workplane(offset=d*1.8).circle(1.7).loft())
-        bottom=bottom.cut(cq.Workplane('YZ',origin=(x0+(0 if s==0 else 9),0,0)).center(y,ZS).circle(1.3).extrude(d*9))
-for x in(30,W-30):
+        y0=T+gap if s==0 else D-T-gap-9
+        bottom=bottom.union(cq.Workplane('XY').box(10,9,10.5,centered=False).translate((x-5,y0,F-.5)))
+        shell=shell.cut(ycyl(x,-1 if s==0 else D-T-1,1.7,T+2))
+        cone=cq.Workplane('XZ',origin=(x,0 if s==0 else D,ZS)).circle(3.1).workplane(offset=-1.8 if s==0 else 1.8).circle(1.7).loft()
+        shell=shell.cut(cone)
+        bottom=bottom.cut(ycyl(x,y0,1.3,9))
+# vyvod kabla vlavo k stlpiku
+shell=shell.cut(cq.Workplane('XY').box(12,18,9,centered=(True,True,False)).translate((0,38,F+.5)))
+for x in(40,W-40):
     for y in(D/2,):
         bottom=bottom.cut(cq.Workplane('XY').center(x,y).circle(2.2).extrude(F)).cut(cq.Workplane('XY',origin=(x,y,F-2.3)).circle(2.2).workplane(offset=2.31).circle(4.5).loft())
 # prichytka 4x: diera na skrutku a cap do otvoru displeja
