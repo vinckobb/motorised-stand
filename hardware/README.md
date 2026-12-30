@@ -47,7 +47,7 @@ Piny z `include/board.h` sa nezmenili. Nové:
 1. **XL6009:** rozstup plôšok 45,0 × 19,3 mm, používateľ potvrdil, že približne sedí. Otvory 2,2 mm dovoľujú odchýlku asi ±0,6 mm.
 2. **Koncáky:** poradie J4/J5 je GND – SIG – 3,3 V, potvrdené. Kontakt musí byť NC medzi SIG a GND (nepotvrdené).
 3. **Motor:** poradie J3 je A2 – A1 – B1 – B2.
-4. **Joystick:** objednať presne Alps RKJXV122400R (nožičky krytu 12,65 × 10,0 mm). Joystick z prototypu má asi 15 × 13,5 mm a na dosku nesadne.
+4. **Joystick – panel neobjednávať.** Footprint je pre potenciometrový Alps RKJXV122400R. Skutočný joystick je Hallov modul Ginfull pre Xbox 360: má iný rozstup nožičiek (asi 15 × 13,5 mm) a oranžový a čierny snímač majú podľa návodu ConsoleMods navzájom prehodené napájanie a GND. Treba premerať a prerobiť.
 5. **Displej:** overiť, že TX2 má úroveň 3,3 V.
 6. **ERC** spustiť v KiCade (verzia 7 ho z príkazového riadka nepodporuje).
 
@@ -57,17 +57,15 @@ Zľava: J1 12 V vstup (5,5 × 2,1 mm), J9 12 V výstup pre XJ-03 (5,5 × 2,5 mm)
 Zástrčka 2,1 mm sa do J9 nezasunie. Kábel pre XJ-03 potrebuje na strane dosky zástrčku 5,5 × 2,5 mm.
 Footprint oboch jackov je rovnaký, pri osádzaní ich nezameniť.
 
-## Pult pre displej a joystick (`pult/`)
+## Krabičky (`krabicky/`)
 
-184 × 86 × 90 mm, sklon 40°, stojí vzadu vpravo pri stĺpiku. Displej na šírku s konektorom vpravo, joystick vpravo od neho.
-`panel.py` je parametrický model (CadQuery), z neho sú STL a `pult-zostava.step`.
+Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
-- Tlač: `skelet.stl` čelom nadol, `dno.stl`, `prichytka-4x.stl` 4×.
-- Displej držia 4 príchytky s čapmi 2,7 mm v rohových otvoroch. Medzi sklo a rám patrí penová páska 0,8 mm.
-- Skrutky do plastu: 4× M3×10 (príchytky), 4× M3×10 (panel), 4× M3×10 so zápustnou hlavou (2 vpredu, 2 vzadu). Dno na platňu 2× M4 so zápustnou hlavou.
-- Montáž: najprv priskrutkovať dno na platňu, potom naň nasadiť skelet.
-- Kábel k hlavnej doske vychádza vľavo dole popred stĺpik. K microSD sa dá dostať až po zložení skeletu.
-- Obrys displeja 122 × 73 mm je zmeraný, poloha otvorov, okna a microSD je odčítaná z fotiek.
+- Pult pre displej a joystick: 184 × 86 × 90 mm, sklon 40°, vzadu vpravo pri stĺpiku. `console_cover`, `console_base`, 4× `clip`.
+- Krabička hlavnej dosky: 107 × 87 × 41 mm, vzadu vľavo, asi 46 mm od stĺpika kvôli zástrčke USB-C. `case_tray`, `case_lid`.
+- Tlač: kryt pultu šikmým čelom nadol, veko vrchom nadol. STL nie sú otočené, 3MF sú rozložené pre podložku 256 × 256 mm.
+- Skrutky do plastu: príchytky, panel, kryt pultu a veko M3×10, hlavná doska M3×8, na platňu M4 so zápustnou hlavou.
+- Zatiaľ netlačiť. Otvor pre joystick sa môže zmeniť, poloha otvorov a okna displeja je z fotiek a výšky modulov sú odhad.
 
 ## Prvé oživenie
 
