@@ -40,6 +40,6 @@ F3 F4,PTC 1A/16V,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,2
 J6,PANEL,IDC-Header_2x05_P2.54mm_Vertical,1
 R16,47R,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1
 F2,PTC 1.5A/24V,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,1
-J9,12V OUT XJ-03,BarrelJack_Horizontal,1
+J9,12V OUT 5.5x2.5,BarrelJack_Horizontal,1
 J8,USB LED,USB_A_CONNFLY_DS1095-WNR0,1
 J7,GPIO,PinHeader_1x06_P2.54mm_Vertical,1
