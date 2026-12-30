@@ -1,6 +1,6 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
-Hlavná doska aj panel sú rev C.
+Hlavná doska je rev D, panel rev C.
 
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
@@ -19,6 +19,8 @@ V STEP modeli chýbajú telá ESP32, USB konektorov, TMC2209, XL6009 a joysticku
 12 V jack → PTC 3 A → ochrana proti prepólovaniu (AO4407A) → `+12V` (motor, XL6009, J9 pre XJ-03 cez PTC 1,5 A).
 XL6009 → jumper JP1 → `+5V` (displej cez PTC 1 A, USB svetlo cez PTC 1 A, ESP32).
 USB-C napája iba 3,3 V vetvu cez diódu, takže ESP32 sa dá programovať aj bez 12 V.
+
+USB prevodník je CH340G s kryštálom 12 MHz (Y1) a 2× 22 pF (C20, C21). Dá sa osadiť aj CH340C, vtedy Y1, C20 a C21 neosadzovať.
 
 ## Piny ESP32
 
