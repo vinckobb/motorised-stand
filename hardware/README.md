@@ -76,19 +76,19 @@ Footprint oboch jackov je rovnaký, pri osádzaní ich nezameniť.
 
 Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
-### Krabička hlavnej dosky: 123 × 90 × 39 mm
+### Krabička hlavnej dosky: 123 × 87 × 39 mm
 
 `case_tray` (spodok), `case_lid` (kryt). Oba sú otočené na tlač a nepotrebujú podpery.
 
 1. Do spodku aj krytu vlepiť po 4 magnety 5 × 3 mm. Pred lepením overiť polaritu, páry sa musia priťahovať.
 2. Spodok priskrutkovať na platňu 4× M4 so zápustnou hlavou (rozstup 60 × 42 mm).
-3. Dosku položiť dnu rovno zhora, nezasúva sa.
+3. Dosku položiť dnu na doraz dopredu a zasunúť asi 2,3 mm dozadu, jacky a USB-A vojdú do svojich otvorov.
 4. Dosku priskrutkovať 4× M3×8 a nasadiť kryt. Vpredu je zárez pre prst.
 
-- Zadná stena je rovná a doska je od nej o 6 mm ďalej. Jacky a USB-A končia asi 4,7 mm pod vonkajším povrchom, preto majú otvory tvar zástrčiek: jacky do priemeru 11,2 mm, USB-A do 16 × 8 mm. Susedné otvory sú prepojené, lebo stena medzi nimi by bola tenšia než 0,8 mm.
+- Zadná stena je rovná, hrubá 2 mm. Čelá jackov sú v jej rovine, USB-A je asi 0,1 mm pod ňou.
 - USB-C je dostupné len po zložení krytu. Medzi konektorom a stenou je asi 11,8 mm: pri zapájaní treba asi 6,7 mm na koncovku, takže hlava uhlovej zástrčky môže byť hrubá najviac asi 5 mm. S väčšou treba dosku vybrať. Miesto mení parameter `usb_room` v `case_tray`.
 - J3, J4, J5 a J6 sa zapájajú zhora. V kryte má každý kábel vlastný výrez.
-- Odstup od zadnej steny mení parameter `rear_gap` v `case_tray`.
+- Vôľa okolo konektorov je 0,3 mm na stranu (`fit`).
 
 ### Replika dosky (`krabicky/pcb-replika/`)
 
