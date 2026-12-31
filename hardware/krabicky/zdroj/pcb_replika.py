@@ -153,7 +153,7 @@ print("moduly hotovo")
 # --- potlac: vacsie pismo, aby sa dalo vytlacit 0,4 mm tryskou ---
 def label(t, x, y, h=2.2, rot=0, z=0):
     add("white", cq.Workplane().text(t, h/.72, .4, kind="bold", font="DejaVu Sans").rotate((0,0,0),(0,0,1), rot).translate((x, y, T+z)))
-LAB = [("REV E", 24, 2.6, 2.4, 0), ("IN", 5.6, 69.2, 2.2, 90), ("OUT", 25.6, 62.4, 2.0, 0), ("5V", 35.0, 63.4, 2.2, 0), ("UP", 13.3, 48.9, 2.2, 0), ("DN", 13.3, 37.4, 2.2, 0),
+LAB = [("REV D", 24, 2.6, 2.4, 0), ("IN", 5.6, 69.2, 2.2, 90), ("OUT", 25.6, 62.4, 2.0, 0), ("5V", 35.0, 63.4, 2.2, 0), ("UP", 13.3, 48.9, 2.2, 0), ("DN", 13.3, 37.4, 2.2, 0),
        ("USB-C", 95.4, 42.5, 1.8, 0), ("MOTOR", 55.0, 70.0, 2.0, 0), ("PANEL", 80.5, 13.2, 1.8, 0)]
 for l in LAB: label(*l)
 
