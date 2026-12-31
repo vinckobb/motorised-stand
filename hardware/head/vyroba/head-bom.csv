@@ -3,6 +3,5 @@ J1,MAIN,IDC-Header_2x05_P2.54mm_Vertical,1
 C1,220uF/16V,CP_Radial_D6.3mm_P2.50mm,1
 C2 C3,100nF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,2
 JS1,Ginfull Hall X360,Ginfull_Hall_X360_Joystick,1
-JP1 JP2 JP3 JP4,A/B,SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm,4
 J2,DISPLEJ,JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,1
 C4,10uF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1

@@ -5,7 +5,7 @@
   (title_block
     (title "Mikroskop – panel s joystickom")
     (date "2026-12-29")
-    (rev "C"))
+    (rev "D"))
   (lib_symbols
     (symbol "Connector_Generic:Conn_02x05_Odd_Even"
       (pin_names
@@ -1658,7 +1658,7 @@
         (size 2 2) bold)
       (justify left))
     (uuid 773ebe2b-7be4-4005-9d4e-4188abd62009))
-  (text "Polarita: oba mostíky snímača na A, alebo oba na B. Najprv zmerať na prototype!"
+  (text "Polarita zmeraná: GND = oranžový pin 1 a čierny pin 6, 3,3 V = piny 3 a 4."
     (at 16.740000000000002 74.11 0)
     (effects
       (font
@@ -1728,7 +1728,7 @@
       (width 0)
       (type default))
     (uuid cff9e1b3-17b9-4a3b-a5c4-ac4ba731075a))
-  (label "ORG_3"
+  (label "JOY_3V3"
     (at 24.13 88.9 180)
     (effects
       (font
@@ -1758,7 +1758,7 @@
       (width 0)
       (type default))
     (uuid 124a2423-5459-4a4b-9ccf-b97ef56b55cb))
-  (label "ORG_1"
+  (label "JGND"
     (at 24.13 93.98 180)
     (effects
       (font
@@ -1773,7 +1773,7 @@
       (width 0)
       (type default))
     (uuid 5e48607d-60a2-4d2d-83a7-ab6a1c484626))
-  (label "BLK_3"
+  (label "JGND"
     (at 24.13 96.52 180)
     (effects
       (font
@@ -1803,7 +1803,7 @@
       (width 0)
       (type default))
     (uuid 2409289c-3f09-4f11-98e7-58489f375cfd))
-  (label "BLK_1"
+  (label "JOY_3V3"
     (at 24.13 101.6 180)
     (effects
       (font
@@ -1863,350 +1863,6 @@
         (size 1.0 1.0))
       (justify left))
     (uuid 406ce3a3-2988-4289-85bf-1b97ec05cc8b))
-  (symbol
-    (lib_id "Jumper:SolderJumper_3_Open")
-    (at 95.25 93.98 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid b2cd6c01-d462-5b7d-8801-156c06613e72)
-    (property "Reference" "JP1"
-      (at 100.83 97.29 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "A/B"
-      (at 100.83 99.39 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
-      (at 95.25 93.98 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 95.25 93.98 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 65f17dfb-4f9d-4d28-b648-ba57368148e4))
-    (pin "2"
-      (uuid 0841489d-78b4-47f7-89fe-e88337f9d858))
-    (pin "3"
-      (uuid 10885a95-b36e-47a9-a240-65e71155f641))
-    (instances
-      (project "mikroskop-head"
-        (path "/27006843-d408-5a75-8313-e95cd3db670c"
-          (reference "JP1")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 90.17 93.98)
-      (xy 87.63 93.98))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 095a441b-1626-44d9-b59b-83e741f3591f))
-  (label "JOY_3V3"
-    (at 87.63 93.98 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 399a8d80-2dac-4394-af3b-93b204496ae1))
-  (wire
-    (pts
-      (xy 95.25 97.79)
-      (xy 95.25 100.33))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid d5f2df03-cd82-4ec4-bf1e-83917fe8240b))
-  (label "ORG_1"
-    (at 95.25 100.33 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 6139f5bb-9157-4e13-b0e5-2c13efe6014e))
-  (wire
-    (pts
-      (xy 100.33 93.98)
-      (xy 102.87 93.98))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid a888b00c-e4e1-416b-95d6-97e858ea15d6))
-  (label "JGND"
-    (at 102.87 93.98 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid c4e289c5-872a-42ba-b22d-450009f0684e))
-  (symbol
-    (lib_id "Jumper:SolderJumper_3_Open")
-    (at 124.46 93.98 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid d0f21a99-1fc1-5c8e-b8c0-2e8b83932d11)
-    (property "Reference" "JP2"
-      (at 130.04 97.29 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "A/B"
-      (at 130.04 99.39 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
-      (at 124.46 93.98 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 124.46 93.98 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid cbed3aa5-bcff-491e-b184-76df7d9a6e30))
-    (pin "2"
-      (uuid 5714cf85-3d5b-4e60-a292-adb296385a92))
-    (pin "3"
-      (uuid c2023196-bd10-4c99-96be-94d2d384565b))
-    (instances
-      (project "mikroskop-head"
-        (path "/27006843-d408-5a75-8313-e95cd3db670c"
-          (reference "JP2")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 119.38 93.98)
-      (xy 116.84 93.98))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid e71bf08d-bed8-4b2a-8d5b-446e92c22011))
-  (label "JGND"
-    (at 116.84 93.98 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 7c59397c-3ba0-41c5-a349-bc274d897ec1))
-  (wire
-    (pts
-      (xy 124.46 97.79)
-      (xy 124.46 100.33))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid ea06b22d-7f16-4a61-ae7f-419daceff88d))
-  (label "ORG_3"
-    (at 124.46 100.33 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 0550dc42-6e4c-4662-9cd8-da6e9a46ec1c))
-  (wire
-    (pts
-      (xy 129.54 93.98)
-      (xy 132.08 93.98))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 5fd47c35-a0cf-4d88-8bee-8070ffa3425c))
-  (label "JOY_3V3"
-    (at 132.08 93.98 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid f6da72d3-03bd-4534-980d-856cf8aecb9b))
-  (symbol
-    (lib_id "Jumper:SolderJumper_3_Open")
-    (at 34.29 128.27 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid e9089a55-a227-5614-a5d4-2b694752bcc0)
-    (property "Reference" "JP3"
-      (at 39.87 131.58 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "A/B"
-      (at 39.87 133.68 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
-      (at 34.29 128.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 34.29 128.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 637833e0-ae5e-49ed-b3bf-64bf48f0eb92))
-    (pin "2"
-      (uuid 519652c4-7a4a-46d2-a20e-baa676266a97))
-    (pin "3"
-      (uuid b617d1c6-0b77-4355-af6c-8d639a2e4ac7))
-    (instances
-      (project "mikroskop-head"
-        (path "/27006843-d408-5a75-8313-e95cd3db670c"
-          (reference "JP3")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 29.21 128.27)
-      (xy 26.67 128.27))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid ad09a8d8-79c2-4150-81c8-84be448e83e7))
-  (label "JOY_3V3"
-    (at 26.67 128.27 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 368cebe5-413b-4072-ade1-9552e54d7e12))
-  (wire
-    (pts
-      (xy 34.29 132.08)
-      (xy 34.29 134.62))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid d29b5adf-c395-457f-823f-a29a9d2f23c4))
-  (label "BLK_1"
-    (at 34.29 134.62 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 8047a459-7b7c-446a-be37-319ef44707f0))
-  (wire
-    (pts
-      (xy 39.37 128.27)
-      (xy 41.91 128.27))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 692fb6ae-7a11-4d00-94c2-8ad49c4dda75))
-  (label "JGND"
-    (at 41.91 128.27 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid caf46c85-b52d-4516-9aac-c11917ddb8a2))
-  (symbol
-    (lib_id "Jumper:SolderJumper_3_Open")
-    (at 63.5 128.27 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 82bfb139-3352-5de8-a7cd-38b06d7159b1)
-    (property "Reference" "JP4"
-      (at 69.08 131.58 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "A/B"
-      (at 69.08 133.68 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
-      (at 63.5 128.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 63.5 128.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid a13d2816-0e6f-4ba9-9514-c3ca8110e020))
-    (pin "2"
-      (uuid 0ee3cf48-b09a-44e0-b2a0-2caff7fe96f0))
-    (pin "3"
-      (uuid 19835e43-67a3-417f-9ddc-775ac241aaf1))
-    (instances
-      (project "mikroskop-head"
-        (path "/27006843-d408-5a75-8313-e95cd3db670c"
-          (reference "JP4")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 58.42 128.27)
-      (xy 55.88 128.27))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid b6fd5b87-23a7-48ab-b2fb-ffe3913ce328))
-  (label "JGND"
-    (at 55.88 128.27 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 240a8736-2077-439e-97eb-04e987f7db39))
-  (wire
-    (pts
-      (xy 63.5 132.08)
-      (xy 63.5 134.62))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 43b5de42-ad84-470d-bbbb-553a605b4945))
-  (label "BLK_3"
-    (at 63.5 134.62 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 3a6ef2f7-772d-4397-9a57-253c7cae5a64))
-  (wire
-    (pts
-      (xy 68.58 128.27)
-      (xy 71.12 128.27))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 63457b61-59c8-4ad1-b25a-6d81d4bab103))
-  (label "JOY_3V3"
-    (at 71.12 128.27 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 0966932e-a1f7-413a-8be4-9fa9f0deba22))
   (symbol
     (lib_id "Device:C")
     (at 90.17 128.27 0)
