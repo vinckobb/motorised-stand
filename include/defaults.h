@@ -1,8 +1,8 @@
 #pragma once
 
-#define FIRMWARE_VERSION                            "0.5"
+#define FIRMWARE_VERSION                            "0.6"
 /* Shown on the display (start-up and system page): version x 10 */
-#define FIRMWARE_VERSION_X10                        5
+#define FIRMWARE_VERSION_X10                        6
 
 #define DEBUG                                       false
 #define DEBUG_STATUS_INTERVAL_MS                    250
@@ -26,7 +26,7 @@
  * Mechanics > Microsteps must match the MS1/MS2 wiring:
  *   GND/GND = 8, 3.3V/GND = 32, GND/3.3V = 64, 3.3V/3.3V = 16 (MS1/MS2).
  *
- * UART link ON: connect PDN_UART to GPIO 16 directly and to GPIO 17 through
+ * UART link ON: connect PDN_UART to GPIO 21 directly and to GPIO 22 through
  * 1 kOhm (see docs/wiring.md). The firmware then sets the current,
  * microstepping and chopper mode and monitors driver faults.
  * ------------------------------------------------------------------------- */

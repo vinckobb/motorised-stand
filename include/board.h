@@ -17,8 +17,8 @@
 
 /* TMC2209 single-wire UART (UART2), only used with DRIVER_UART_ENABLED.
  * RX connects directly to PDN_UART, TX connects to PDN_UART through 1 kOhm */
-#define PIN_DRIVER_UART_RX      16
-#define PIN_DRIVER_UART_TX      17
+#define PIN_DRIVER_UART_RX      21
+#define PIN_DRIVER_UART_TX      22
 
 /* Endstops (fail-safe: HIGH = triggered). Slotted optical sensors with the
  * phototransistor collector on the pin and the emitter on GND, or NC switches
@@ -27,5 +27,5 @@
 #define ENDSTOP_LOWER_PIN       33
 
 /* DWIN touch display (UART1): ESP32 TX -> display RX, display TX -> ESP32 RX */
-#define PIN_DISPLAY_TX          21
-#define PIN_DISPLAY_RX          22
+#define PIN_DISPLAY_TX          17
+#define PIN_DISPLAY_RX          16

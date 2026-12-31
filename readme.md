@@ -49,7 +49,7 @@ End stops are slotted optical sensors (TCST2103/TCST2106, phototransistor to GND
 
 ### Display
 
-- DWIN T5L touch display, 480×272, UART (GPIO 21/22), own 5 V supply
+- DWIN T5L touch display, 480×272, UART (GPIO 17/16), own 5 V supply
 - Screens and the VP / key code interface: [docs/display-spec.md](docs/display-spec.md); the DWIN_SET to flash: [display/README.md](display/README.md)
 
 ## Features

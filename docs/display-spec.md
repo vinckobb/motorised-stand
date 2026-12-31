@@ -13,12 +13,12 @@ Related: `docs/firmware-requirements.md` (behaviour), `docs/wiring.md`.
 |---|---|---|
 | +5 V | separate 5 V supply | ≥ 1 A; the ESP32 5 V pin is not enough (the display restarts while flashing) |
 | GND | GND | |
-| RX | GPIO 21 (UART1 TX) | |
-| TX | GPIO 22 (UART1 RX) | 3.3 V TTL |
+| RX | GPIO 17 (UART1 TX) | |
+| TX | GPIO 16 (UART1 RX) | 3.3 V TTL |
 
 - Orientation: the CFG uses 180° (checked on the display).
-- UART1, 115200 8N1. GPIO 16/17 (UART2) stay reserved for the optional
-  TMC2209 UART. GPIO 21/22 are free because the OLED (I2C) is dropped.
+- UART1, 115200 8N1. GPIO 21/22 (UART2) stay reserved for the optional
+  TMC2209 UART.
 - The display beeps itself on a touch if key sound is on (DGUS touch
   config); the firmware beeps through VP 0x00A0 for limits and errors.
 

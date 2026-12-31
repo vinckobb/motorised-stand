@@ -63,8 +63,8 @@ Two wires enable control over UART; MS1/MS2 stay at +3.3 V (UART address 3,
 
 | TMC2209 pin | Connect to                 |
 |-------------|----------------------------|
-| PDN_UART    | GPIO 16 directly (RX)      |
-| PDN_UART    | GPIO 17 through **1 kΩ** (TX) |
+| PDN_UART    | GPIO 21 directly (RX)      |
+| PDN_UART    | GPIO 22 through **1 kΩ** (TX) |
 
 Then set Settings › Driver › UART link to ON. The firmware sets the current
 (setting "motor current", the potentiometer no longer has an effect),
@@ -112,8 +112,8 @@ firmware change.
 |-------------|------------|------|
 | +5 V        | separate 5 V supply, ≥ 1 A | the ESP32 5 V pin is not enough: the display restarts while it is flashed |
 | GND         | GND        | common with the ESP32 |
-| RX          | GPIO 21 (UART1 TX) | |
-| TX          | GPIO 22 (UART1 RX) | 3.3 V TTL |
+| RX          | GPIO 17 (UART1 TX) | |
+| TX          | GPIO 16 (UART1 RX) | 3.3 V TTL |
 
 115200 8N1. The screens are flashed from an SD card (`display/README.md`);
 the interface is described in `docs/display-spec.md`.
