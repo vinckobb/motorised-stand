@@ -98,10 +98,17 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 - Pôdorys je z KiCadu. Odhad sú výšky USB-A (7 mm), XL6009 (14 mm) a TMC2209 (20 mm). Piny sú zosilnené na 1 mm, vývody pod doskou chýbajú.
 - Zdroj: `zdroj/pcb_data.py` (pcbnew) a `zdroj/pcb_replika.py` (CadQuery, KiCad 3D modely).
 
-### Pult pre displej a joystick: 184 × 86 × 90 mm
+### Pult pre displej a joystick: 192 × 73 × 79 mm
 
-Sklon 40°, vzadu vpravo pri stĺpiku. `console_cover`, `console_base`, 4× `clip`. Kryt sa tlačí šikmým čelom nadol, skrutky M3×10.
-Zatiaľ netlačiť, poloha otvorov a okna displeja je z fotiek.
+`console_cover` (predný panel) a `console_base` (spodok), sklon 40°. PETG, vrstva 0,2 mm, bez podpier. Panel sa tlačí čelom nadol.
+
+1. Do spodku aj panela vlepiť po 4 magnety 5 × 3 mm, pred lepením overiť polaritu.
+2. Spodok priskrutkovať na platňu 2× M4 so zápustnou hlavou (rozstup 132 mm).
+3. Displej aj dosku joysticku priskrutkovať zozadu do panela, spolu 8× M3×8.
+4. Plochý kábel pretiahnuť otvorom vľavo, zapojiť a položiť panel zhora. Vpredu je zárez pre prst.
+
+- Displej: doska 122 × 73 mm a sklo 106,5 × 68,5 mm sú zmerané, okno je 96,6 × 55,4 mm. **Rozstup dier 115 × 66 mm:** 66 je zmerané, 115 dopočítané, pred tlačou overiť.
+- Odhad: súčiastky za displejom do 7 mm, zástrčka displeja do 9 mm za hranu dosky (`plug_gap`), kábel IDC so zástrčkou 15 mm.
 
 ## Prvé oživenie
 
