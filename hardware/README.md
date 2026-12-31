@@ -76,7 +76,7 @@ Footprint oboch jackov je rovnaký, pri osádzaní ich nezameniť.
 
 Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
-### Krabička hlavnej dosky: 117 × 88 × 39 mm
+### Krabička hlavnej dosky: 123 × 88 × 39 mm
 
 `case_tray` (spodok), `case_lid` (kryt). Oba sú otočené na tlač a nepotrebujú podpery.
 
@@ -86,7 +86,7 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 4. Dosku priskrutkovať 4× M3×8 a nasadiť kryt. Vpredu je zárez pre prst.
 
 - Zadná stena je rovná. Jacky trčia z nej asi 1,35 mm, USB-A asi 1,25 mm.
-- USB-C je zboku a pri zasúvaní nevie vyčnievať. Má otvor v tvare konektora a zahĺbenie 13,6 × 7,6 mm pre telo zástrčky.
+- USB-C je dostupné len po zložení krytu. Medzi konektorom a stenou je asi 11,8 mm: pri zapájaní treba asi 6,7 mm na koncovku, takže hlava uhlovej zástrčky môže byť hrubá najviac asi 5 mm. S väčšou treba dosku vybrať. Miesto mení parameter `usb_room` v `case_tray`.
 - J3, J4, J5 a J6 sa zapájajú zhora. V kryte má každý kábel vlastný výrez.
 - Vôľa okolo konektorov je 0,3 mm na stranu (`fit`).
 
