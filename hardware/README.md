@@ -94,7 +94,7 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
 - `pcb_replika_4farby.3mf`: doska so súčiastkami, 4 farby. `pcb_replika.stl`: to isté v jednej farbe.
 - `pcb_diery.stl`: holá doska so všetkými dierami na skúšobné osadenie skutočných súčiastok.
-- Tlač repliky: PLA, vrstva 0,12 mm, tryska 0,4 mm, podpery **iba od podložky** (konektory trčia za dosku).
+- Tlač repliky: PLA, vrstva 0,12 mm, tryska 0,4 mm, **bez podpier**. Konektory za hranou dosky sú preto zospodu skosené pod 45° a v jackoch a USB sú podporné rebrá, skutočné zástrčky do repliky nejdú.
 - Pôdorys je z KiCadu. Odhad sú výšky USB-A (7 mm), XL6009 (14 mm) a TMC2209 (20 mm). Piny sú zosilnené na 1 mm, vývody pod doskou chýbajú.
 - Zdroj: `zdroj/pcb_data.py` (pcbnew) a `zdroj/pcb_replika.py` (CadQuery, KiCad 3D modely).
 

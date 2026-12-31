@@ -2,6 +2,7 @@
 """Replika hlavnej dosky na 3D tlac. Vstup: JSON z pcb_data.py a priecinok s KiCad STEP modelmi.
 Pouzitie: pcb_replika.py pcb.json KICAD_3D VYSTUP
 Vystup: 4 farebne casti (green/black/grey/white) + spojeny STL, a hola doska s dierami.
+Tlaci sa bez podpier: previsy su skosene, vyplnene alebo podoprete rebrami.
 Poloha a podorys su z KiCadu. ODHAD vysky: USB-A, XL6009, TMC2209 (oznacene # ODHAD)."""
 import json, sys, os, math
 import cadquery as cq, numpy as np, trimesh, manifold3d as m3
@@ -100,22 +101,27 @@ for f in D["fp"]:
         for p in f["pads"]: add("grey", cbox(*p["at"], 1.0, 1.0, 0, top))      # piny 0,64 mm su zosilnene na 1,0 mm
         if i[0] == "I":
             add("black", cbox((f["pads"][0]["at"][0]+f["pads"][-1]["at"][0])/2, 6.77, 14, 5, 0, 2.2))
+            add("black", box(69.45, 89.75, 2.35, 11.35, 0, .4))                 # plny spodok
     elif i.startswith("BarrelJack"):
         ss = model(f); add("black", ss[0]); add("grey", ss[1])
         add("black", box(x-4.4, x+4.4, y-.0, y+13.4, 0, 1.2))                    # plne dno
+        add("grey", box(x-.4, x+.4, y+2.0, y+13.2, 1.0, 6.0))                    # rebro pod kolikom
 print("SMD+THT hotovo")
 
 # --- USB-A: podorys 14,5 x 14,0 z KiCadu, vyska 7,0 ODHAD ---
 f = FP["J8"]; x0, y0 = f["at"][0]-10.75, f["at"][1]-1.01; x1, y1 = x0+14.5, y0+14.0; H = 7.0
-shell = box(x0, x1, y0, y1, 0, H).cut(box(x0+.8, x1-.8, y0+3, y1+1, .8, H-.8))
-add("grey", shell.cut(box(x0+3, x0+4.6, y0+5, y0+9, H-1, H+1)).cut(box(x1-4.6, x1-3, y0+5, y0+9, H-1, H+1)))
+shell = box(x0, x1, y0, y1, 0, H).cut(box(x0+.8, x1-.8, y0+3, y1+1, .8, H-.8).edges("|Y and >Z").chamfer(1.2))   # sikme rohy stropu
+add("grey", shell.cut(box(x0+3, x0+4.6, y0+5, y0+9, H-.4, H+1)).cut(box(x1-4.6, x1-3, y0+5, y0+9, H-.4, H+1)))
 add("white", box(x0+1.7, x1-1.7, y0+2.8, y1-1.0, 3.7, 5.6))                    # jazycek s kontaktmi
+for u in (x0+1.7, (x0+x1)/2-.5, x1-2.7): add("white", box(u, u+1.0, y0+2.8, y1-1.0, .7, 3.8))  # rebra pod jazyckom
+add("white", box((x0+x1)/2-.5, (x0+x1)/2+.5, y0+2.8, y1-1.0, 5.5, H-.7))          # stredne rebro pod stropom
 # --- USB-C: 8,94 x 3,2, dlzka 7,3 ---
 yc = 36.5
 c = cq.Workplane("YZ").center(yc, 1.6).rect(8.94, 3.2).extrude(7.3).edges("|X").fillet(1.35)
 c = c.union(cq.Workplane("YZ").center(yc, .5).rect(7.0, 1.0).extrude(7.3))
 i_ = cq.Workplane("YZ").center(yc, 1.6).rect(7.8, 2.1).extrude(6).edges("|X").fillet(.9).translate((1.3+.01, 0, 0))
-add("grey", c.cut(i_).translate((92.75, 0, T))); add("black", cq.Workplane("YZ").center(yc, 1.6).rect(6.4, .8).extrude(5.4).translate((93.8, 0, T)))
+add("grey", c.cut(i_).translate((92.75, 0, T))); add("black", cq.Workplane("YZ").center(yc, 1.25).rect(6.4, 1.5).extrude(5.4).translate((93.8, 0, T)))
+add("black", box(93.8, 99.2, yc-.4, yc+.4, 1.9, 2.75))                         # rebro pod stropom
 for p in FP["J2"]["pads"]:
     if p["n"] == "S1": add("grey", cbox(p["at"][0], p["at"][1], 1.4, .9, 0, 1.4))
 # --- ESP32-WROOM-32E 18 x 25,5 x 3,1 ---
@@ -140,7 +146,7 @@ for k in range(5): add("black", cbox(56.35-4+k*2, 57.6, 1.0, 9, 14.6, 20.0))
 add("grey", cyl(56.35, 49.3, 2.6, 12.6, 13.6).cut(cbox(56.35, 49.3, 2.0, .6, 13.2, 14)))
 # --- XL6009 modul 49 x 23,3, vysky ODHAD ---
 qx0, qx1, qy0, qy1 = 8.5, 57.5, 5.85, 29.15
-add("black", box(qx0+.6, qx1-.6, qy0+.6, qy1-.6, 0, 1.5)); add("green", box(qx0, qx1, qy0, qy1, 1.5, 3.1))
+add("black", box(qx0, qx1, qy0, qy1, 0, 1.5)); add("green", box(qx0, qx1, qy0, qy1, 1.5, 3.1))
 for p in FP["U1"]["pads"]: add("grey", cyl(*p["at"], 2.6, 3.1, 3.9))
 for cx in (17.5, 48.0): add("grey", cyl(cx, 17.5, 8, 3.1, 13.6).edges(">Z").chamfer(.5)); add("black", cbox(cx, 17.5, 8.6, 8.6, 3.1, 4.3))
 for cy in (12.0, 23.2):                                                             # dve cievky = buck-boost
@@ -160,6 +166,10 @@ for l in LAB: label(*l)
 # --- zjednotenie: ziadne prieniky medzi farbami ---
 U = lambda l: m3.Manifold.batch_boolean(l, m3.OpType.Add)
 part = {c: U(C[c]) for c in C}
+# konektory za hranou dosky: spodok skoseny 45 st., inak by visel vo vzduchu
+edge = max(p[1] for p in D["outline"])
+wedge = man(cq.Workplane("YZ").polyline([(edge, T-.01), (edge+5, T-.01), (edge+5, T+5)]).close().extrude(100).val())
+for c in ("black", "grey", "white"): part[c] -= wedge
 part["white"] -= part["grey"]; part["black"] = part["black"] - part["grey"] - part["white"]
 rest = part["black"] + part["grey"] + part["white"]; part["green"] -= rest
 os.makedirs(OUT, exist_ok=True)
