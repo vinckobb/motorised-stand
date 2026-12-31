@@ -1,6 +1,7 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
-Hlavná doska je rev D, panel rev C.
+Hlavná doska je rev E, panel rev C.
+Rev E: v zadnej hrane je pod J1, J9 a J8 vybranie 41,3 × 4,6 mm, aby konektory prešli cez stienku krabičky. Zapojenie a poloha súčiastok sú rovnaké ako v rev D, zmenil sa iba obrys a trasa spoja END_UP. `schema-a-osadenie.pdf` má ešte výkres rev D bez vybrania.
 Na tlač: `schema-a-osadenie.pdf` (schéma a osadzovacie výkresy na A4), `suciastky.pdf` (súčiastky a dôvod použitia), `nakup-tme.pdf` (nákupný zoznam s odkazmi na TME).
 
 | Doska | Rozmer | Montážne otvory | Obsah |
@@ -76,11 +77,32 @@ Footprint oboch jackov je rovnaký, pri osádzaní ich nezameniť.
 
 Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
-- Pult pre displej a joystick: 184 × 86 × 90 mm, sklon 40°, vzadu vpravo pri stĺpiku. `console_cover`, `console_base`, 4× `clip`.
-- Krabička hlavnej dosky: 107 × 87 × 41 mm, vzadu vľavo, asi 46 mm od stĺpika kvôli zástrčke USB-C. `case_tray`, `case_lid`.
-- Tlač: kryt pultu šikmým čelom nadol, veko vrchom nadol. STL nie sú otočené, 3MF sú rozložené pre podložku 256 × 256 mm.
-- Skrutky do plastu: príchytky, panel, kryt pultu a veko M3×10, hlavná doska M3×8, na platňu M4 so zápustnou hlavou.
-- Zatiaľ netlačiť. Poloha otvorov a okna displeja je z fotiek a výšky modulov sú odhad.
+### Krabička hlavnej dosky: 117 × 90 × 39 mm
+
+`case_tray` (spodok), `case_lid` (kryt). Oba sú otočené na tlač a nepotrebujú podpery.
+
+1. Do spodku aj krytu vlepiť po 4 magnety 5 × 3 mm. Pred lepením overiť polaritu, páry sa musia priťahovať.
+2. Spodok priskrutkovať na platňu 4× M4 so zápustnou hlavou (rozstup 60 × 42 mm).
+3. Dosku položiť dnu na doraz dopredu a zasunúť asi 4,7 mm dozadu. Jacky a USB-A vyčnejú 1,6 mm zo svojej stienky.
+4. Dosku priskrutkovať 4× M3×8 a nasadiť kryt. Vpredu je zárez pre prst.
+
+- Stienka konektorov je zapustená 4 mm za zadnou stenou, preto konektory neprečnievajú cez celkový obrys.
+- USB-C je zboku a pri zasúvaní nevie vyčnievať. Má otvor v tvare konektora a zahĺbenie 13,6 × 7,6 mm pre telo zástrčky.
+- J3, J4, J5 a J6 sa zapájajú zhora. V kryte má každý kábel vlastný výrez.
+- Vôľa okolo konektorov je 0,3 mm na stranu (`fit`).
+
+### Replika dosky (`krabicky/pcb-replika/`)
+
+- `pcb_replika_4farby.3mf`: doska so súčiastkami, 4 farby. `pcb_replika.stl`: to isté v jednej farbe.
+- `pcb_diery.stl`: holá doska so všetkými dierami na skúšobné osadenie skutočných súčiastok.
+- Tlač repliky: PLA, vrstva 0,12 mm, tryska 0,4 mm, podpery **iba od podložky** (treba ich pod konektormi vo vybraní).
+- Pôdorys je z KiCadu. Odhad sú výšky USB-A (7 mm), XL6009 (14 mm) a TMC2209 (20 mm). Piny sú zosilnené na 1 mm, vývody pod doskou chýbajú.
+- Zdroj: `zdroj/pcb_data.py` (pcbnew) a `zdroj/pcb_replika.py` (CadQuery, KiCad 3D modely).
+
+### Pult pre displej a joystick: 184 × 86 × 90 mm
+
+Sklon 40°, vzadu vpravo pri stĺpiku. `console_cover`, `console_base`, 4× `clip`. Kryt sa tlačí šikmým čelom nadol, skrutky M3×10.
+Zatiaľ netlačiť, poloha otvorov a okna displeja je z fotiek.
 
 ## Prvé oživenie
 
