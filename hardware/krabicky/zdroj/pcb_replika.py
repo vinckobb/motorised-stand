@@ -106,7 +106,7 @@ for f in D["fp"]:
 print("SMD+THT hotovo")
 
 # --- USB-A: podorys 14,5 x 14,0 z KiCadu, vyska 7,0 ODHAD ---
-f = FP["J8"]; x0, x1, y0, y1 = 32.25, 46.75, 65.69, 79.69; H = 7.0
+f = FP["J8"]; x0, y0 = f["at"][0]-10.75, f["at"][1]-1.01; x1, y1 = x0+14.5, y0+14.0; H = 7.0
 shell = box(x0, x1, y0, y1, 0, H).cut(box(x0+.8, x1-.8, y0+3, y1+1, .8, H-.8))
 add("grey", shell.cut(box(x0+3, x0+4.6, y0+5, y0+9, H-1, H+1)).cut(box(x1-4.6, x1-3, y0+5, y0+9, H-1, H+1)))
 add("white", box(x0+1.7, x1-1.7, y0+2.8, y1-1.0, 3.7, 5.6))                    # jazycek s kontaktmi
@@ -153,7 +153,7 @@ print("moduly hotovo")
 # --- potlac: vacsie pismo, aby sa dalo vytlacit 0,4 mm tryskou ---
 def label(t, x, y, h=2.2, rot=0, z=0):
     add("white", cq.Workplane().text(t, h/.72, .4, kind="bold", font="DejaVu Sans").rotate((0,0,0),(0,0,1), rot).translate((x, y, T+z)))
-LAB = [("REV D", 24, 2.6, 2.4, 0), ("IN", 5.6, 69.2, 2.2, 90), ("OUT", 25.6, 62.4, 2.0, 0), ("5V", 35.0, 63.4, 2.2, 0), ("UP", 13.3, 48.9, 2.2, 0), ("DN", 13.3, 37.4, 2.2, 0),
+LAB = [("REV F", 24, 2.6, 2.4, 0), ("IN", 5.6, 69.2, 2.2, 90), ("OUT", 25.6, 62.4, 2.0, 0), ("5V", 35.0, 63.4, 2.2, 0), ("UP", 13.3, 48.9, 2.2, 0), ("DN", 13.3, 37.4, 2.2, 0),
        ("USB-C", 95.4, 42.5, 1.8, 0), ("MOTOR", 55.0, 70.0, 2.0, 0), ("PANEL", 80.5, 13.2, 1.8, 0)]
 for l in LAB: label(*l)
 
