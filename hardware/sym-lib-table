@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "motorised_stand")(type "KiCad")(uri "${KIPRJMOD}/motorised_stand.kicad_sym")(options "")(descr "Modules used in this project"))
+)

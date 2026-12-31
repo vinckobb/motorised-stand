@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Spodná navigácia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav style="width: 480px; height: 44px; display: flex; background: #0B0F13; border-top: 1px solid #2E3A46; box-sizing: border-box; font-family: 'Barlow Semi Condensed', sans-serif">
+  <a href="{{ h.domov }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ c.domov }}; box-shadow: inset 0 3px 0 {{ b.domov }}">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l7-6 7 6M5 8.5V17h10V8.5"></path></svg>
+    {{ l.domov }}
+  </a>
+  <a href="{{ h.pohyb }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ c.pohyb }}; box-shadow: inset 0 3px 0 {{ b.pohyb }}">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v16M6 6l4-4 4 4M6 14l4 4 4-4"></path></svg>
+    {{ l.pohyb }}
+  </a>
+  <a href="{{ h.pozicie }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ c.pozicie }}; box-shadow: inset 0 3px 0 {{ b.pozicie }}">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h10v15l-5-4-5 4z"></path></svg>
+    {{ l.pozicie }}
+  </a>
+  <a href="{{ h.nastavenia }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ c.nastavenia }}; box-shadow: inset 0 3px 0 {{ b.nastavenia }}">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.8" fill="#0B0F13"></circle><circle cx="13" cy="10" r="1.8" fill="#0B0F13"></circle><circle cx="8" cy="15" r="1.8" fill="#0B0F13"></circle></svg>
+    {{ l.nastavenia }}
+  </a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["domov","pohyb","pozicie","nastavenia"],"default":"domov"},"lang":{"editor":"enum","options":["sk","en"],"default":"sk"},"$preview":{"width":480,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'domov';
+    const keys = ['domov', 'pohyb', 'pozicie', 'nastavenia'];
+    const c = {};
+    const b = {};
+    keys.forEach((k) => {
+      c[k] = k === active ? '#F5A524' : '#A3B1BE';
+      b[k] = k === active ? '#F5A524' : 'transparent';
+    });
+    const en = (this.props.lang ?? 'sk') === 'en';
+    const sfx = en ? '_en' : '';
+    const h = { domov: 'Main' + sfx + '.dc.html', pohyb: 'Pohyb' + sfx + '.dc.html', pozicie: 'Pozicie' + sfx + '.dc.html', nastavenia: 'Nastavenia' + sfx + '.dc.html' };
+    const l = en
+      ? { domov: 'Home', pohyb: 'Move', pozicie: 'Positions', nastavenia: 'Settings' }
+      : { domov: 'Domov', pohyb: 'Pohyb', pozicie: 'Pozície', nastavenia: 'Nastavenia' };
+    return { c, b, h, l };
+  }
+}
+</script>
+</body>
+</html>

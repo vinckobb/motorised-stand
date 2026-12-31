@@ -1,0 +1,20 @@
+{
+  "board": {
+    "design_settings": {}
+  },
+  "meta": {
+    "filename": "motorised-stand.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "b80e7d0e-2c59-5e30-ab0b-8b31f50fd3bf",
+      ""
+    ]
+  ],
+  "text_variables": {}
+}

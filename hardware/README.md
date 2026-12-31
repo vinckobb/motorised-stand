@@ -1,6 +1,7 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
-Hlavná doska je rev F (J1, J9 a J8 sú oproti rev D o 2,5 mm bližšie k zadnej hrane a trčia cez ňu; schéma sa nezmenila, výkres osadenia v PDF je ešte rev D), panel rev C.
+Hlavná doska je rev F (J1, J9 a J8 sú oproti rev D o 2,5 mm bližšie k zadnej hrane a trčia cez ňu; schéma sa nezmenila, výkres osadenia v PDF je ešte rev D), panel rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
+Spoločné PDF `schema-a-osadenie.pdf`, `suciastky.pdf` a `nakup-tme.pdf` ukazujú ešte panel rev C s mostíkmi JP1–JP4; na nákup to nemá vplyv. Aktuálna schéma panela je `head/mikroskop-head-schema.pdf`.
 Na tlač: `schema-a-osadenie.pdf` (schéma a osadzovacie výkresy na A4), `suciastky.pdf` (súčiastky a dôvod použitia), `nakup-tme.pdf` (nákupný zoznam s odkazmi na TME).
 
 | Doska | Rozmer | Montážne otvory | Obsah |
@@ -54,17 +55,17 @@ Piny z `include/board.h` sa nezmenili. Nové:
 5. **Displej:** overiť, že TX2 má úroveň 3,3 V.
 6. **ERC** spustiť v KiCade (verzia 7 ho z príkazového riadka nepodporuje).
 
-## Polarita joysticku (JP1–JP4 na zadnej strane panela)
+## Polarita joysticku
 
-Oranžový a čierny snímač môžu mať napájanie zapojené opačne. Pred osadením treba polaritu zistiť na prototype, bez napájania, multimetrom na prepískanie.
+Polaritu zmeral používateľ na joysticku, od rev D je zapojená napevno. Pohľad spredu, „HORE“ hore:
 
-| Snímač | Krajný pin | Mostíky | 3,3 V na tomto pine | GND na tomto pine |
-|---|---|---|---|---|
-| Oranžový | bližší k tlačidlu | JP1 + JP2 | oba na A | oba na B |
-| Čierny | bližší k oranžovému snímaču | JP3 + JP4 | oba na A | oba na B |
+| Snímač | GND | 3,3 V |
+|---|---|---|
+| Oranžový (vpravo) | pin 1, bližší k tlačidlu | pin 3, vzdialenejší od tlačidla |
+| Čierny (hore) | pin 6, vzdialenejší od oranžového snímača | pin 4, bližší k oranžovému snímaču |
 
-Mostíky sú z výroby otvorené. Nikdy nespájať všetky tri plôšky jedného mostíka, skratuje to 3,3 V a GND.
-Ak sa os hýbe opačne, zmení sa smer vo firmvéri, nie mostíky.
+Iný kus joysticku môže mať polaritu opačnú, pred osadením ju overiť.
+Ak sa os hýbe opačne, zmení sa smer vo firmvéri.
 
 ## Konektory na zadnej hrane
 
@@ -120,3 +121,8 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 4. Až potom osadiť TMC2209 a pripojiť kábel.
 
 TMC2209 nikdy nevyberať ani neodpájať motor pod napätím.
+
+## Schéma starej dosky (prototyp)
+
+`motorised-stand.kicad_pro` / `.kicad_sch` / `.pdf` je staršie zapojenie prototypu s ESP32 DevKit (ešte s OLED a TMC2209 UART na GPIO 16/17). Platné zapojenie je v [docs/wiring.md](../docs/wiring.md).
+Firmvér v tomto repozitári je zatiaľ pre prototyp. Prototyp má TX displeja na GPIO 17 a RX na GPIO 16, nová doska opačne. Pre novú dosku treba tieto dva piny prehodiť, zapnúť UART pre TMC2209 s adresou 0 a doplniť stavovú LED.

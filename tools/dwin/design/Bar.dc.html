@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Stavový riadok</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 480px; height: 28px; box-sizing: border-box; padding: 0 10px; display: flex; align-items: center; gap: 8px; background: #0B0F13; border-bottom: 1px solid #2E3A46; font-family: 'Barlow Semi Condensed', sans-serif; color: #EAF0F5">
+  <sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}">
+    <a href="{{ back }}" aria-label="{{ t.back }}" style="display: flex; align-items: center; color: #A3B1BE; margin-left: -4px">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"></path></svg>
+    </a>
+  </sc-if>
+  <span style="font-size: 16px; font-weight: 600; letter-spacing: 0.02em; flex-grow: 1; white-space: nowrap">{{ heading }}</span>
+  <sc-if value="{{ hasZ }}" hint-placeholder-val="{{ true }}">
+    <span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">Z {{ z }}</span>
+  </sc-if>
+  <sc-if value="{{ homed }}" hint-placeholder-val="{{ true }}">
+    <span style="display: flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: #3DD68C">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l7-6 7 6M5 8.5V17h10V8.5"></path></svg>
+      {{ t.homed }}
+    </span>
+  </sc-if>
+  <sc-if value="{{ notHomed }}" hint-placeholder-val="{{ false }}">
+    <span style="display: flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: #F5A524">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l7-6 7 6M5 8.5V17h10V8.5"></path></svg>
+      {{ t.notHomed }}
+    </span>
+  </sc-if>
+  <span style="font-size: 12px; font-weight: 600; padding: 1px 6px; border: 1px solid #2E3A46; border-radius: 4px; color: #EAF0F5">{{ mode }}</span>
+  <sc-if value="{{ hasUart }}" hint-placeholder-val="{{ true }}">
+    <span style="font-size: 12px; font-weight: 600; padding: 1px 6px; border: 1px solid #2E3A46; border-radius: 4px; color: #A3B1BE">{{ uart }}</span>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"heading":{"editor":"text","default":"Domov"},"homed":{"editor":"boolean","default":true},"mode":{"editor":"text","default":"JEMNE"},"uart":{"editor":"text","default":"UART"},"z":{"editor":"text","default":"12.345"},"back":{"editor":"text","default":""},"lang":{"editor":"enum","options":["sk","en"],"default":"sk"},"$preview":{"width":480,"height":28}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const homed = this.props.homed ?? true;
+    const z = this.props.z ?? '12.345';
+    const uart = this.props.uart ?? 'UART';
+    const back = this.props.back ?? '';
+    const en = (this.props.lang ?? 'sk') === 'en';
+    const t = en ? { back: 'Back', homed: 'HOMED', notHomed: 'NOT HOMED' } : { back: 'Späť', homed: 'NULA', notHomed: 'NULA ?' };
+    return {
+      heading: this.props.heading ?? 'Domov',
+      homed: !!homed,
+      notHomed: !homed,
+      mode: this.props.mode ?? 'JEMNE',
+      uart,
+      hasUart: uart !== '',
+      z,
+      hasZ: z !== '',
+      back,
+      hasBack: back !== '',
+      t
+    };
+  }
+}
+</script>
+</body>
+</html>

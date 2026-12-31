@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Zadanie hodnoty nastavenia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EAF0F5}a:hover{color:#FFFFFF}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 480px; height: 272px; box-sizing: border-box; padding: 8px; display: flex; gap: 8px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; overflow: hidden">
+  <!-- Setting name, value, range, default -->
+  <div style="width: 180px; display: flex; flex-direction: column; gap: 6px">
+    <div style="flex-grow: 1; box-sizing: border-box; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px">
+      <span style="font-size: 12px; color: #A3B1BE">Nastavenia › Pohyb</span>
+      <span style="font-size: 15px; font-weight: 700; color: #F5A524">Rýchlosť hrubo</span>
+      <div style="height: 44px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; background: #0E1216; border: 2px solid #F5A524; border-radius: 6px">
+        <span style="font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{ value }}</span>
+        <span style="font-size: 13px; color: #A3B1BE">mm/s</span>
+      </div>
+      <span style="font-size: 12px; color: #A3B1BE">Rozsah <span style="color: #EAF0F5; font-weight: 600; font-variant-numeric: tabular-nums">0.10 – 10.00</span></span>
+      <button type="button" onClick="{{ reset }}" style="margin-top: auto; height: 34px; border: 1px solid #2E3A46; border-radius: 6px; background: #212B35; color: #EAF0F5; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3h3"></path></svg>
+        <span>Predvolené 5.00</span>
+      </button>
+    </div>
+    <a href="SetPohyb.dc.html" style="height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; text-decoration: none; font-size: 15px; font-weight: 700">ZRUŠIŤ</a>
+  </div>
+
+  <!-- Keys -->
+  <div style="flex-grow: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+      <button type="button" onClick="{{ k.press }}" disabled="{{ k.off }}" style="border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: {{ k.fg }}; font-size: 24px; font-weight: 600">{{ k.label }}</button>
+    </sc-for>
+  </div>
+  <div style="width: 70px; display: flex; flex-direction: column; gap: 6px">
+    <button type="button" aria-label="Zmazať znak" onClick="{{ back }}" style="flex: 1; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v12H7l-5-6z"></path><path d="M10 8l4 4M14 8l-4 4" stroke-linecap="round"></path></svg>
+    </button>
+    <button type="button" onClick="{{ clear }}" style="flex: 1; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #A3B1BE; font-size: 16px; font-weight: 700">C</button>
+    <a href="SetPohyb.dc.html" style="flex: 2; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #F5A524; color: #1A1206; text-decoration: none; font-size: 20px; font-weight: 700">OK</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { value: '5.00' };
+  }
+  renderVals() {
+    const labels = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '±', '0', '.'];
+    const set = (v) => this.setState({ value: v.slice(0, 7) });
+    const keys = labels.map((label) => ({
+      label,
+      off: label === '±',
+      fg: label === '±' ? '#4A5866' : '#EAF0F5',
+      press: () => {
+        const v = this.state.value;
+        if (label === '±') return;
+        if (label === '.' && v.includes('.')) return;
+        set(v === '0' ? label : v + label);
+      }
+    }));
+    return {
+      value: this.state.value === '' ? '0' : this.state.value,
+      keys,
+      back: () => set(this.state.value.slice(0, -1)),
+      clear: () => set(''),
+      reset: () => this.setState({ value: '5.00' })
+    };
+  }
+}
+</script>
+</body>
+</html>
