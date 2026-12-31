@@ -87,7 +87,8 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
 - Zadná stena je rovná, hrubá 2 mm. Čelá jackov sú v jej rovine, USB-A je asi 0,1 mm pod ňou.
 - USB-C je dostupné len po zložení krytu. Medzi konektorom a stenou je asi 11,8 mm: pri zapájaní treba asi 6,7 mm na koncovku, takže hlava uhlovej zástrčky môže byť hrubá najviac asi 5 mm. S väčšou treba dosku vybrať. Miesto mení parameter `usb_room` v `case_tray`.
-- J3, J4, J5 a J6 sa zapájajú zhora. V kryte má každý kábel vlastný výrez.
+- J3, J4, J5 a J6 sa zapájajú zhora. Všetky káble idú cez zadnú stenu, každý má v kryte vlastný výrez. Zľava pri pohľade zozadu: plochý kábel, motor, koncák J5 (DN), koncák J4 (UP).
+- Plochý kábel z J6 viesť doprava a dozadu popri pravej stene, nie ponad anténu ESP32. Káble koncákov idú ponad jacky.
 - Vôľa okolo konektorov je 0,3 mm na stranu (`fit`).
 
 ### Replika dosky (`krabicky/pcb-replika/`)
@@ -105,7 +106,7 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 1. Do spodku aj panela vlepiť po 4 magnety 5 × 3 mm, pred lepením overiť polaritu.
 2. Spodok priskrutkovať na platňu 2× M4 so zápustnou hlavou (rozstup 132 mm).
 3. Displej aj dosku joysticku priskrutkovať zozadu do panela, spolu 8× M3×8.
-4. Plochý kábel pretiahnuť otvorom vľavo vzadu (za motorom), zapojiť. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
+4. Plochý kábel pretiahnuť otvorom v zadnej stene, zapojiť. Kábel má mať aspoň 50 cm. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
 
 - Pult aj krabička hlavnej dosky sú zadnou stenou zarovnané so zadnou hranou platne.
 - Displej: doska 122 × 73 mm a sklo 106,5 × 68,5 mm sú zmerané, okno je 96,6 × 55,4 mm. Rozstup dier 115 × 66 mm je potvrdený.
