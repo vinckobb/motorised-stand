@@ -37,6 +37,11 @@ public:
     void setSystemConfig(uint8_t bits);
 
     bool online() const { return isOnline; }
+
+    /* This VP is read back after the display appears, and written again until
+     * the display really holds the value */
+    void verify(uint16_t vp) { verifyVp = vp; }
+    bool verified() const { return isVerified; }
     /* true once after the display (re)appeared: re-show the page, brightness
      * and configuration */
     bool takeResync();
@@ -58,6 +63,7 @@ private:
 
     int slotOf(uint16_t vp) const;
     void markAllDirty();
+    void checkVerified(uint16_t value);
     void writeFrame(uint16_t vp, const uint16_t *words, uint8_t count);
     void sendRead(uint16_t vp, uint8_t words);
     void handleByte(uint8_t b);
@@ -92,5 +98,10 @@ private:
      * never ahead of the time the offline check uses */
     unsigned long pollTime = 0;
     unsigned long lastKeepAlive = 0;
+    unsigned long onlineSince = 0;
+    uint8_t resends = 0;
+    uint16_t verifyVp = 0;
+    bool isVerified = false;
+    unsigned long lastVerify = 0;
     int lastReportedPage = -1;
 };

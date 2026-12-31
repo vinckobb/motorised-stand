@@ -18,7 +18,12 @@ constexpr uint16_t VP_SLIDER = 0x1009;
 constexpr unsigned long KEEP_ALIVE_MS = 1000;
 /* While the display does not answer (it is still starting) */
 constexpr unsigned long PROBE_MS = 200;
+constexpr unsigned long VERIFY_MS = 200;
 constexpr unsigned long OFFLINE_AFTER_MS = 3500;
+/* A starting display may answer and still lose writes or clear its memory
+ * afterwards: all values are sent again this long after it appeared */
+constexpr unsigned long RESEND_MS[] = {400, 1200};
+constexpr uint8_t RESENDS = sizeof(RESEND_MS) / sizeof(RESEND_MS[0]);
 
 /* At most this many words per write frame */
 constexpr uint8_t MAX_RUN = 48;
@@ -256,6 +261,36 @@ void DwinLink::poll(unsigned long now)
         lastKeepAlive = now;
         sendRead(VP_CURRENT_PAGE, 1);
     }
+
+    if (isOnline && resends < RESENDS && now - onlineSince >= RESEND_MS[resends])
+    {
+        resends++;
+        markAllDirty();
+    }
+
+    if (isOnline && verifyVp != 0 && !isVerified && now - lastVerify >= VERIFY_MS)
+    {
+        lastVerify = now;
+        sendRead(verifyVp, 1);
+    }
+}
+
+void DwinLink::checkVerified(uint16_t value)
+{
+    const int s = slotOf(verifyVp);
+    if (s < 0 || !(known[s >> 3] & (1 << (s & 7))))
+    {
+        return;
+    }
+    if (shadow[s] == value)
+    {
+        isVerified = true;
+        Serial.printf("Display: values confirmed after %lu ms\n", pollTime - onlineSince);
+        return;
+    }
+    Serial.printf("Display: VP 0x%04X reads %u instead of %u, sending again\n", verifyVp, value, shadow[s]);
+    dirty[s >> 3] |= 1 << (s & 7);
+    anyDirty = true;
 }
 
 void DwinLink::handleByte(uint8_t b)
@@ -299,6 +334,10 @@ void DwinLink::handleFrame()
     {
         isOnline = true;
         resync = true;
+        onlineSince = pollTime;
+        resends = 0;
+        isVerified = false;
+        lastVerify = pollTime;
         markAllDirty();
         Serial.println("Display: online");
     }
@@ -342,6 +381,10 @@ void DwinLink::handleFrame()
         lastReportedPage = value;
         break;
     default:
+        if (vp == verifyVp && !isVerified)
+        {
+            checkVerified(value);
+        }
         break;
     }
 }

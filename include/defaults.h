@@ -1,8 +1,8 @@
 #pragma once
 
-#define FIRMWARE_VERSION                            "0.4"
+#define FIRMWARE_VERSION                            "0.5"
 /* Shown on the display (start-up and system page): version x 10 */
-#define FIRMWARE_VERSION_X10                        4
+#define FIRMWARE_VERSION_X10                        5
 
 #define DEBUG                                       false
 #define DEBUG_STATUS_INTERVAL_MS                    250

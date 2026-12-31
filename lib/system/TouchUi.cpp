@@ -8,6 +8,8 @@ namespace
 constexpr uint8_t LANGUAGE_OFFSET = 50;
 
 constexpr unsigned long START_PAGE_MS = 1500;
+/* Longest wait for the display to confirm the values of the start-up page */
+constexpr unsigned long START_CONFIRM_MS = 3000;
 constexpr unsigned long REFRESH_MOVING_MS = 100;
 constexpr unsigned long REFRESH_IDLE_MS = 500;
 /* Diagnostics shows live inputs */
@@ -162,6 +164,7 @@ void TouchUi::begin()
     startedAt = millis();
     lastActivity = startedAt;
     page = PageStart;
+    link.verify(VP_VERSION);
     showPage(PageStart);
     applyDisplayConfig();
     refreshNow = true;
@@ -178,7 +181,6 @@ void TouchUi::update(unsigned long now)
         /* The display (re)started: it shows its start page and defaults */
         if (!displaySeen)
         {
-            /* It got its first values only now: START_PAGE_MS counts from here */
             displaySeen = true;
             startedAt = now;
         }
@@ -238,8 +240,16 @@ bool TouchUi::wake(unsigned long now)
 
 void TouchUi::handleEvents(unsigned long now)
 {
-    /* Start-up page: until the start-up homing ends or for a moment */
-    if (page == PageStart && displaySeen && sys.state() != SystemController::State::Homing &&
+    /* Start-up page: START_PAGE_MS counts from the moment the display holds
+     * the right values */
+    if (displaySeen && !startConfirmed && (link.verified() || now - startedAt >= START_CONFIRM_MS))
+    {
+        startConfirmed = true;
+        startedAt = now;
+    }
+
+    /* Until the start-up homing ends or for a moment */
+    if (page == PageStart && startConfirmed && sys.state() != SystemController::State::Homing &&
         now - startedAt >= START_PAGE_MS)
     {
         showPage(PageHome);

@@ -113,6 +113,8 @@ private:
     unsigned long startedAt = 0;
     /* The display has answered since the start */
     bool displaySeen = false;
+    /* It holds the values of the start-up page (or the wait timed out) */
+    bool startConfirmed = false;
 
     /* Move page */
     uint8_t stepIndex = 3;

@@ -5,6 +5,7 @@
 #include <Arduino.h>
 
 #include "SystemController.h"
+#include "defaults.h"
 
 /* Global Variables */
 
@@ -14,6 +15,7 @@ SystemController controller;
 void setup()
 {
   Serial.begin(115200);
+  Serial.println("Motorised stand firmware " FIRMWARE_VERSION);
 
   controller.begin();
 }
