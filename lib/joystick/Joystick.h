@@ -45,6 +45,11 @@ private:
     int calibrateAxis(uint8_t pin, int fallback) const;
     int measureAxis(uint8_t pin) const;
     void updateButton(unsigned long now);
+    void updateArming(unsigned long now);
+
+    bool armed = false;
+    bool notNeutralReported = false;
+    unsigned long neutralSince = 0;
 
     float getAxisValue(float rawValue, int center, int minValue, int maxValue) const;
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#define FIRMWARE_VERSION                            "0.7"
+#define FIRMWARE_VERSION                            "0.8"
 /* Shown on the display (start-up and system page): version x 10 */
-#define FIRMWARE_VERSION_X10                        7
+#define FIRMWARE_VERSION_X10                        8
 
 #define DEBUG                                       false
 #define DEBUG_STATUS_INTERVAL_MS                    250
@@ -91,6 +91,8 @@
 #define JOYSTICK_FILTER_ALPHA                       0.35f
 
 #define JOYSTICK_UPDATE_INTERVAL_MS                 10
+/* After a start the joystick works only after resting in the centre this long */
+#define JOYSTICK_ARM_MS                             300
 
 /* A positioning move (GO TO, steps, stored positions) is stopped by the
  * joystick only after a deflection of at least this much (0..1) lasting

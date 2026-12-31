@@ -76,6 +76,7 @@ End stops are slotted optical sensors (TCST2103/TCST2106, phototransistor to GND
 - Short press of the joystick button switches the mode COARSE → FINE → MICRO
 - Long press starts homing
 - Moving the joystick stops a running positioning move and takes over
+- After power-on the joystick works only once it has rested in the centre, so a held or faulty joystick cannot start the axis
 - Joystick centre is measured at boot (do not touch the joystick while powering on); "calibrate centre" in Diagnostics stores it
 
 ### Limit Handling

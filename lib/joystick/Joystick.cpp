@@ -39,6 +39,7 @@ void Joystick::update()
         y = -y;
     }
 
+    updateArming(millis());
     updateButton(millis());
 
 #if DEBUG
@@ -120,6 +121,35 @@ int Joystick::calibrateAxis(uint8_t pin, int fallback) const
     }
 
     return measured;
+}
+
+/* After a start the stick must first rest in the centre. Otherwise a stick that
+ * is held, unplugged or badly supplied would move the axis on its own. */
+void Joystick::updateArming(unsigned long now)
+{
+    if (armed)
+    {
+        return;
+    }
+    if (y != 0.0f)
+    {
+        neutralSince = 0;
+        if (!notNeutralReported)
+        {
+            notNeutralReported = true;
+            Serial.printf("Joystick: not in the centre (Y=%d, centre %d), motion blocked\n", (int)filteredY, centerY);
+        }
+    }
+    else if (neutralSince == 0)
+    {
+        neutralSince = now | 1;
+    }
+    else if (now - neutralSince >= JOYSTICK_ARM_MS)
+    {
+        armed = true;
+        Serial.println("Joystick: ready");
+    }
+    y = 0.0f;
 }
 
 void Joystick::updateButton(unsigned long now)
