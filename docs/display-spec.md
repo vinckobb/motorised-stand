@@ -13,8 +13,8 @@ Related: `docs/firmware-requirements.md` (behaviour), `docs/wiring.md`.
 |---|---|---|
 | +5 V | separate 5 V supply | ≥ 1 A; the ESP32 5 V pin is not enough (the display restarts while flashing) |
 | GND | GND | |
-| RX | GPIO 17 (UART1 TX) | |
-| TX | GPIO 16 (UART1 RX) | 3.3 V TTL |
+| RX | GPIO 16 (UART1 TX) | |
+| TX | GPIO 17 (UART1 RX) | 3.3 V TTL |
 
 - Orientation: the CFG uses 180° (checked on the display).
 - UART1, 115200 8N1. GPIO 21/22 (UART2) stay reserved for the optional

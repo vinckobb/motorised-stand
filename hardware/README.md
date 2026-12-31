@@ -124,4 +124,4 @@ TMC2209 nikdy nevyberať ani neodpájať motor pod napätím.
 ## Schéma starej dosky (prototyp)
 
 `motorised-stand.kicad_pro` / `.kicad_sch` / `.pdf` je staršie zapojenie prototypu s ESP32 DevKit (ešte s OLED a TMC2209 UART na GPIO 16/17). Platné zapojenie je v [docs/wiring.md](../docs/wiring.md).
-Firmvér v tomto repozitári je zatiaľ pre prototyp. Piny má od verzie 0.6 rovnaké ako nová doska, pre ňu však ešte treba zapnúť UART pre TMC2209 s adresou 0 a doplniť stavovú LED.
+Firmvér v tomto repozitári je zatiaľ pre prototyp. Prototyp má TX displeja na GPIO 17 a RX na GPIO 16, nová doska opačne. Pre novú dosku treba tieto dva piny prehodiť, zapnúť UART pre TMC2209 s adresou 0 a doplniť stavovú LED.

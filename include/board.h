@@ -27,5 +27,5 @@
 #define ENDSTOP_LOWER_PIN       33
 
 /* DWIN touch display (UART1): ESP32 TX -> display RX, display TX -> ESP32 RX */
-#define PIN_DISPLAY_TX          17
-#define PIN_DISPLAY_RX          16
+#define PIN_DISPLAY_TX          16
+#define PIN_DISPLAY_RX          17

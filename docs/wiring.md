@@ -112,8 +112,8 @@ firmware change.
 |-------------|------------|------|
 | +5 V        | separate 5 V supply, ≥ 1 A | the ESP32 5 V pin is not enough: the display restarts while it is flashed |
 | GND         | GND        | common with the ESP32 |
-| RX          | GPIO 17 (UART1 TX) | |
-| TX          | GPIO 16 (UART1 RX) | 3.3 V TTL |
+| RX          | GPIO 16 (UART1 TX) | |
+| TX          | GPIO 17 (UART1 RX) | 3.3 V TTL |
 
 115200 8N1. The screens are flashed from an SD card (`display/README.md`);
 the interface is described in `docs/display-spec.md`.
