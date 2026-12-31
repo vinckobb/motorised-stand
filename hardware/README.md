@@ -108,7 +108,7 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 4. Plochý kábel pretiahnuť otvorom vľavo vzadu (za motorom), zapojiť. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
 
 - Pult aj krabička hlavnej dosky sú zadnou stenou zarovnané so zadnou hranou platne.
-- Displej: doska 122 × 73 mm a sklo 106,5 × 68,5 mm sú zmerané, okno je 96,6 × 55,4 mm. **Rozstup dier 115 × 66 mm:** 66 je zmerané, 115 dopočítané, pred tlačou overiť.
+- Displej: doska 122 × 73 mm a sklo 106,5 × 68,5 mm sú zmerané, okno je 96,6 × 55,4 mm. Rozstup dier 115 × 66 mm je potvrdený.
 - Odhad: súčiastky za displejom do 7 mm, zástrčka displeja do 9 mm za hranu dosky (`plug_gap`), kábel IDC so zástrčkou 15 mm.
 
 ## Prvé oživenie
