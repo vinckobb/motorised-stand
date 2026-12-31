@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Pohyb – nastavenia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EAF0F5}a:hover{color:#FFFFFF}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 480px; height: 272px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Bar" heading="Nastavenia › Pohyb" back="Nastavenia.dc.html" lang="sk" homed="{{ true }}" mode="JEMNE" uart="UART" z="12.345" hint-size="480px,28px"></dc-import>
+
+  <div style="height: 200px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 12px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+        <div style="height: 27px; display: flex; align-items: center; gap: 6px">
+          <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.1; color: #A3B1BE">{{ r.label }}</span>
+          <sc-if value="{{ r.isNum }}" hint-placeholder-val="{{ true }}">
+            <a href="KlavesnicaNast.dc.html" style="width: 92px; height: 27px; box-sizing: border-box; padding: 0 7px; display: flex; align-items: center; justify-content: flex-end; gap: 3px; background: #212B35; border: 1px solid #2E3A46; border-radius: 6px; text-decoration: none; color: #EAF0F5; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{ r.value }} <span style="font-size: 12px; font-weight: 500; color: #A3B1BE">{{ r.unit }}</span></a>
+          </sc-if>
+          <sc-if value="{{ r.isOpt }}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-label="{{ r.label }}" style="width: 120px; height: 27px; display: flex; border: 1px solid #2E3A46; border-radius: 6px; overflow: hidden">
+              <sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="2">
+                <button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="flex: 1; border: 0; padding: 0; background: {{ o.bg }}; color: {{ o.fg }}; font-size: 13px; font-weight: 700">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ r.isInfo }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 15px; font-weight: 600; color: {{ r.color }}; font-variant-numeric: tabular-nums">{{ r.value }}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasNote }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top: auto; display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 1.25; color: #A3B1BE">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.8" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 9v5M10 6v.5" stroke-linecap="round"></path></svg>
+        <span></span>
+      </div>
+    </sc-if>
+  </div>
+
+  <dc-import name="Nav" active="nastavenia" lang="sk" hint-size="480px,44px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: {} };
+  }
+  renderVals() {
+    const ROWS = [{"kind": "num", "label": "Rýchlosť hrubo", "value": "5.0", "unit": "mm/s"}, {"kind": "num", "label": "Zrýchlenie hrubo", "value": "10.0", "unit": "mm/s²"}, {"kind": "num", "label": "Rýchlosť jemne", "value": "0.80", "unit": "mm/s"}, {"kind": "num", "label": "Zrýchlenie jemne", "value": "4.0", "unit": "mm/s²"}, {"kind": "num", "label": "Rýchlosť mikro", "value": "0.10", "unit": "mm/s"}, {"kind": "num", "label": "Zrýchlenie mikro", "value": "2.0", "unit": "mm/s²"}, {"kind": "num", "label": "Brzdenie", "value": "20.0", "unit": "mm/s²"}, {"kind": "num", "label": "Rýchlosť presunu", "value": "3.0", "unit": "mm/s"}, {"kind": "num", "label": "Mŕtva zóna joysticku", "value": "10", "unit": "%"}, {"kind": "opt", "label": "Krivka joysticku", "opts": ["LIN", "EXPO"], "sel": 1}, {"kind": "opt", "label": "Smer motora", "opts": ["NORMÁL", "OTOČ."], "sel": 0}, {"kind": "opt", "label": "Smer joysticku", "opts": ["NORMÁL", "OTOČ."], "sel": 0}];
+    const rows = ROWS.map((r, i) => {
+      const chosen = this.state.sel[i] ?? r.sel ?? 0;
+      return {
+        label: r.label,
+        value: r.value ?? '',
+        unit: r.unit ?? '',
+        color: r.color ?? '#EAF0F5',
+        isNum: r.kind === 'num',
+        isOpt: r.kind === 'opt',
+        isInfo: r.kind === 'info',
+        opts: (r.opts ?? []).map((label, j) => ({
+          label,
+          pressed: j === chosen ? 'true' : 'false',
+          bg: j === chosen ? '#F5A524' : '#212B35',
+          fg: j === chosen ? '#1A1206' : '#A3B1BE',
+          pick: () => this.setState({ sel: { ...this.state.sel, [i]: j } })
+        }))
+      };
+    });
+    return { rows, hasNote: false };
+  }
+}
+</script>
+</body>
+</html>

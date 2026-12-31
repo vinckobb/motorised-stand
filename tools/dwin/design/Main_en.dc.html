@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F5A524}a:hover{color:#FFC35C}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 480px; height: 272px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Bar" lang="en" heading="Home" homed="{{ true }}" mode="{{ modeLabel }}" uart="UART" z="" hint-size="480px,28px"></dc-import>
+
+  <div style="height: 200px; box-sizing: border-box; padding: 10px; display: flex; gap: 10px">
+    <!-- Travel gauge -->
+    <div style="width: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <span style="font-size: 11px; font-weight: 600; color: #A3B1BE">T</span>
+      <div style="position: relative; width: 12px; flex-grow: 1; background: #212B35; border: 1px solid #2E3A46; border-radius: 6px">
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 31%; background: #2E3A46; border-radius: 6px 6px 0 0"></div>
+        <div style="position: absolute; left: -5px; right: -5px; top: 31%; height: 4px; margin-top: -2px; background: #F5A524; border-radius: 2px"></div>
+      </div>
+      <span style="font-size: 11px; font-weight: 600; color: #A3B1BE">B</span>
+    </div>
+
+    <!-- Position -->
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 6px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A3B1BE">Z POSITION</span>
+        <span style="font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: #F5A524; color: #1A1206">ABS</span>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 6px">
+        <span style="font-size: 60px; line-height: 62px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em">12.345</span>
+        <span style="font-size: 18px; font-weight: 500; color: #A3B1BE">mm</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 15px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #A3B1BE">REL</span>
+        <span style="font-weight: 600; font-variant-numeric: tabular-nums">+0.250 mm</span>
+      </div>
+      <div style="margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 15px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #A3B1BE">SPEED</span>
+        <span style="font-weight: 600; font-variant-numeric: tabular-nums">▲ 0.42 mm/s</span>
+      </div>
+    </div>
+
+    <!-- Speed (vertical, centre = stopped) -->
+    <div style="width: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <svg width="11" height="11" viewBox="0 0 20 20" fill="#A3B1BE" aria-hidden="true"><path d="M10 4l7 11H3z"></path></svg>
+      <div style="position: relative; width: 12px; flex-grow: 1; background: #212B35; border: 1px solid #2E3A46; border-radius: 6px">
+        <div style="position: absolute; left: -4px; right: -4px; top: 50%; height: 2px; margin-top: -1px; background: #5B6A78"></div>
+        <div style="position: absolute; left: 1px; right: 1px; bottom: 50%; height: 26%; background: #F5A524; border-radius: 4px 4px 0 0"></div>
+      </div>
+      <svg width="11" height="11" viewBox="0 0 20 20" fill="#A3B1BE" aria-hidden="true"><path d="M10 16L3 5h14z"></path></svg>
+    </div>
+
+    <!-- Actions -->
+    <div style="width: 168px; display: flex; flex-direction: column; gap: 6px">
+      <button type="button" style="height: 48px; border: 0; border-radius: 8px; background: #D93036; color: #FFFFFF; font-size: 20px; font-weight: 700; letter-spacing: 0.1em; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1.5"></rect></svg>
+        STOP
+      </button>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; flex-grow: 1">
+        <button type="button" style="border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l7-6 7 6M5 8.5V17h10V8.5"></path></svg>
+          HOMING
+        </button>
+        <button type="button" style="border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="M10 2v4M10 14v4M2 10h4M14 10h4"></path></svg>
+          REL = 0
+        </button>
+        <div role="group" aria-label="Motion mode" style="grid-column: span 2; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #A3B1BE">MODE</span>
+          <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+            <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{ m.pressed }}" onClick="{{ m.pick }}" style="padding: 0; border: {{ m.border }}; border-radius: 7px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 13px; font-weight: 700">{{ m.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dc-import name="Nav" lang="en" active="domov" hint-size="480px,44px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 1 };
+  }
+  renderVals() {
+    const labels = ['COARSE', 'FINE', 'MICRO'];
+    const modes = labels.map((label, i) => {
+      const on = i === this.state.mode;
+      return {
+        label,
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#2A2312' : '#212B35',
+        fg: on ? '#F5A524' : '#EAF0F5',
+        border: on ? '2px solid #F5A524' : '1px solid #2E3A46',
+        pick: () => this.setState({ mode: i })
+      };
+    });
+    return { modes, modeLabel: labels[this.state.mode] };
+  }
+}
+</script>
+</body>
+</html>

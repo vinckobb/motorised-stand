@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Zadanie hodnoty</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EAF0F5}a:hover{color:#FFFFFF}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 480px; height: 272px; box-sizing: border-box; padding: 8px; display: flex; gap: 8px; background: #0E1216; color: #EAF0F5; font-family: 'Barlow Semi Condensed', sans-serif; overflow: hidden">
+  <!-- Value, target type, speed -->
+  <div style="width: 180px; display: flex; flex-direction: column; gap: 6px">
+    <div style="flex-grow: 1; box-sizing: border-box; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; background: #182028; border: 1px solid #2E3A46; border-radius: 8px">
+      <sc-if value="{{ notSaving }}" hint-placeholder-val="{{ true }}">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #F5A524">CHOĎ NA</span>
+      </sc-if>
+      <sc-if value="{{ saving }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #F5A524">ULOŽIŤ DO {{ slot }}</span>
+      </sc-if>
+      <div role="group" aria-label="Typ cieľa" style="height: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #2E3A46; border-radius: 6px; overflow: hidden">
+        <button type="button" aria-pressed="{{ abs.pressed }}" onClick="{{ abs.pick }}" style="border: 0; background: {{ abs.bg }}; color: {{ abs.fg }}; font-size: 13px; font-weight: 700">ABSOLÚTNE</button>
+        <button type="button" aria-pressed="{{ rel.pressed }}" onClick="{{ rel.pick }}" style="border: 0; background: {{ rel.bg }}; color: {{ rel.fg }}; font-size: 13px; font-weight: 700">RELATÍVNE</button>
+      </div>
+      <div style="height: 44px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; background: #0E1216; border: 2px solid #F5A524; border-radius: 6px">
+        <span style="font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{ value }}</span>
+        <span style="font-size: 13px; color: #A3B1BE">mm</span>
+      </div>
+      <span style="font-size: 12px; color: #A3B1BE">Rozsah <span style="color: #EAF0F5; font-weight: 600; font-variant-numeric: tabular-nums">{{ range }}</span></span>
+      <div style="margin-top: auto">
+      <sc-if value="{{ notSaving }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 7px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #A3B1BE">
+            <span style="letter-spacing: 0.06em">RÝCHLOSŤ PRESUNU</span>
+            <span style="color: #EAF0F5; font-variant-numeric: tabular-nums">60 %</span>
+          </div>
+          <div style="position: relative; height: 8px; margin: 0 6px 5px; background: #212B35; border: 1px solid #2E3A46; border-radius: 4px">
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: #F5A524; border-radius: 4px"></div>
+            <div style="position: absolute; left: 60%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #EAF0F5; border-radius: 50%; box-shadow: 0 0 0 3px #182028"></div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ saving }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ reset }}" style="width: 100%; height: 34px; border: 1px solid #2E3A46; border-radius: 6px; background: #212B35; color: #EAF0F5; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3h3"></path></svg>
+          <span>Aktuálna poloha</span>
+        </button>
+      </sc-if>
+      </div>
+    </div>
+    <a href="{{ backHref }}" style="height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; text-decoration: none; font-size: 15px; font-weight: 700">ZRUŠIŤ</a>
+  </div>
+
+  <!-- Keys -->
+  <div style="flex-grow: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+      <button type="button" onClick="{{ k.press }}" style="border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; font-size: 24px; font-weight: 600">{{ k.label }}</button>
+    </sc-for>
+  </div>
+  <div style="width: 70px; display: flex; flex-direction: column; gap: 6px">
+    <button type="button" aria-label="Zmazať znak" onClick="{{ back }}" style="flex: 1; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #EAF0F5; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v12H7l-5-6z"></path><path d="M10 8l4 4M14 8l-4 4" stroke-linecap="round"></path></svg>
+    </button>
+    <button type="button" onClick="{{ clear }}" style="flex: 1; border: 1px solid #2E3A46; border-radius: 8px; background: #212B35; color: #A3B1BE; font-size: 16px; font-weight: 700">C</button>
+    <a href="{{ backHref }}" style="flex: 2; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #F5A524; color: #1A1206; text-decoration: none; font-size: {{ okSize }}; font-weight: 700">{{ okLabel }}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":272}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.saving = !!props.slot;
+    this.cur = { abs: '12.345', rel: '+0.250' };
+    this.def = this.saving ? this.cur : { abs: '15.000', rel: '+0.250' };
+    this.state = { value: this.def.abs, mode: 'abs' };
+  }
+  renderVals() {
+    const labels = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '±', '0', '.'];
+    const set = (v) => this.setState({ value: v.slice(0, 9) });
+    const keys = labels.map((label) => ({
+      label,
+      press: () => {
+        const v = this.state.value;
+        if (label === '±') return set(v.startsWith('-') ? v.slice(1) : '-' + v);
+        if (label === '.' && v.includes('.')) return;
+        set(v === '0' ? label : v + label);
+      }
+    }));
+    const seg = (m) => {
+      const on = this.state.mode === m;
+      return {
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#F5A524' : '#212B35',
+        fg: on ? '#1A1206' : '#A3B1BE',
+        pick: () => this.setState({ mode: m, value: this.def[m] })
+      };
+    };
+    return {
+      abs: seg('abs'),
+      rel: seg('rel'),
+      range: this.state.mode === 'abs' ? '1.000 – 39.000' : '−11.095 – +26.905',
+      value: this.state.value === '' ? '0' : this.state.value,
+      keys,
+      back: () => set(this.state.value.slice(0, -1)),
+      clear: () => set(''),
+      saving: this.saving,
+      notSaving: !this.saving,
+      backHref: this.saving ? 'Pozicie.dc.html' : 'Pohyb.dc.html',
+      okLabel: this.saving ? 'ULOŽ' : 'OK',
+      okSize: this.saving ? '18px' : '20px',
+      slot: this.props.slot || '',
+      reset: () => this.setState({ value: this.cur[this.state.mode] })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -120,3 +120,8 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 4. Až potom osadiť TMC2209 a pripojiť kábel.
 
 TMC2209 nikdy nevyberať ani neodpájať motor pod napätím.
+
+## Schéma starej dosky (prototyp)
+
+`motorised-stand.kicad_pro` / `.kicad_sch` / `.pdf` je zapojenie prototypu s ESP32 DevKit podľa [docs/wiring.md](../docs/wiring.md), symboly sú v `motorised_stand.kicad_sym`.
+Firmvér v tomto repozitári je zatiaľ pre prototyp. **Na novú dosku ho nenahrávať:** displej a TMC2209 UART tam majú prehodené piny.
