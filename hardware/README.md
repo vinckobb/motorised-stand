@@ -75,14 +75,14 @@ Footprint oboch jackov je rovnaký, pri osádzaní ich nezameniť.
 
 ## Koncáky (`koncak/`)
 
-Doska 20 × 34 mm s TCST1103, rovnaká pre horný (J4) aj dolný (J5) koncák, treba 2 kusy. Výroba: `koncak/vyroba/`.
+Doska 20 × 34 mm s TCST1103, rovnaká pre horný (J4) aj dolný (J5) koncák, treba 2 kusy. Výroba: `koncak/vyroba/` (rev B; rev A mala prehodený kolektor a emitor, nepoužívať).
 
 - Voľná medzera = LOW, zakrytá = HIGH = koncák aktívny. Odpojený kábel alebo vadná LED sa hlásia ako aktívny koncák.
 - R1 = 100 Ω, LED asi 20 mA. Pull-up 10 kΩ a filter sú na hlavnej doske (R12–R15, C15, C16), **R2 preto neosádzať**. R2 = 10 kΩ patrí len k prototypu bez hlavnej dosky.
 - 2,2 kΩ radšej nie: spolu s 10 kΩ na hlavnej doske by tranzistor spínal asi 1,8 mA, zaručené sú 2 mA (pri 20 mA cez LED a 5 V).
 - Kábel 1:1: 1 GND, 2 SIG, 3 3,3 V. Na strane koncáka JST XH 3-pin, na hlavnej doske Molex KK 3-pin.
-- **Pred objednaním** priložiť TCST1103 na `koncak/sablona-1-1.pdf` (tlač 100 %): sedieť musia vývody aj značky `+`, `E`, `D`. Rozstup 7,6 × 2,54 mm je z cudzích footprintov, nie z údajového listu.
-- Držiak na profil: `krabicky/koncak_drziak`, 20 × 68 mm, 2 kusy, PETG, bez podpier. Doska 2× M3×8, do drážky profilu 2× M5 (otvor 5,5 mm). **Šírka profilu 20 mm a drážka M5 sú predpoklad.**
+- **Pred objednaním** priložiť TCST1103 na `koncak/sablona-1-1.pdf` (tlač 100 %): sedieť musia vývody aj značky. Podľa fotky senzora je `+` na strane E hore a na strane D dole (krížom). Rozstup 7,6 × 2,54 mm je z cudzích footprintov, nie z údajového listu.
+- Držiak na profil: `krabicky/koncak_drziak`, 20 × 68 mm, 2 kusy, PETG, bez podpier. Strana dosky so senzorom je 8,5 mm od profilu (`face`). Doska 2× M3×6 alebo M3×8, do drážky profilu 2× M5 (otvor 5,5 mm). **Šírka profilu 20 mm a drážka M5 sú predpoklad.**
 - Senzor má smerovať k vozíku, kábel od neho. Clonka hrubá 1 až 2 mm, dlhá v smere pohybu aspoň 15 mm, nepriehľadná pre infračervené svetlo (plech alebo čierny plast). Za stredom senzora má ešte asi 16 mm po konektor.
 
 ## Krabičky (`krabicky/`)

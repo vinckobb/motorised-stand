@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid 9975b1c0-5c38-54ec-8347-3c048c36d47d)
   (paper "A4")
-  (title_block (title "Mikroskop – koncák") (date "2027-01-01") (rev "A"))
+  (title_block (title "Mikroskop – koncák") (date "2027-01-01") (rev "B"))
   (lib_symbols
     (symbol "Device:R"
       (pin_numbers hide)
@@ -699,6 +699,6 @@
     (pin "1" (uuid 5dfbf2d5-7a31-54bd-8a2f-9da5cccb73a0))
     (instances (project "mikroskop-koncak" (path "/9975b1c0-5c38-54ec-8347-3c048c36d47d" (reference "#FLG02") (unit 1)))))
   (text "Koncový spínač TCST1103, tá istá doska pre horný (J4) aj dolný (J5) koncák" (at 25.4 30.48 0) (effects (font (size 2.5 2.5)) (justify left top)) (uuid 3fd58b6b-776a-5d95-9a5c-40f50b49688c))
-  (text "Voľná medzera: SIG = LOW. Zakrytá medzera, odpojený kábel alebo vadná LED: SIG = HIGH = koncák aktívny.\nR1: (3,3 V - 1,2 V) / 100 ohm = asi 20 mA cez LED.\nR2 neosadiť: pull-up 10k je už na hlavnej doske (R12, R14). Osadiť iba na skúšku bez nej.\nKábel 1:1 do J4 / J5 hlavnej dosky: 1 GND, 2 SIG, 3 3,3 V.\nPopis na puzdre senzora: E = strana LED, D = strana fototranzistora, + = anóda a kolektor." (at 25.4 130.81 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid 267948f8-f727-5b76-94bd-16444268567a))
+  (text "Voľná medzera: SIG = LOW. Zakrytá medzera, odpojený kábel alebo vadná LED: SIG = HIGH = koncák aktívny.\nR1: (3,3 V - 1,2 V) / 100 ohm = asi 20 mA cez LED.\nR2 neosadiť: pull-up 10k je už na hlavnej doske (R12, R14). Osadiť iba na skúšku bez nej.\nKábel 1:1 do J4 / J5 hlavnej dosky: 1 GND, 2 SIG, 3 3,3 V.\nPopis na puzdre senzora: E = strana LED, D = strana fototranzistora, + = anóda a kolektor (na puzdre sú krížom)." (at 25.4 130.81 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid 267948f8-f727-5b76-94bd-16444268567a))
   (sheet_instances (path "/" (page "1")))
 )
