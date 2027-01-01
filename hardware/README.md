@@ -1,7 +1,7 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
 Hlavná doska je rev G: všetky vonkajšie konektory sú uhlové na zadnej hrane a napájanie mikroskopu ide jedným 3-žilovým káblom na dosku `rozvod/`. Gerbery rev F a staršie krabičky hlavnej dosky už neplatia. Panel je rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
-Spoločné PDF `schema-a-osadenie.pdf`, `suciastky.pdf` a `nakup-tme.pdf` ukazujú ešte hlavnú dosku rev D a panel rev C. Aktuálne schémy sú v priečinkoch dosiek (`*-schema.pdf`), zmeny nákupu v [nakup-tme-doplnok.md](nakup-tme-doplnok.md).
+Spoločné PDF `schema-a-osadenie.pdf` a `suciastky.pdf` ukazujú ešte hlavnú dosku rev D a panel rev C. Aktuálne schémy sú v priečinkoch dosiek (`*-schema.pdf`). `nakup-tme.pdf` je aktuálny, nové diely sú na jeho poslednej strane.
 Na tlač: `schema-a-osadenie.pdf` (schéma a osadzovacie výkresy na A4), `suciastky.pdf` (súčiastky a dôvod použitia), `nakup-tme.pdf` (nákupný zoznam s odkazmi na TME).
 
 | Doska | Rozmer | Montážne otvory | Obsah |
