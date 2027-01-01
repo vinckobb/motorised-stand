@@ -10533,7 +10533,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal"
       (at 356.87 52.07 0)
       (effects
         (font
@@ -11280,7 +11280,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A-1_1x03_P2.50mm_Horizontal"
       (at 297.18 154.94 0)
       (effects
         (font
@@ -11629,7 +11629,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A-1_1x03_P2.50mm_Horizontal"
       (at 383.54 154.94 0)
       (effects
         (font
@@ -13978,7 +13978,7 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid 6d90bd97-076e-4e0c-9268-a2976f389988)
+    (uuid f9db9c57-a0de-43c8-99a4-daadf642c842)
     (property "Reference" "J8"
       (at 459.74 41.91 0)
       (effects
@@ -13989,7 +13989,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_VH_S3P-VH_1x03_P3.96mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_VH_B3PS-VH_1x03_P3.96mm_Horizontal"
       (at 459.74 48.26 0)
       (effects
         (font
@@ -14000,22 +14000,22 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid e772bc47-4bf0-4844-b66f-6fb927a42b25))
+      (uuid 982a97ab-c7af-4cb4-ad7a-48c73c1064f4))
     (pin "2"
-      (uuid 8bdad83f-3b32-4f06-95a0-1da100a679a9))
+      (uuid 906ea37b-e374-4366-be14-dc14d911680e))
     (pin "3"
-      (uuid 5c0dc7f7-d820-42eb-bb8f-b11dc5ce3e56))
+      (uuid a39189ef-bde9-41b2-96bc-dfaccdd1f4d8))
     (instances
       (project "mikroskop-main"
         (path "/e460c96c-95b9-5227-b7be-db632c446d1c"
           (reference "J8")
           (unit 1)))))
-  (wire (pts (xy 447.04 45.72) (xy 454.66 45.72)) (stroke (width 0) (type default)) (uuid 3d1ae0e3-585d-49c4-8420-14ff87e0fcf3))
-  (label "5V_OUT" (at 447.04 45.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid bb10ffb7-8516-4928-b43f-e0e4a3ffb9bf))
-  (wire (pts (xy 447.04 48.26) (xy 454.66 48.26)) (stroke (width 0) (type default)) (uuid fa50a00a-f2c2-4bc1-84e1-22944b6fa74f))
-  (global_label "GND" (shape input) (at 447.04 48.26 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid e5b953fd-2b96-4fb6-aca9-0140dd0af68b))
-  (wire (pts (xy 447.04 50.8) (xy 454.66 50.8)) (stroke (width 0) (type default)) (uuid 4e68e5a6-50a5-4fa5-abf5-1810336a2aee))
-  (label "12V_OUT" (at 447.04 50.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid d7d69ea5-f94a-49c3-bfc6-84e043563c00))
+  (wire (pts (xy 447.04 45.72) (xy 454.66 45.72)) (stroke (width 0) (type default)) (uuid 36b352a7-305a-4a3f-af5e-e729bdb302c6))
+  (label "5V_OUT" (at 447.04 45.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid eaf7ba25-65a2-4482-8f24-8d88cdcc5dd5))
+  (wire (pts (xy 447.04 48.26) (xy 454.66 48.26)) (stroke (width 0) (type default)) (uuid 6c8ea98f-2362-4f47-b50b-efbc81f13f8a))
+  (global_label "GND" (shape input) (at 447.04 48.26 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid 91169438-4bfb-41d2-849e-0ccc25fe17c3))
+  (wire (pts (xy 447.04 50.8) (xy 454.66 50.8)) (stroke (width 0) (type default)) (uuid d80ea3e8-854d-4790-a238-a8d0ca303a16))
+  (label "12V_OUT" (at 447.04 50.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid 17445680-19ec-4572-ad15-b46faebec218))
   (sheet_instances
     (path "/"
       (page "1"))))

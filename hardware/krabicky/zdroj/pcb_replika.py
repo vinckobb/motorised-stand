@@ -3,12 +3,13 @@
 Pouzitie: pcb_replika.py pcb.json KICAD_3D VYSTUP
 Vystup: 4 farebne casti (green/black/grey/white) + spojeny STL, a hola doska s dierami.
 Tlaci sa bez podpier: previsy su skosene, vyplnene alebo podoprete rebrami.
-Poloha a podorys su z KiCadu. ODHAD vysky: USB-A, XL6009, TMC2209 (oznacene # ODHAD)."""
+Poloha a podorys su z KiCadu. ODHAD vysky: JST VH, XL6009, TMC2209 (oznacene # ODHAD)."""
 import json, sys, os, math
 import cadquery as cq, numpy as np, trimesh, manifold3d as m3
 from collections import defaultdict
 D = json.load(open(sys.argv[1])); LIB = sys.argv[2]; OUT = sys.argv[3]
 T = 1.6                       # hrubka dosky
+VH_H, VH_PIN = 8.5, 4.5       # JST B3PS-VH: vyska z katalogu, os pinov je ODHAD
 FP = {f["ref"]: f for f in D["fp"]}
 C = defaultdict(list)         # farba -> manifoldy
 
@@ -94,27 +95,29 @@ for f in D["fp"]:
         a, b = f["pads"][0]["at"], f["pads"][1]["at"]
         c = cq.Workplane().slot2D(11.0, 4.7, 90).extrude(4.1).edges(">Z").fillet(.5).translate((x, (a[1]+b[1])/2, T))
         add("grey", c)
-    elif i.startswith(("Molex_KK", "IDC", "PinHeader")):
-        col = "white" if i.startswith("Molex") else "black"
+    elif i.startswith(("JST_XH", "IDC", "PinHeader")):
+        col = "white" if i.startswith("JST") else "black"
         for s in model(f): add(col, s)
-        top = {"M": 11.7, "I": 8.0, "P": 8.5}[i[0]]
-        for p in f["pads"]: add("grey", cbox(*p["at"], 1.0, 1.0, 0, top))      # piny 0,64 mm su zosilnene na 1,0 mm
-        if i[0] == "I":
-            add("black", cbox((f["pads"][0]["at"][0]+f["pads"][-1]["at"][0])/2, 6.77, 14, 5, 0, 2.2))
-            add("black", box(69.45, 89.75, 2.35, 11.35, 0, .4))                 # plny spodok
+        px = [p["at"][0] for p in f["pads"]]; py = [p["at"][1] for p in f["pads"]]
+        if "Vertical" in i:
+            for p in f["pads"]: add("grey", cbox(*p["at"], 1.0, 1.0, 0, 8.5))      # piny 0,64 mm su zosilnene na 1,0 mm
+        else:                                                                     # uhlove: dno a rebro pod kazdym pinom
+            face, h, pad = 82.2, (5.4 if i[0] == "J" else 8.0), (2.45 if i[0] == "J" else 5.1)
+            add(col, box(min(px)-pad, max(px)+pad, min(py)+(2 if i[0] == "J" else 3), face, 0, .8))
+            for x_ in sorted(set(px)): add(col, box(x_-.45, x_+.45, min(py), face-1.0, 0, h))
+            for p in f["pads"]: add(col, cbox(*p["at"], 1.2, 1.2, 0, 2.5))
+            if i[0] == "I":                                                       # bocne okna by viseli vo vzduchu
+                for x_ in (min(px)-5.1, max(px)+3.94): add(col, box(x_, x_+1.16, 73.0, 80.0, 0, 7.0))
+    elif i.startswith("JST_VH"):                                                   # podorys z KiCadu, vyska VH_H
+        add("white", box(x-9.87, x+1.95, y+4, y+7.2, 0, VH_H)); add("white", box(x-8.82, x+.9, y+7.2, y+13.4, 0, 1.6))
+        for p in f["pads"]:                                                        # piny s rebrom az po dosku
+            x_ = p["at"][0]; add("white", box(x_-.7, x_+.7, y+7, y+14.9, 0, VH_PIN+.6)); add("grey", box(x_-.7, x_+.7, y-.7, y+4.1, 0, VH_PIN+.6))
     elif i.startswith("BarrelJack"):
         ss = model(f); add("black", ss[0]); add("grey", ss[1])
         add("black", box(x-4.4, x+4.4, y-.0, y+13.4, 0, 1.2))                    # plne dno
         add("grey", box(x-.4, x+.4, y+2.0, y+13.2, 1.0, 6.0))                    # rebro pod kolikom
 print("SMD+THT hotovo")
 
-# --- USB-A: podorys 14,5 x 14,0 z KiCadu, vyska 7,0 ODHAD ---
-f = FP["J8"]; x0, y0 = f["at"][0]-10.75, f["at"][1]-1.01; x1, y1 = x0+14.5, y0+14.0; H = 7.0
-shell = box(x0, x1, y0, y1, 0, H).cut(box(x0+.8, x1-.8, y0+3, y1+1, .8, H-.8).edges("|Y and >Z").chamfer(1.2))   # sikme rohy stropu
-add("grey", shell.cut(box(x0+3, x0+4.6, y0+5, y0+9, H-.4, H+1)).cut(box(x1-4.6, x1-3, y0+5, y0+9, H-.4, H+1)))
-add("white", box(x0+1.7, x1-1.7, y0+2.8, y1-1.0, 3.7, 5.6))                    # jazycek s kontaktmi
-for u in (x0+1.7, (x0+x1)/2-.5, x1-2.7): add("white", box(u, u+1.0, y0+2.8, y1-1.0, .7, 3.8))  # rebra pod jazyckom
-add("white", box((x0+x1)/2-.5, (x0+x1)/2+.5, y0+2.8, y1-1.0, 5.5, H-.7))          # stredne rebro pod stropom
 # --- USB-C: 8,94 x 3,2, dlzka 7,3 ---
 yc = 36.5
 c = cq.Workplane("YZ").center(yc, 1.6).rect(8.94, 3.2).extrude(7.3).edges("|X").fillet(1.35)
@@ -125,17 +128,19 @@ add("black", box(93.8, 99.2, yc-.4, yc+.4, 1.9, 2.75))                         #
 for p in FP["J2"]["pads"]:
     if p["n"] == "S1": add("grey", cbox(p["at"][0], p["at"][1], 1.4, .9, 0, 1.4))
 # --- ESP32-WROOM-32E 18 x 25,5 x 3,1 ---
-ex0, ex1, ey0, ey1 = 73.5, 91.5, 54.24, 79.74
+ex0, ex1, ey0, ey1 = 73.5, 91.5, 54.24, 79.74      # kresleny antenou dozadu, potom otoceny o -90 st. (antena vpravo)
+RY = 74.44-ey0; RX = 61.75+ex0; n0 = {c: len(C[c]) for c in C}
 add("green", box(ex0, ex1, ey0, ey1, 0, .9)); can = box(ex0+1.1, ex1-1.1, ey0+1.1, ey0+18.7, .9, 3.1, .25)
 add("grey", can.cut(cyl(ex0+3, ey0+16.6, 1.2, 2.8, 4)))
 for p in FP["U3"]["pads"]:
-    (x, y), (w, d) = p["at"], p["size"]
+    (x, y), (w, d) = (RX-p["at"][1], p["at"][0]-RY), p["size"]
     if x < ex0+1: add("grey", box(ex0, ex0+1.0, y-.4, y+.4, .9, 1.1))
     elif x > ex1-1: add("grey", box(ex1-1.0, ex1, y-.4, y+.4, .9, 1.1))
     elif y < ey0+1: add("grey", box(x-.4, x+.4, ey0, ey0+1.0, .9, 1.1))
 z = ey1-1.0; ax = [ex0+1.5+k*1.9 for k in range(8)]                             # meander anteny
 for k, a in enumerate(ax): add("white", box(a, a+.6, z-4.2, z, .9, 1.15))
 for k in range(7): add("white", box(ax[k], ax[k+1]+.6, *((z-.6, z) if k % 2 else (z-4.2, z-3.6)), .9, 1.15))
+for c in C: C[c][n0.get(c, 0):] = [m.rotate((0, 0, -90)).translate((RY, RX, 0)) for m in C[c][n0.get(c, 0):]]
 # --- TMC2209 v paticiach, vysky ODHAD: patica 8,5 + kolik 2,5 + chladic do 20 mm ---
 mx0, mx1, my0, my1 = 48.73, 63.97, 46.95, 67.27
 for px in (50.0, 62.7): add("black", cbox(px, 57.11, 2.54, 20.32, 0, 11.0))
@@ -159,8 +164,8 @@ print("moduly hotovo")
 # --- potlac: vacsie pismo, aby sa dalo vytlacit 0,4 mm tryskou ---
 def label(t, x, y, h=2.2, rot=0, z=0):
     add("white", cq.Workplane().text(t, h/.72, .4, kind="bold", font="DejaVu Sans").rotate((0,0,0),(0,0,1), rot).translate((x, y, T+z)))
-LAB = [("REV F", 24, 2.6, 2.4, 0), ("IN", 5.6, 69.2, 2.2, 90), ("OUT", 25.6, 62.4, 2.0, 0), ("5V", 35.0, 63.4, 2.2, 0), ("UP", 13.3, 48.9, 2.2, 0), ("DN", 13.3, 37.4, 2.2, 0),
-       ("USB-C", 95.4, 42.5, 1.8, 0), ("MOTOR", 55.0, 70.0, 2.0, 0), ("PANEL", 80.5, 13.2, 1.8, 0)]
+LAB = [("REV G", 24, 2.6, 2.4, 0), ("IN", 7.2, 74, 2.2, 90), ("12V G 5V", 25.9, 64.6, 1.8, 0), ("DN", 38.5, 68.4, 1.9, 0), ("UP", 50.2, 69.0, 1.5, 0),
+       ("USB-C", 95.4, 29.8, 1.8, 0), ("MOTOR", 66.5, 38.0, 1.8, 0), ("GPIO", 86.8, 4.0, 1.8, 0)]
 for l in LAB: label(*l)
 
 # --- zjednotenie: ziadne prieniky medzi farbami ---

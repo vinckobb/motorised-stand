@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid 9975b1c0-5c38-54ec-8347-3c048c36d47d)
   (paper "A4")
-  (title_block (title "Mikroskop – koncák") (date "2027-01-01") (rev "D"))
+  (title_block (title "Mikroskop – koncák") (date "2027-01-01") (rev "E"))
   (lib_symbols
     (symbol "Device:R"
       (pin_numbers hide)
@@ -572,7 +572,7 @@
   (symbol (lib_id "Connector_Generic:Conn_01x03") (at 149.86 96.52 0) (mirror x) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid b47e1479-581b-5314-ad8e-3eecff56053c)
     (property "Reference" "J1" (at 152.4 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "KONCAK" (at 152.4 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal" (at 149.86 96.52 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A-1_1x03_P2.50mm_Horizontal" (at 149.86 96.52 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "~" (at 149.86 96.52 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid ee5cad9d-97ad-50bf-b9ac-e92e86127678))
     (pin "2" (uuid 16f5f14e-7a5f-5429-9136-13949bfb16e8))

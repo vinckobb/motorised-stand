@@ -1,8 +1,7 @@
 Oznacenie,Hodnota,Puzdro,Pocet
-J1,JST VH 3-pin uhlovy S3P-VH,JST_VH_S3P-VH_1x03_P3.96mm_Horizontal,1
-J2,USB-A zasuvka (svetlo),USB_A_CONNFLY_DS1095-WNR0,1
-J3,12V OUT 5.5x2.5,BarrelJack_Horizontal,1
-C1,100uF/25V,CP_Radial_D6.3mm_P2.50mm,1
+J1,JST VH 3-pin uhlovy B3PS-VH,JST_VH_B3PS-VH_1x03_P3.96mm_Horizontal,1
+J2,USB-A zasuvka (svetlo) DS1095-WNR0,USB_A_CONNFLY_DS1095-WNR0,1
+J3,12V OUT 5.5x2.5 PC-GK2.5,BarrelJack_Horizontal,1
+"C1,C3",100uF/25V,CP_Radial_D6.3mm_P2.50mm,2
 C2,100nF/50V,C_0805_2012Metric,1
-C3,220uF/16V,CP_Radial_D6.3mm_P2.50mm,1
 C4,100nF,C_0805_2012Metric,1
