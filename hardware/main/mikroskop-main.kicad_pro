@@ -331,7 +331,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/5V_USB"
+        "pattern": "/5V_OUT"
       },
       {
         "netclass": "Motor",

@@ -32,16 +32,15 @@ Y1,12MHz 20pF HC49/S,Crystal_HC49-4H_Vertical,1
 C20 C21,22pF C0G,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,2
 Q2 Q3,MMBT3904,SOT-23,2
 U6,BTT TMC2209 V1.3,Pololu_Breakout-16_15.2x20.3mm,1
-J3,MOTOR,Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical,1
+J3,MOTOR,JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal,1
 JP2,MS1,PinHeader_1x02_P2.54mm_Vertical,1
 JP3,MS2,PinHeader_1x02_P2.54mm_Vertical,1
 JP4,TX=PDN,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,1
-J4,KONCAK UP,Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,1
-J5,KONCAK DN,Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,1
+J4,KONCAK UP,JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal,1
+J5,KONCAK DN,JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal,1
 F3 F4,PTC 1A/16V,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,2
-J6,PANEL,IDC-Header_2x05_P2.54mm_Vertical,1
+J6,PANEL,IDC-Header_2x05_P2.54mm_Horizontal,1
 R16,47R,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1
 F2,PTC 1.5A/24V,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,1
-J9,12V OUT 5.5x2.5,BarrelJack_Horizontal,1
-J8,USB LED,USB_A_CONNFLY_DS1095-WNR0,1
+J8,5V GND 12V OUT,JST_VH_S3P-VH_1x03_P3.96mm_Horizontal,1
 J7,GPIO,PinHeader_1x06_P2.54mm_Vertical,1

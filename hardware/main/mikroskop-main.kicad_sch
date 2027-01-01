@@ -4,8 +4,8 @@
   (paper "A2")
   (title_block
     (title "Mikroskop – hlavná doska")
-    (date "2026-12-29")
-    (rev "D"))
+    (date "2027-01-01")
+    (rev "G"))
   (lib_symbols
     (symbol "Connector:Barrel_Jack_Switch"
       (pin_names hide)
@@ -10533,7 +10533,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical"
+    (property "Footprint" "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal"
       (at 356.87 52.07 0)
       (effects
         (font
@@ -11255,7 +11255,7 @@
         (size 2 2) bold)
       (justify left))
     (uuid 88e5c162-9519-4395-96dc-c9ccd70f4a50))
-  (text "NC kontakt medzi SIG a GND: prerušený kábel = zastavenie"
+  (text "Optický koncák (opto) TCST1103, zakrytý alebo odpojený = HIGH = zastavenie"
     (at 273.28 135.07000000000002 0)
     (effects
       (font
@@ -11280,7 +11280,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
       (at 297.18 154.94 0)
       (effects
         (font
@@ -11629,7 +11629,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
+    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
       (at 383.54 154.94 0)
       (effects
         (font
@@ -11976,7 +11976,7 @@
         (size 2 2) bold)
       (justify left))
     (uuid 5986e1f7-1f6a-4bb2-af45-bc7151cf8368))
-  (text "Panel je na prednej hrane základnej platne"
+  (text "Ležatý konektor na zadnej hrane dosky"
     (at 273.28 215.08 0)
     (effects
       (font
@@ -12098,7 +12098,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+    (property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Horizontal"
       (at 318.77 237.49 0)
       (effects
         (font
@@ -13125,14 +13125,14 @@
     (fill
       (type none))
     (uuid e2703ad3-936c-4c4d-b3f0-2da2c5ce801d))
-  (text "9. Výstupy k hlave mikroskopu"
+  (text "9. Výstup k hlave mikroskopu, jeden 3-žilový kábel"
     (at 405.36 23.52 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left))
     (uuid 9a14d59a-4b9b-404c-9da2-168752111797))
-  (text "12 V pre MaAnt XJ-03, 5 V pre USB svetlo (bez dát)"
+  (text "JST VH: 1 = 5 V svetlo, 2 = GND, 3 = 12 V mikroskop"
     (at 405.36 27.12 0)
     (effects
       (font
@@ -13237,92 +13237,6 @@
       (justify right bottom))
     (uuid 6561b64f-f227-4311-80fd-e561d0e63fb5))
   (symbol
-    (lib_id "Connector:Barrel_Jack_Switch")
-    (at 444.5 48.26 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 56ae409d-8b94-5c85-ad64-1e297661c978)
-    (property "Reference" "J9"
-      (at 444.5 41.91 0)
-      (effects
-        (font
-          (size 1.27 1.27) bold)))
-    (property "Value" "12V OUT 5.5x2.5"
-      (at 444.5 54.61 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" "Connector_BarrelJack:BarrelJack_Horizontal"
-      (at 444.5 48.26 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 444.5 48.26 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid f8f92246-a825-41f9-b757-52502501bd9a))
-    (pin "2"
-      (uuid 936f024f-cd20-428e-bb9c-2f7711ed6c1b))
-    (pin "3"
-      (uuid 17f90703-cb97-4e32-a272-fd3b738f6ad9))
-    (instances
-      (project "mikroskop-main"
-        (path "/e460c96c-95b9-5227-b7be-db632c446d1c"
-          (reference "J9")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 452.12 45.72)
-      (xy 454.66 45.72))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid f5b13003-489e-4dbe-bc11-3d7f76869821))
-  (label "12V_OUT"
-    (at 454.66 45.72 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 82980085-c545-4735-80a0-6c475f131da1))
-  (wire
-    (pts
-      (xy 452.12 50.8)
-      (xy 464.82 50.8))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 72edfaab-5c5d-4855-b431-63ed398b3ebc))
-  (global_label "GND"
-    (shape input)
-    (at 464.82 50.8 0)
-    (effects
-      (font
-        (size 1.0 1.0))
-      (justify left))
-    (uuid 5945a672-9a62-45b1-bb32-1bb9cedf3ec3))
-  (wire
-    (pts
-      (xy 452.12 48.26)
-      (xy 464.82 48.26))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 2a5cf8aa-ed5c-45a0-ae50-ecb0990f4e6a))
-  (global_label "GND"
-    (shape input)
-    (at 464.82 48.26 0)
-    (effects
-      (font
-        (size 1.0 1.0))
-      (justify left))
-    (uuid d3ccbfaa-9dab-412c-8192-36b675ca84e7))
-  (symbol
     (lib_id "Device:Polyfuse")
     (at 482.6 48.26 0)
     (unit 1)
@@ -13412,165 +13326,13 @@
       (width 0)
       (type default))
     (uuid 6ec039ab-0a3e-4e03-82e3-37cd6c0e3341))
-  (label "5V_USB"
+  (label "5V_OUT"
     (at 482.6 54.61 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
     (uuid f8698a47-9d9c-4e11-aa01-f75716894669))
-  (symbol
-    (lib_id "Connector:USB_A")
-    (at 414.02 80.01 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 4e1a784f-4de6-51be-8095-5fac551a14c5)
-    (property "Reference" "J8"
-      (at 422.14 89.67 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "USB LED"
-      (at 422.14 91.77 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Connector_USB:USB_A_CONNFLY_DS1095-WNR0"
-      (at 414.02 80.01 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 414.02 80.01 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid b185e456-503d-4cd9-bb79-7a0d8d8864f7))
-    (pin "2"
-      (uuid 2c229609-638f-4ea2-bf89-a484142fc718))
-    (pin "3"
-      (uuid 93c9f247-6cf5-4d44-b2be-4c9fecab0def))
-    (pin "4"
-      (uuid 96b09578-e3ad-459b-b64d-562d5a101c35))
-    (pin "5"
-      (uuid 0398bb5e-99e0-4996-8b55-b85901cc0aec))
-    (instances
-      (project "mikroskop-main"
-        (path "/e460c96c-95b9-5227-b7be-db632c446d1c"
-          (reference "J8")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 421.64 74.93)
-      (xy 424.18 74.93))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid c010ca96-77eb-4284-b9b5-87d3462406c1))
-  (label "5V_USB"
-    (at 424.18 74.93 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid bb39800a-6a16-4244-bae0-9e7cc933c91d))
-  (no_connect
-    (at 421.64 82.55)
-    (uuid 045f280c-30ef-4e89-9d97-795e9954b216))
-  (no_connect
-    (at 421.64 80.01)
-    (uuid a8762d2e-fd0f-4690-bd34-9b5648223f1a))
-  (wire
-    (pts
-      (xy 414.02 90.17)
-      (xy 414.02 92.71))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 9d471d47-6a73-416e-b739-a783dd766dd9))
-  (symbol
-    (lib_id "power:GND")
-    (at 414.02 92.71 0)
-    (unit 1)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (uuid c1d6a044-5bee-48ba-82a9-41548b8fe5b0)
-    (property "Reference" "#PWR067"
-      (at 414.02 92.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 414.02 96.50999999999999 0)
-      (effects
-        (font
-          (size 1.0 1.0))))
-    (property "Footprint" ""
-      (at 414.02 92.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 414.02 92.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid ed6e2e2f-60b7-42c9-bc81-adbda9a3ccaf))
-    (instances
-      (project "mikroskop-main"
-        (path "/e460c96c-95b9-5227-b7be-db632c446d1c"
-          (reference "#PWR067")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 411.48 90.17)
-      (xy 411.48 92.71))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 5f92df82-dd90-4271-8fd9-2c2830590ed1))
-  (symbol
-    (lib_id "power:GND")
-    (at 411.48 92.71 0)
-    (unit 1)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (uuid 77b3efdd-19ed-46a2-8bf9-4b5e7c39f150)
-    (property "Reference" "#PWR068"
-      (at 411.48 92.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 411.48 96.50999999999999 0)
-      (effects
-        (font
-          (size 1.0 1.0)) hide))
-    (property "Footprint" ""
-      (at 411.48 92.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 411.48 92.71 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid f1f0909a-faee-49aa-bab3-31a0cbd1ad9a))
-    (instances
-      (project "mikroskop-main"
-        (path "/e460c96c-95b9-5227-b7be-db632c446d1c"
-          (reference "#PWR068")
-          (unit 1)))))
   (rectangle
     (start 403.86 106.68)
     (end 515.62 172.72)
@@ -14209,6 +13971,51 @@
         (size 1.0 1.0))
       (justify right))
     (uuid 72ede058-90f2-4b18-bf32-b9c3d6e6d230))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x03")
+    (at 459.74 48.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 6d90bd97-076e-4e0c-9268-a2976f389988)
+    (property "Reference" "J8"
+      (at 459.74 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27) bold)))
+    (property "Value" "5V GND 12V OUT"
+      (at 459.74 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_VH_S3P-VH_1x03_P3.96mm_Horizontal"
+      (at 459.74 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 459.74 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid e772bc47-4bf0-4844-b66f-6fb927a42b25))
+    (pin "2"
+      (uuid 8bdad83f-3b32-4f06-95a0-1da100a679a9))
+    (pin "3"
+      (uuid 5c0dc7f7-d820-42eb-bb8f-b11dc5ce3e56))
+    (instances
+      (project "mikroskop-main"
+        (path "/e460c96c-95b9-5227-b7be-db632c446d1c"
+          (reference "J8")
+          (unit 1)))))
+  (wire (pts (xy 447.04 45.72) (xy 454.66 45.72)) (stroke (width 0) (type default)) (uuid 3d1ae0e3-585d-49c4-8420-14ff87e0fcf3))
+  (label "5V_OUT" (at 447.04 45.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid bb10ffb7-8516-4928-b43f-e0e4a3ffb9bf))
+  (wire (pts (xy 447.04 48.26) (xy 454.66 48.26)) (stroke (width 0) (type default)) (uuid fa50a00a-f2c2-4bc1-84e1-22944b6fa74f))
+  (global_label "GND" (shape input) (at 447.04 48.26 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid e5b953fd-2b96-4fb6-aca9-0140dd0af68b))
+  (wire (pts (xy 447.04 50.8) (xy 454.66 50.8)) (stroke (width 0) (type default)) (uuid 4e68e5a6-50a5-4fa5-abf5-1810336a2aee))
+  (label "12V_OUT" (at 447.04 50.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid d7d69ea5-f94a-49c3-bfc6-84e043563c00))
   (sheet_instances
     (path "/"
       (page "1"))))
