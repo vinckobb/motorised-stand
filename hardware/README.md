@@ -65,7 +65,7 @@ Piny z `include/board.h` sa nezmenili. Nové:
 3. **Motor:** poradie J3 je A2 – A1 – B1 – B2, pin 1 je pri pohľade zhora vpravo.
 4. **Joystick:** Ginfull Hall pre Xbox 360. Footprint je z merania a fotiek, otvory majú vôľu asi ±0,35 mm. Vytlačiť `head/sablona-1-1.pdf` v mierke 100 % a joystick priložiť.
 5. **Displej:** overiť, že TX2 má úroveň 3,3 V.
-6. **ERC** spustiť v KiCade (verzia 7 ho z príkazového riadka nepodporuje).
+6. **ERC:** spustené v KiCade 10 na všetkých schémach, panel, koncák a rozvod bez chýb. Hlavná doska hlási jednu chybu `pin_to_pin` (U2 VO a U5 V3), je to zámer: CH340G je napájaný z 3,3 V a pin V3 má byť vtedy spojený s VCC.
 7. **Konektory:** priložiť skutočné B3P-VH, B3B/B4B-XH-A a ZL231-10PG na `krabicky/pcb-replika/pcb_diery.stl`. J3, J4 a J5 majú diery 1,2 mm, podľa rozmerov v KiCade do nich sadne aj Molex KK 254 (MX-6410-03A/04A).
 
 ## Polarita joysticku
