@@ -106,6 +106,15 @@ Doska 20 × 30,6 mm s TCST1103, rovnaká pre horný (J4) aj dolný (J5) koncák,
 
 Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
+Zatavovacie vložky pre nové diely (závit v plaste sa už nepoužíva):
+
+| Vložka | Priemer × výška | Priemer pri vstupe | Diera v modeli |
+|---|---|---|---|
+| M2 | 3,3 × 3 mm | 2,8 mm | Ø 3,0 mm, hĺbka aspoň 4 mm |
+| M3 | 4,2 × 3 mm | 3,8 mm | Ø 4,0 mm, hĺbka aspoň 4 mm |
+
+Krabička hlavnej dosky a pult majú zatiaľ pôvodné diery na skrutky priamo do plastu.
+
 ### Krabička hlavnej dosky: 123 × 99 × 39 mm
 
 `case_tray` (spodok), `case_lid` (kryt). Oba sú otočené na tlač a nepotrebujú podpery.
@@ -128,10 +137,14 @@ Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou
 
 - Kryt je oproti pôvodnému zrkadlovo otočený, káblový kanál aj clonky pre koncáky sú pri pohľade spredu **vľavo**. Lem pri ramene držiaka je o 0,5 mm tenší, lebo rameno je na tejto strane širšie.
 - Skrutky krytu vychádzajú na strane s excentrickými maticami. Diery sú preto 6,6 mm, pod hlavy M5 dať podložky.
-- Pridané sú 4 stĺpiky Ø7 mm s dierou 2,6 mm, bočná stena na predtým otvorenej strane a predná lišta, ktorá zakrýva škáru nad mikroskopom. Ostatné tvary a diery na skrutky sú pôvodné.
-- **Kryt ešte netlačiť:** diery v stĺpikoch sa budú meniť na zatavovacie vložky M3.
-- Skrutky 4× **M3×6**. Dlhšie ako 6 mm nepoužívať, strecha má iba 3 mm.
+- Pridané sú 4 stĺpiky Ø8,4 mm s dierou Ø4,0 × 5,2 mm na zatavovaciu vložku M3, bočná stena na predtým otvorenej strane a predná lišta, ktorá zakrýva škáru nad mikroskopom. Ostatné tvary a diery na skrutky sú pôvodné.
+- Vložky zataviť zarovno s čelom stĺpika. Skrutky 4× **M3×6**, dlhšie nie: diera končí 1,8 mm pod povrchom strechy.
 - USB-A a 12 V jack smerujú dozadu k stĺpiku, vstup J1 nadol. Za konektormi je 50 mm voľného miesta po vozík, zástrčka aj s ohybom kábla sa musí zmestiť.
+- **Kábel z hlavnej dosky (5 V / GND / 12 V):** pod platňou k stĺpiku, stredom profilu hore, cez vrch von, slučkou za krytom a oknom 14 × 11 mm v zadnej stene krytu k J1.
+  - Dutina profilu má 12 mm. V platni treba pod stredom profilu otvor Ø8 mm (medzi dvoma existujúcimi dierami s rozstupom 20 mm).
+  - Kábel najviac Ø6 mm, mäkký, najlepšie silikónové lanká 3× 0,5 mm². Konektory nalisovať až po prevlečení. Dĺžka aspoň 1,8 m, po osadení skrátiť.
+  - Kábel upevniť sťahovacou páskou (do 4 mm) na mostík pod oknom a druhýkrát na vrchu profilu. Medzi týmito bodmi nechať asi 47 cm, slučka potom visí najnižšie asi 18 cm nad platňou.
+  - Hranu profilu na vrchu aj dole odihliť alebo zakryť, aby neprerezala izoláciu.
 - Kryt sa nasúva zboku. So zapojenými zástrčkami ho treba držať asi 5 mm vyššie a spustiť až na konci.
 - Tlač: PETG, strechou na podložke, s podperami.
 
