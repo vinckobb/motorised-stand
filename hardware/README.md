@@ -93,6 +93,7 @@ Doska 20 × 30,6 mm s TCST1103, rovnaká pre horný (J4) aj dolný (J5) koncák,
 - R1 = 100 Ω, LED asi 20 mA. Pull-up 10 kΩ a filter sú na hlavnej doske (R12–R15, C15, C16), **R2 preto neosádzať**. R2 = 10 kΩ patrí len k prototypu bez hlavnej dosky.
 - 2,2 kΩ radšej nie: spolu s 10 kΩ na hlavnej doske by tranzistor spínal asi 1,8 mA, zaručené sú 2 mA (pri 20 mA cez LED a 5 V).
 - Kábel 1:1: 1 GND, 2 SIG, 3 3,3 V. JST XH 3-pin na oboch koncoch.
+- Kábel **horného** koncáka ide stredom profilu spolu s káblom na mikroskop a na vrchu vyjde doľava k držiaku. Najviac Ø4,5 mm, konektor nalisovať až po prevlečení. Kábel **dolného** koncáka ide spod platne rovno k držiaku, zo stredu profilu sa v tejto výške bez vŕtania von nedostane.
 - **Pred objednaním** priložiť TCST1103 na `koncak/sablona-1-1.pdf` (tlač 100 %): sedieť musia vývody aj značky. Podľa fotky senzora je `+` na strane E hore a na strane D dole (krížom). Rozstup 7,6 × 2,54 mm je z cudzích footprintov, nie z údajového listu.
 - Držiak do drážky: `krabicky/koncak_drziak` (2 kusy na platni), PETG, tlačí sa **nastojato koncom so senzorom dole, s lemom (brim)**, bez podpier. Telo je široké 14 mm, po 3 mm na každej strane ostáva voľných pre plášť hornej časti stĺpika.
 - Jazýček v tvare T sa zasúva do drážky od konca profilu, skrutka M4 alebo M5 s maticou v drážke ho zaistí. Medzera na maticu je 14 mm. Ak sa už od konca zasunúť nedá, `krabicky/koncak_drziak_spredu` má jazýček bez háčikov a zakladá sa spredu, drží ho iba skrutka.
@@ -113,7 +114,7 @@ Zatavovacie vložky pre nové diely (závit v plaste sa už nepoužíva):
 | M2 | 3,3 × 3 mm | 2,8 mm | Ø 3,0 mm, hĺbka aspoň 4 mm |
 | M3 | 4,2 × 3 mm | 3,8 mm | Ø 4,0 mm, hĺbka aspoň 4 mm |
 
-Krabička hlavnej dosky a pult majú zatiaľ pôvodné diery na skrutky priamo do plastu.
+Vložky M3 majú krabička hlavnej dosky (4 ks), pult (8 ks) a kryt káblov (4 ks), spolu 16. Zataviť zarovno s čelom stĺpika, pred vlepením magnetov. Skutočnú dieru najprv overiť na malej skúšobnej tlači (`insert_d` v modeli).
 
 ### Krabička hlavnej dosky: 123 × 99 × 39 mm
 
@@ -123,7 +124,7 @@ Krabička hlavnej dosky a pult majú zatiaľ pôvodné diery na skrutky priamo d
 2. Podľa `sablona-platna-1-1.pdf` (tlač 100 %) spraviť do platne otvor na káble 71 × 12,5 mm a 4 otvory M4.
 3. Spodok priskrutkovať na platňu 4× M4 so zápustnou hlavou (rozstup 60 × 42 mm). Káble prevliecť zospodu.
 4. Dosku položiť dnu na doraz dopredu a zasunúť asi 2,3 mm dozadu, jack vojde do otvoru v zadnej stene.
-5. Dosku priskrutkovať 4× M3×8, zapojiť káble zhora a nasadiť kryt. Vpredu je zárez pre prst.
+5. Dosku priskrutkovať do vložiek 4× M3×8 (dlhšie nie), zapojiť káble zhora a nasadiť kryt. Vpredu je zárez pre prst.
 
 - Zadná stena má iba otvor pre 12 V jack, jeho čelo je v rovine steny.
 - Šachta na káble je medzi doskou a zadnou stenou, otvor v dne má 71 × 12,5 mm. Káble sa pripájajú a odpájajú zhora po zložení krytu, doska môže ostať priskrutkovaná.
@@ -141,9 +142,9 @@ Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou
 - Vložky zataviť zarovno s čelom stĺpika. Skrutky 4× **M3×6**, dlhšie nie: diera končí 1,8 mm pod povrchom strechy.
 - USB-A a 12 V jack smerujú dozadu k stĺpiku, vstup J1 nadol. Za konektormi je 50 mm voľného miesta po vozík, zástrčka aj s ohybom kábla sa musí zmestiť.
 - **Kábel z hlavnej dosky (5 V / GND / 12 V):** pod platňou k stĺpiku, stredom profilu hore, cez vrch von, slučkou za krytom a oknom 14 × 11 mm v zadnej stene krytu k J1.
-  - Dutina profilu má 12 mm. V platni treba pod stredom profilu otvor Ø8 mm (medzi dvoma existujúcimi dierami s rozstupom 20 mm).
+  - V platni treba pod stredom profilu drážku 8 × 14 mm, dlhšou stranou spredu dozadu (medzi dvoma existujúcimi dierami s rozstupom 20 mm). Prejde ňou aj kábel horného koncáka.
   - Kábel najviac Ø6 mm, mäkký, najlepšie silikónové lanká 3× 0,5 mm². Konektory nalisovať až po prevlečení. Dĺžka aspoň 1,8 m, po osadení skrátiť.
-  - Kábel upevniť sťahovacou páskou (do 4 mm) na mostík pod oknom a druhýkrát na vrchu profilu. Medzi týmito bodmi nechať asi 47 cm, slučka potom visí najnižšie asi 18 cm nad platňou.
+  - Kryt nemá úchyt na kábel. Kábel upevniť na vrchu profilu a od neho po okno v kryte nechať asi 47 cm, slučka potom visí najnižšie asi 18 cm nad platňou a konektor J1 nesie iba jej malú váhu.
   - Hranu profilu na vrchu aj dole odihliť alebo zakryť, aby neprerezala izoláciu.
 - Kryt sa nasúva zboku. So zapojenými zástrčkami ho treba držať asi 5 mm vyššie a spustiť až na konci.
 - Tlač: PETG, strechou na podložke, s podperami.
@@ -162,7 +163,7 @@ Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou
 
 1. Do spodku aj panela vlepiť po 4 magnety 5 × 3 mm, pred lepením overiť polaritu.
 2. Spodok priskrutkovať na platňu 2× M4 so zápustnou hlavou (rozstup 132 mm).
-3. Displej aj dosku joysticku priskrutkovať zozadu do panela, spolu 8× M3×8.
+3. Displej aj dosku joysticku priskrutkovať zozadu do vložiek v paneli, spolu 8× M3×8 (pri displeji dlhšie nie). Stĺpiky displeja majú pri vložke stenu iba 1,5 mm, zatavovať pomaly a kolmo.
 4. Plochý kábel pretiahnuť otvorom v zadnej stene, zapojiť. Kábel má mať aspoň 50 cm. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
 
 - Pult aj krabička hlavnej dosky sú zadnou stenou zarovnané so zadnou hranou platne.
