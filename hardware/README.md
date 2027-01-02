@@ -170,6 +170,7 @@ Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou
 5. Plochý kábel pretiahnuť spod platne otvorom v dne, zapojiť. Kábel má mať aspoň 60 cm, aby sa dal panel odložiť. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
 
 - Joystick: nástavec Xbox 360 má výšku 16 mm, najväčší priemer 25,5 mm, celková výška s nožičkami je 33 mm. Otvor v paneli má Ø24,7 mm a dovnútra sa rozširuje, guľová čiaška ho zvnútra zakryje. Pri plnom náklone 30° (z výkresu joysticku) ostáva okolo nej aspoň 0,6 mm, tvar čiašky je odhad z fotky. Nad panel vyčnieva asi 12,6 mm.
+- Pero: `krabicky/pero` (120 × 8 mm) leží v žliabku v hornej stene spodku, vyčnieva 3,5 mm a vzadu je výrez na prst. Tlačí sa naležato bez podpier, s lemom (brim). Hrot Ø2,6 mm pred použitím prebrúsiť jemným papierom, aby neškrabal. Displej má rezistívny dotyk, vodivý hrot netreba.
 - Panel a spodok patria k sebe, staršie výtlačky (hĺbka 73 mm) s novými nekombinovať.
 - Pult aj krabička hlavnej dosky sú zadnou stenou zarovnané so zadnou hranou platne.
 - Displej: doska 122 × 73 mm a sklo 106,5 × 68,5 mm sú zmerané, okno je 96,6 × 55,4 mm. Rozstup dier 115 × 66 mm je potvrdený.
