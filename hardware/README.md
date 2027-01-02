@@ -1,13 +1,13 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
-Hlavná doska je rev H: von ide iba vstup 12 V, ostatné káble sú v krabičke a idú cez výrez dosky a dno nadol do základnej platne. Napájanie mikroskopu ide jedným 3-žilovým káblom na dosku `rozvod/`. Rozvod je rev B: vstup J1 je stojatý (B3P-VH), otvory a spoje sú rovnaké ako v rev A. Gerbery hlavnej dosky rev F a G a staršie krabičky hlavnej dosky už neplatia. Panel je rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
+Hlavná doska je rev H: von ide iba vstup 12 V, ostatné káble sú v krabičke a idú cez výrez dosky a dno nadol do základnej platne. Napájanie mikroskopu ide jedným 3-žilovým káblom na dosku `rozvod/`. Rozvod je rev C: 60 × 27 mm so stojatým vstupom J1 (B3P-VH). Rev A a B už neplatia. Gerbery hlavnej dosky rev F a G a staršie krabičky hlavnej dosky už neplatia. Panel je rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
 Spoločné PDF `schema-a-osadenie.pdf` a `suciastky.pdf` ukazujú ešte hlavnú dosku rev D a panel rev C. Aktuálne schémy sú v priečinkoch dosiek (`*-schema.pdf`). `nakup-tme.pdf` je aktuálny, nové diely sú na jeho poslednej strane.
 Na tlač: `schema-a-osadenie.pdf` (schéma a osadzovacie výkresy na A4), `suciastky.pdf` (súčiastky a dôvod použitia), `nakup-tme.pdf` (nákupný zoznam s odkazmi na TME).
 
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
 | `main/` vzadu pri stĺpiku | 100 × 91,5 mm, vzadu výrez 73 × 13 mm na káble | 4× M3, rozstup 93 × 73 mm | 12 V vstup, XL6009, ESP32-WROOM-32E, USB-C, TMC2209, motor, koncáky, 3-žilový výstup 5 V / GND / 12 V pre mikroskop |
-| `rozvod/` rev B, zvnútra na kryte káblov mikroskopu | 44 × 42 mm | 4× M3, rozstup 37 × 35 mm | rozdelí kábel na 12 V jack pre XJ-03 a USB-A 5 V pre svetlo |
+| `rozvod/` rev C, zvnútra na kryte káblov mikroskopu | 60 × 27 mm | 4× M3, rozstup 53 × 20 mm | rozdelí kábel na 12 V jack pre XJ-03 a USB-A 5 V pre svetlo |
 | `head/` panel v pulte vzadu vpravo pri stĺpiku, vpravo od displeja | 46 × 47 mm | 4× M3, rozstup 39 × 40 mm | joystick (predná strana), konektory displeja a kábla (zadná strana) |
 
 Hlavná doska, panel aj displej sú na základnej platni. Na mikroskop vedie z hlavnej dosky jeden 3-žilový kábel.
@@ -98,6 +98,7 @@ Doska 20 × 30,6 mm s TCST1103, rovnaká pre horný (J4) aj dolný (J5) koncák,
 - Jazýček v tvare T sa zasúva do drážky od konca profilu, skrutka M4 alebo M5 s maticou v drážke ho zaistí. Medzera na maticu je 14 mm. Ak sa už od konca zasunúť nedá, `krabicky/koncak_drziak_spredu` má jazýček bez háčikov a zakladá sa spredu, drží ho iba skrutka.
 - **Drážka je odhad z fotky** (V-drážka 2020: ústie 9,2, zúženie 6,2, vnútri 11, okraj 1,8 mm). Parametre `mouth`, `neck`, `cavity`, `lip`, `play`.
 - Dosku držia dva kolíky pod senzorom a konektorom a tá istá skrutka (podložka pod hlavu najviac Ø10 mm). Od profilu po hlavu je 9,5 mm, strana dosky so senzorom je 8,5 mm od profilu (`face`).
+- Poloha podľa modelu stojana: ľavá drážka profilu, clonka krytu (hrúbka 2 mm) prechádza stredom štrbiny senzora. Koniec držiaka pri konektore je v modeli 118 mm (dolný, senzor hore) a 595 mm (horný, senzor dole) nad platňou, vozík má medzi nimi asi 291 mm. Po zopnutí ostáva do nárazu na hlavu skrutky asi 3,7 mm. Výšky sú návrh, dolný koncák nastaviť podľa zaostrenia.
 - Senzor má smerovať k vozíku, kábel od neho. Podľa odhadu z fotky (clonka vysoká 7 mm) zostane po zopnutí asi 3,4 mm, kým držiak mikroskopu narazí do dosky.
 - Skúšobná tlač: `krabicky/koncak-test/koncak_test.3mf` = držiak, doska so súčiastkami, skúšobné jazýčky (1/2/3 zárezy = vôľa 0,2/0,3/0,45 mm na stranu) a holá doska s dierami 1,3 mm na skutočný TCST1103 a konektor.
 
@@ -125,9 +126,12 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
 Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou krytu káblov (`Cable Cover` zo zostavy Stand V2). Upravený kryt `kryt_kablov` (STEP, STL, 3MF) v tomto repozitári nie je, lebo vychádza z vlastného modelu stojana.
 
+- Kryt je oproti pôvodnému zrkadlovo otočený, káblový kanál aj clonky pre koncáky sú pri pohľade spredu **vľavo**. Lem pri ramene držiaka je o 0,5 mm tenší, lebo rameno je na tejto strane širšie.
+- Skrutky krytu vychádzajú na strane s excentrickými maticami. Diery sú preto 6,6 mm, pod hlavy M5 dať podložky.
 - Pridané sú 4 stĺpiky Ø7 mm s dierou 2,6 mm, bočná stena na predtým otvorenej strane a predná lišta, ktorá zakrýva škáru nad mikroskopom. Ostatné tvary a diery na skrutky sú pôvodné.
+- **Kryt ešte netlačiť:** diery v stĺpikoch sa budú meniť na zatavovacie vložky M3.
 - Skrutky 4× **M3×6**. Dlhšie ako 6 mm nepoužívať, strecha má iba 3 mm.
-- USB-A a 12 V jack smerujú dozadu k stĺpiku, vstup J1 nadol. Za konektormi je asi 35 mm voľného miesta, zástrčka aj s ohybom kábla sa musí zmestiť.
+- USB-A a 12 V jack smerujú dozadu k stĺpiku, vstup J1 nadol. Za konektormi je 50 mm voľného miesta po vozík, zástrčka aj s ohybom kábla sa musí zmestiť.
 - Kryt sa nasúva zboku. So zapojenými zástrčkami ho treba držať asi 5 mm vyššie a spustiť až na konci.
 - Tlač: PETG, strechou na podložke, s podperami.
 

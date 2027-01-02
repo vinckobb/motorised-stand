@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid 3c9bbf87-1965-5341-95f6-9a441ae4596a)
   (paper "A4")
-  (title_block (title "Mikroskop – rozvod napájania") (date "2027-01-02") (rev "B"))
+  (title_block (title "Mikroskop – rozvod napájania") (date "2027-01-02") (rev "C"))
   (lib_symbols
     (symbol "Device:C"
       (pin_numbers hide)
