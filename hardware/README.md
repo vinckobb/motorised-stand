@@ -93,7 +93,9 @@ Doska 20 × 30,6 mm s TCST1103, rovnaká pre horný (J4) aj dolný (J5) koncák,
 - R1 = 100 Ω, LED asi 20 mA. Pull-up 10 kΩ a filter sú na hlavnej doske (R12–R15, C15, C16), **R2 preto neosádzať**. R2 = 10 kΩ patrí len k prototypu bez hlavnej dosky.
 - 2,2 kΩ radšej nie: spolu s 10 kΩ na hlavnej doske by tranzistor spínal asi 1,8 mA, zaručené sú 2 mA (pri 20 mA cez LED a 5 V).
 - Kábel 1:1: 1 GND, 2 SIG, 3 3,3 V. JST XH 3-pin na oboch koncoch.
-- Kábel **horného** koncáka ide stredom profilu spolu s káblom na mikroskop a na vrchu vyjde doľava k držiaku. Najviac Ø4,5 mm, konektor nalisovať až po prevlečení. Kábel **dolného** koncáka ide spod platne rovno k držiaku, zo stredu profilu sa v tejto výške bez vŕtania von nedostane.
+- Káble **oboch** koncákov idú stredom profilu spolu s káblom na mikroskop. Každý najviac Ø3,5 mm (napr. 3× 0,14 mm²), konektor nalisovať až po prevlečení.
+  - Horný vyjde vrchom profilu doľava k držiaku.
+  - Dolný vyjde otvorom **Ø5 mm**, ktorý treba vyvŕtať do stredu ľavej drážky 90 mm nad platňou (28 mm pod spodkom držiaka), až do strednej dutiny, asi 14 mm od boku profilu. Vŕtať pred prevlečením káblov, otvor odihliť a vyfúkať triesky. Pri posunutí dolného držiaka posunúť aj otvor.
 - **Pred objednaním** priložiť TCST1103 na `koncak/sablona-1-1.pdf` (tlač 100 %): sedieť musia vývody aj značky. Podľa fotky senzora je `+` na strane E hore a na strane D dole (krížom). Rozstup 7,6 × 2,54 mm je z cudzích footprintov, nie z údajového listu.
 - Držiak do drážky: `krabicky/koncak_drziak` (2 kusy na platni), PETG, tlačí sa **nastojato koncom so senzorom dole, s lemom (brim)**, bez podpier. Telo je široké 14 mm, po 3 mm na každej strane ostáva voľných pre plášť hornej časti stĺpika.
 - Jazýček v tvare T sa zasúva do drážky od konca profilu, skrutka M4 alebo M5 s maticou v drážke ho zaistí. Medzera na maticu je 14 mm. Ak sa už od konca zasunúť nedá, `krabicky/koncak_drziak_spredu` má jazýček bez háčikov a zakladá sa spredu, drží ho iba skrutka.
@@ -142,7 +144,7 @@ Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou
 - Vložky zataviť zarovno s čelom stĺpika. Skrutky 4× **M3×6**, dlhšie nie: diera končí 1,8 mm pod povrchom strechy.
 - USB-A a 12 V jack smerujú dozadu k stĺpiku, vstup J1 nadol. Za konektormi je 50 mm voľného miesta po vozík, zástrčka aj s ohybom kábla sa musí zmestiť.
 - **Kábel z hlavnej dosky (5 V / GND / 12 V):** pod platňou k stĺpiku, stredom profilu hore, cez vrch von, slučkou za krytom a oknom 14 × 11 mm v zadnej stene krytu k J1.
-  - V platni treba pod stredom profilu drážku 8 × 14 mm, dlhšou stranou spredu dozadu (medzi dvoma existujúcimi dierami s rozstupom 20 mm). Prejde ňou aj kábel horného koncáka.
+  - V platni treba pod stredom profilu drážku 8 × 14 mm, dlhšou stranou spredu dozadu (medzi dvoma existujúcimi dierami s rozstupom 20 mm). Prejdú ňou aj káble oboch koncákov (do Ø3,5 mm).
   - Kábel najviac Ø6 mm, mäkký, najlepšie silikónové lanká 3× 0,5 mm². Konektory nalisovať až po prevlečení. Dĺžka aspoň 1,8 m, po osadení skrátiť.
   - Kryt nemá úchyt na kábel. Kábel upevniť na vrchu profilu a od neho po okno v kryte nechať asi 47 cm, slučka potom visí najnižšie asi 18 cm nad platňou a konektor J1 nesie iba jej malú váhu.
   - Hranu profilu na vrchu aj dole odihliť alebo zakryť, aby neprerezala izoláciu.
