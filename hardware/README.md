@@ -159,15 +159,18 @@ Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou
 - Pôdorys je z KiCadu. Odhad sú tvar JST VH, výšky XL6009 (14 mm) a TMC2209 (20 mm). Piny sú zosilnené na 1 mm, vývody pod doskou chýbajú.
 - Zdroj: `zdroj/pcb_data.py` (pcbnew) a `zdroj/pcb_replika.py` (CadQuery, KiCad 3D modely).
 
-### Pult pre displej a joystick: 192 × 73 × 70 mm
+### Pult pre displej a joystick: 192 × 76 × 71 mm
 
 `console_cover` (predný panel) a `console_base` (spodok), sklon 40°, vzadu rovná horná stena kolmá na zadnú. PETG, vrstva 0,2 mm, bez podpier. Panel sa tlačí čelom nadol.
 
 1. Do spodku aj panela vlepiť po 4 magnety 5 × 3 mm, pred lepením overiť polaritu.
-2. Spodok priskrutkovať na platňu 2× M4 so zápustnou hlavou (rozstup 132 mm).
-3. Displej aj dosku joysticku priskrutkovať zozadu do vložiek v paneli, spolu 8× M3×8 (pri displeji dlhšie nie). Stĺpiky displeja majú pri vložke stenu iba 1,5 mm, zatavovať pomaly a kolmo.
-4. Plochý kábel pretiahnuť otvorom v zadnej stene, zapojiť. Kábel má mať aspoň 50 cm. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
+2. Podľa `sablona-platna-pult-1-1.pdf` (tlač 100 %) spraviť do platne otvor na kábel 20 × 10 mm a 2 otvory M4. Spodok priskrutkovať 2× M4 so zápustnou hlavou (rozstup 132 mm).
+3. Nástavec nasadiť na joystick ešte pred montážou do panela, cez otvor v paneli neprejde.
+4. Displej aj dosku joysticku priskrutkovať zozadu do vložiek v paneli, spolu 8× M3×8 (pri displeji dlhšie nie). Stĺpiky displeja majú pri vložke stenu iba 1,5 mm, zatavovať pomaly a kolmo.
+5. Plochý kábel pretiahnuť spod platne otvorom v dne, zapojiť. Kábel má mať aspoň 60 cm, aby sa dal panel odložiť. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
 
+- Joystick: nástavec Xbox 360 má výšku 16 mm, najväčší priemer 25,5 mm, celková výška s nožičkami je 33 mm. Otvor v paneli má Ø23,6 mm a dovnútra sa rozširuje, guľová čiaška ho zvnútra zakryje. Okolo nej je asi 1 mm aj pri náklone 25° (náklon a tvar čiašky sú odhad z fotky). Nad panel vyčnieva asi 11,6 mm.
+- Panel a spodok patria k sebe, staršie výtlačky (hĺbka 73 mm) s novými nekombinovať.
 - Pult aj krabička hlavnej dosky sú zadnou stenou zarovnané so zadnou hranou platne.
 - Displej: doska 122 × 73 mm a sklo 106,5 × 68,5 mm sú zmerané, okno je 96,6 × 55,4 mm. Rozstup dier 115 × 66 mm je potvrdený.
 - Odhad: súčiastky za displejom do 7 mm, zástrčka displeja do 9 mm za hranu dosky (`plug_gap`), kábel IDC so zástrčkou 15 mm.
