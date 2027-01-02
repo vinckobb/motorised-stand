@@ -4,8 +4,8 @@
   (paper "A2")
   (title_block
     (title "Mikroskop – hlavná doska")
-    (date "2027-01-01")
-    (rev "G"))
+    (date "2027-01-02")
+    (rev "H"))
   (lib_symbols
     (symbol "Connector:Barrel_Jack_Switch"
       (pin_names hide)
@@ -10533,7 +10533,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
       (at 356.87 52.07 0)
       (effects
         (font
@@ -11280,7 +11280,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A-1_1x03_P2.50mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
       (at 297.18 154.94 0)
       (effects
         (font
@@ -11629,7 +11629,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A-1_1x03_P2.50mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
       (at 383.54 154.94 0)
       (effects
         (font
@@ -11976,7 +11976,7 @@
         (size 2 2) bold)
       (justify left))
     (uuid 5986e1f7-1f6a-4bb2-af45-bc7151cf8368))
-  (text "Ležatý konektor na zadnej hrane dosky"
+  (text "Kolmý konektor pri výreze, kábel ide nadol"
     (at 273.28 215.08 0)
     (effects
       (font
@@ -12098,7 +12098,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Horizontal"
+    (property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
       (at 318.77 237.49 0)
       (effects
         (font
@@ -13989,7 +13989,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_VH_B3PS-VH_1x03_P3.96mm_Horizontal"
+    (property "Footprint" "Connector_JST:JST_VH_B3P-VH_1x03_P3.96mm_Vertical"
       (at 459.74 48.26 0)
       (effects
         (font

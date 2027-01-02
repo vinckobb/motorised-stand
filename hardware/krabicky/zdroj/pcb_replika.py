@@ -9,7 +9,7 @@ import cadquery as cq, numpy as np, trimesh, manifold3d as m3
 from collections import defaultdict
 D = json.load(open(sys.argv[1])); LIB = sys.argv[2]; OUT = sys.argv[3]
 T = 1.6                       # hrubka dosky
-VH_H, VH_PIN = 8.5, 4.5       # JST B3PS-VH: vyska z katalogu, os pinov je ODHAD
+VH_H = 9.4                    # JST B3P-VH: vyska je ODHAD
 FP = {f["ref"]: f for f in D["fp"]}
 C = defaultdict(list)         # farba -> manifoldy
 
@@ -101,6 +101,7 @@ for f in D["fp"]:
         px = [p["at"][0] for p in f["pads"]]; py = [p["at"][1] for p in f["pads"]]
         if "Vertical" in i:
             for p in f["pads"]: add("grey", cbox(*p["at"], 1.0, 1.0, 0, 8.5))      # piny 0,64 mm su zosilnene na 1,0 mm
+            if i[0] == "I": add(col, box(min(px)-5.1, max(px)+5.1, min(py)-3.15, max(py)+3.4, 0, .5))   # telo stoji na doske, nie na nozickach
         else:                                                                     # uhlove: dno a rebro pod kazdym pinom
             face, h, pad = 82.2, (5.4 if i[0] == "J" else 8.0), (2.45 if i[0] == "J" else 5.1)
             add(col, box(min(px)-pad, max(px)+pad, min(py)+(2 if i[0] == "J" else 3), face, 0, .8))
@@ -108,10 +109,9 @@ for f in D["fp"]:
             for p in f["pads"]: add(col, cbox(*p["at"], 1.2, 1.2, 0, 2.5))
             if i[0] == "I":                                                       # bocne okna by viseli vo vzduchu
                 for x_ in (min(px)-5.1, max(px)+3.94): add(col, box(x_, x_+1.16, 73.0, 80.0, 0, 7.0))
-    elif i.startswith("JST_VH"):                                                   # podorys z KiCadu, vyska VH_H
-        add("white", box(x-9.87, x+1.95, y+4, y+7.2, 0, VH_H)); add("white", box(x-8.82, x+.9, y+7.2, y+13.4, 0, 1.6))
-        for p in f["pads"]:                                                        # piny s rebrom az po dosku
-            x_ = p["at"][0]; add("white", box(x_-.7, x_+.7, y+7, y+14.9, 0, VH_PIN+.6)); add("grey", box(x_-.7, x_+.7, y-.7, y+4.1, 0, VH_PIN+.6))
+    elif i.startswith("JST_VH"):                                                   # podorys z KiCadu, vysky ODHAD
+        add("white", box(x-9.87, x+1.95, y-2, y+4.8, 0, 3.2)); add("white", box(x-8.67, x+.75, y-3.7, y-1.9, 0, VH_H))
+        for p in f["pads"]: add("grey", cbox(*p["at"], 1.4, 1.4, 0, VH_H))
     elif i.startswith("BarrelJack"):
         ss = model(f); add("black", ss[0]); add("grey", ss[1])
         add("black", box(x-4.4, x+4.4, y-.0, y+13.4, 0, 1.2))                    # plne dno
@@ -164,8 +164,8 @@ print("moduly hotovo")
 # --- potlac: vacsie pismo, aby sa dalo vytlacit 0,4 mm tryskou ---
 def label(t, x, y, h=2.2, rot=0, z=0):
     add("white", cq.Workplane().text(t, h/.72, .4, kind="bold", font="DejaVu Sans").rotate((0,0,0),(0,0,1), rot).translate((x, y, T+z)))
-LAB = [("REV G", 24, 2.6, 2.4, 0), ("IN", 7.2, 74, 2.2, 90), ("12V G 5V", 25.9, 64.6, 1.8, 0), ("DN", 38.5, 68.4, 1.9, 0), ("UP", 50.2, 69.0, 1.5, 0),
-       ("USB-C", 95.4, 29.8, 1.8, 0), ("MOTOR", 66.5, 38.0, 1.8, 0), ("GPIO", 86.8, 4.0, 1.8, 0)]
+LAB = [("REV H", 24, 2.6, 2.4, 0), ("IN", 7.2, 84.5, 2.2, 90), ("12V G 5V", 25.9, 67.0, 1.8, 0), ("DN", 38.5, 70.2, 1.9, 0), ("UP", 50.3, 70.3, 1.6, 0),
+       ("USB-C", 95.4, 29.8, 1.8, 0), ("MOTOR", 63.3, 70.3, 1.8, 0), ("PANEL", 94.0, 69.0, 1.8, 90), ("GPIO", 86.8, 4.0, 1.8, 0)]
 for l in LAB: label(*l)
 
 # --- zjednotenie: ziadne prieniky medzi farbami ---

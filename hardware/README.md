@@ -1,12 +1,12 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
-Hlavná doska je rev G: všetky vonkajšie konektory sú uhlové na zadnej hrane a napájanie mikroskopu ide jedným 3-žilovým káblom na dosku `rozvod/`. Gerbery rev F a staršie krabičky hlavnej dosky už neplatia. Panel je rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
+Hlavná doska je rev H: von ide iba vstup 12 V, ostatné káble sú v krabičke a idú cez výrez dosky a dno nadol do základnej platne. Napájanie mikroskopu ide jedným 3-žilovým káblom na dosku `rozvod/`. Gerbery rev F a G a staršie krabičky hlavnej dosky už neplatia. Panel je rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
 Spoločné PDF `schema-a-osadenie.pdf` a `suciastky.pdf` ukazujú ešte hlavnú dosku rev D a panel rev C. Aktuálne schémy sú v priečinkoch dosiek (`*-schema.pdf`). `nakup-tme.pdf` je aktuálny, nové diely sú na jeho poslednej strane.
 Na tlač: `schema-a-osadenie.pdf` (schéma a osadzovacie výkresy na A4), `suciastky.pdf` (súčiastky a dôvod použitia), `nakup-tme.pdf` (nákupný zoznam s odkazmi na TME).
 
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
-| `main/` vzadu pri stĺpiku | 100 × 80 mm | 4× M3, rozstup 93 × 73 mm | 12 V vstup, XL6009, ESP32-WROOM-32E, USB-C, TMC2209, motor, koncáky, 3-žilový výstup 5 V / GND / 12 V pre mikroskop |
+| `main/` vzadu pri stĺpiku | 100 × 91,5 mm, vzadu výrez 73 × 13 mm na káble | 4× M3, rozstup 93 × 73 mm | 12 V vstup, XL6009, ESP32-WROOM-32E, USB-C, TMC2209, motor, koncáky, 3-žilový výstup 5 V / GND / 12 V pre mikroskop |
 | `rozvod/` na hornej časti mikroskopu | 44 × 42 mm | 4× M3, rozstup 37 × 35 mm | rozdelí kábel na 12 V jack pre XJ-03 a USB-A 5 V pre svetlo |
 | `head/` panel v pulte vzadu vpravo pri stĺpiku, vpravo od displeja | 46 × 47 mm | 4× M3, rozstup 39 × 40 mm | joystick (predná strana), konektory displeja a kábla (zadná strana) |
 
@@ -66,7 +66,7 @@ Piny z `include/board.h` sa nezmenili. Nové:
 4. **Joystick:** Ginfull Hall pre Xbox 360. Footprint je z merania a fotiek, otvory majú vôľu asi ±0,35 mm. Vytlačiť `head/sablona-1-1.pdf` v mierke 100 % a joystick priložiť.
 5. **Displej:** overiť, že TX2 má úroveň 3,3 V.
 6. **ERC** spustiť v KiCade (verzia 7 ho z príkazového riadka nepodporuje).
-7. **Uhlové konektory:** priložiť skutočné B3PS-VH, S3B/S4B-XH-A-1 a ZL231-10KG na `krabicky/pcb-replika/pcb_diery.stl`. Footprint IDC je všeobecný z KiCadu, rozmery ZL231-10KG sa nedali overiť v údajovom liste.
+7. **Konektory:** priložiť skutočné B3P-VH, B3B/B4B-XH-A a ZL231-10PG na `krabicky/pcb-replika/pcb_diery.stl`. J3, J4 a J5 majú diery 1,2 mm, podľa rozmerov v KiCade do nich sadne aj Molex KK 254 (MX-6410-03A/04A).
 
 ## Polarita joysticku
 
@@ -80,10 +80,10 @@ Polaritu zmeral používateľ na joysticku, od rev D je zapojená napevno. Pohľ
 Iný kus joysticku môže mať polaritu opačnú, pred osadením ju overiť.
 Ak sa os hýbe opačne, zmení sa smer vo firmvéri.
 
-## Konektory na zadnej hrane
+## Konektory hlavnej dosky
 
-Zľava pri pohľade zhora: J1 12 V vstup (5,5 × 2,1 mm), J8 mikroskop (JST VH), J5 koncák dolný (JST XH 3), J4 koncák horný (JST XH 3), J3 motor (JST XH 4), J6 panel (IDC 2×5).
-Zozadu je poradie opačné. J4 a J5 sú rovnaké, káble označiť. Ostatné sa zameniť nedajú.
+Zľava pri pohľade zhora: J1 12 V vstup (5,5 × 2,1 mm, jediný vychádza zadnou stenou), pri výreze kolmo nahor J8 mikroskop (JST VH), J5 koncák dolný (JST XH 3), J4 koncák horný (JST XH 3), J3 motor (JST XH 4), J6 panel (IDC 2×5).
+J4 a J5 sú rovnaké, káble označiť. Ostatné sa zameniť nedajú.
 
 ## Koncáky (`koncak/`)
 
@@ -105,19 +105,21 @@ Doska 20 × 30,6 mm s TCST1103, rovnaká pre horný (J4) aj dolný (J5) koncák,
 
 Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
-### Krabička hlavnej dosky: 123 × 87 × 39 mm
+### Krabička hlavnej dosky: 123 × 99 × 39 mm
 
 `case_tray` (spodok), `case_lid` (kryt). Oba sú otočené na tlač a nepotrebujú podpery.
 
 1. Do spodku aj krytu vlepiť po 4 magnety 5 × 3 mm. Pred lepením overiť polaritu, páry sa musia priťahovať.
-2. Spodok priskrutkovať na platňu 4× M4 so zápustnou hlavou (rozstup 60 × 42 mm).
-3. Dosku položiť dnu na doraz dopredu a zasunúť asi 2,3 mm dozadu, konektory vojdú do svojich otvorov.
-4. Dosku priskrutkovať 4× M3×8 a nasadiť kryt. Vpredu je zárez pre prst.
+2. Podľa `sablona-platna-1-1.pdf` (tlač 100 %) spraviť do platne otvor na káble 71 × 12,5 mm a 4 otvory M4.
+3. Spodok priskrutkovať na platňu 4× M4 so zápustnou hlavou (rozstup 60 × 42 mm). Káble prevliecť zospodu.
+4. Dosku položiť dnu na doraz dopredu a zasunúť asi 2,3 mm dozadu, jack vojde do otvoru v zadnej stene.
+5. Dosku priskrutkovať 4× M3×8, zapojiť káble zhora a nasadiť kryt. Vpredu je zárez pre prst.
 
-- Zadná stena je rovná, hrubá 2 mm. Čelá konektorov sú v jej rovine (jack presne, ostatné 0,1 mm pod ňou). Otvor pre J8 je väčší, lebo cezeň prechádza zástrčka aj so západkou.
+- Zadná stena má iba otvor pre 12 V jack, jeho čelo je v rovine steny.
+- Šachta na káble je medzi doskou a zadnou stenou, otvor v dne má 71 × 12,5 mm. Káble sa pripájajú a odpájajú zhora po zložení krytu, doska môže ostať priskrutkovaná.
+- Otvor v platni je 3 mm od zadnej hrany. Ak sa mostík odlomí, výrez môže ísť až po hranu, krabička ho zhora zakryje.
 - USB-C je dostupné len po zložení krytu. Medzi konektorom a stenou je asi 11,8 mm: pri zapájaní treba asi 6,7 mm na koncovku, takže hlava uhlovej zástrčky môže byť hrubá najviac asi 5 mm. S väčšou treba dosku vybrať. Miesto mení parameter `usb_room` v `case_tray`.
-- Všetky káble sa zapájajú zozadu zvonka, v krabičke žiadny nevedie a kryt nemá výrezy.
-- Vôľa okolo konektorov je 0,3 mm na stranu (`fit`).
+- Vôľa okolo jacku je 0,3 mm na stranu (`fit`).
 
 ### Krabička rozvodu: 72 × 47 × 23 mm
 
@@ -131,7 +133,7 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 
 - `pcb_replika_4farby.3mf`: doska so súčiastkami, 4 farby. `pcb_replika.stl`: to isté v jednej farbe.
 - `pcb_diery.stl`: holá doska so všetkými dierami na skúšobné osadenie skutočných súčiastok.
-- Tlač repliky: PLA, vrstva 0,12 mm, tryska 0,4 mm, **bez podpier**. Konektory za hranou dosky sú preto zospodu skosené pod 45° a v konektoroch sú podporné rebrá, skutočné zástrčky do repliky nejdú.
+- Tlač repliky: PLA, vrstva 0,12 mm, tryska 0,4 mm, **bez podpier**. Jack je za hranou dosky zospodu skosený pod 45°. Zástrčky do konektorov repliky nejdú, piny sú hrubšie.
 - Pôdorys je z KiCadu. Odhad sú tvar JST VH, výšky XL6009 (14 mm) a TMC2209 (20 mm). Piny sú zosilnené na 1 mm, vývody pod doskou chýbajú.
 - Zdroj: `zdroj/pcb_data.py` (pcbnew) a `zdroj/pcb_replika.py` (CadQuery, KiCad 3D modely).
 
