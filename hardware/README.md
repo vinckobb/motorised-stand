@@ -1,13 +1,13 @@
 # Hardvér – návrh, zatiaľ nevyrobený
 
-Hlavná doska je rev H: von ide iba vstup 12 V, ostatné káble sú v krabičke a idú cez výrez dosky a dno nadol do základnej platne. Napájanie mikroskopu ide jedným 3-žilovým káblom na dosku `rozvod/`. Gerbery rev F a G a staršie krabičky hlavnej dosky už neplatia. Panel je rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
+Hlavná doska je rev H: von ide iba vstup 12 V, ostatné káble sú v krabičke a idú cez výrez dosky a dno nadol do základnej platne. Napájanie mikroskopu ide jedným 3-žilovým káblom na dosku `rozvod/`. Rozvod je rev B: vstup J1 je stojatý (B3P-VH), otvory a spoje sú rovnaké ako v rev A. Gerbery hlavnej dosky rev F a G a staršie krabičky hlavnej dosky už neplatia. Panel je rev D (bez mostíkov polarity, napájanie joysticku je zapojené napevno).
 Spoločné PDF `schema-a-osadenie.pdf` a `suciastky.pdf` ukazujú ešte hlavnú dosku rev D a panel rev C. Aktuálne schémy sú v priečinkoch dosiek (`*-schema.pdf`). `nakup-tme.pdf` je aktuálny, nové diely sú na jeho poslednej strane.
 Na tlač: `schema-a-osadenie.pdf` (schéma a osadzovacie výkresy na A4), `suciastky.pdf` (súčiastky a dôvod použitia), `nakup-tme.pdf` (nákupný zoznam s odkazmi na TME).
 
 | Doska | Rozmer | Montážne otvory | Obsah |
 |---|---|---|---|
 | `main/` vzadu pri stĺpiku | 100 × 91,5 mm, vzadu výrez 73 × 13 mm na káble | 4× M3, rozstup 93 × 73 mm | 12 V vstup, XL6009, ESP32-WROOM-32E, USB-C, TMC2209, motor, koncáky, 3-žilový výstup 5 V / GND / 12 V pre mikroskop |
-| `rozvod/` na hornej časti mikroskopu | 44 × 42 mm | 4× M3, rozstup 37 × 35 mm | rozdelí kábel na 12 V jack pre XJ-03 a USB-A 5 V pre svetlo |
+| `rozvod/` rev B, zvnútra na kryte káblov mikroskopu | 44 × 42 mm | 4× M3, rozstup 37 × 35 mm | rozdelí kábel na 12 V jack pre XJ-03 a USB-A 5 V pre svetlo |
 | `head/` panel v pulte vzadu vpravo pri stĺpiku, vpravo od displeja | 46 × 47 mm | 4× M3, rozstup 39 × 40 mm | joystick (predná strana), konektory displeja a kábla (zadná strana) |
 
 Hlavná doska, panel aj displej sú na základnej platni. Na mikroskop vedie z hlavnej dosky jeden 3-žilový kábel.
@@ -121,13 +121,15 @@ Upraviteľný model je v 3D Builds, tu sú súbory na tlač (PETG).
 - USB-C je dostupné len po zložení krytu. Medzi konektorom a stenou je asi 11,8 mm: pri zapájaní treba asi 6,7 mm na koncovku, takže hlava uhlovej zástrčky môže byť hrubá najviac asi 5 mm. S väčšou treba dosku vybrať. Miesto mení parameter `usb_room` v `case_tray`.
 - Vôľa okolo jacku je 0,3 mm na stranu (`fit`).
 
-### Krabička rozvodu: 72 × 47 × 23 mm
+### Rozvod v kryte káblov mikroskopu
 
-`rozvod_spodok`, `rozvod_veko`, PETG, bez podpier, oba sú otočené na tlač.
+Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou krytu káblov (`Cable Cover` zo zostavy Stand V2). Upravený kryt `kryt_kablov` (STEP, STL, 3MF) v tomto repozitári nie je, lebo vychádza z vlastného modelu stojana.
 
-1. Dosku vložiť zhora do spodku, veko nasunúť na konektory.
-2. Zospodu zoskrutkovať 4× M3×16 so zápustnou hlavou cez dosku do veka.
-3. Uši so zárezom 4,4 mm sú na skrutky M4 alebo sťahovacie pásky. **Miesto na mikroskope ešte nie je určené.**
+- Pridané sú 4 stĺpiky Ø7 mm s dierou 2,6 mm, bočná stena na predtým otvorenej strane a predná lišta, ktorá zakrýva škáru nad mikroskopom. Ostatné tvary a diery na skrutky sú pôvodné.
+- Skrutky 4× **M3×6**. Dlhšie ako 6 mm nepoužívať, strecha má iba 3 mm.
+- USB-A a 12 V jack smerujú dozadu k stĺpiku, vstup J1 nadol. Za konektormi je asi 35 mm voľného miesta, zástrčka aj s ohybom kábla sa musí zmestiť.
+- Kryt sa nasúva zboku. So zapojenými zástrčkami ho treba držať asi 5 mm vyššie a spustiť až na konci.
+- Tlač: PETG, strechou na podložke, s podperami.
 
 ### Replika dosky (`krabicky/pcb-replika/`)
 
