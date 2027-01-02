@@ -63,7 +63,7 @@ Piny z `include/board.h` sa nezmenili. Nové:
 1. **XL6009:** musí to byť verzia step up/down (buck-boost, zvyčajne dve cievky). Bežná step-up verzia z 12 V nespraví 5 V. Rozstup plôšok 45,0 × 19,3 mm, používateľ potvrdil, že približne sedí. Otvory 2,2 mm dovoľujú odchýlku asi ±0,6 mm.
 2. **Koncáky:** poradie J4/J5 je GND – SIG – 3,3 V, potvrdené. Doska `koncak/` dáva pri voľnej medzere LOW.
 3. **Motor:** poradie J3 je A2 – A1 – B1 – B2, pin 1 je pri pohľade zhora vpravo.
-4. **Joystick:** Ginfull Hall pre Xbox 360. Footprint je z merania a fotiek, otvory majú vôľu asi ±0,35 mm. Vytlačiť `head/sablona-1-1.pdf` v mierke 100 % a joystick priložiť.
+4. **Joystick:** Ginfull Hall pre Xbox 360. Od panela rev E je footprint podľa výkresu výrobcu (úchyty 13,3 × 15,5 mm, vývody 8,25 + 4,5 a 9,75 mm od stredu). Pred objednaním vytlačiť `head/sablona-1-1.pdf` v mierke 100 % a joystick priložiť.
 5. **Displej:** overiť, že TX2 má úroveň 3,3 V.
 6. **ERC:** spustené v KiCade 10 na všetkých schémach, panel, koncák a rozvod bez chýb. Hlavná doska hlási jednu chybu `pin_to_pin` (U2 VO a U5 V3), je to zámer: CH340G je napájaný z 3,3 V a pin V3 má byť vtedy spojený s VCC.
 7. **Konektory:** priložiť skutočné B3P-VH, B3B/B4B-XH-A a ZL231-10PG na `krabicky/pcb-replika/pcb_diery.stl`. J3, J4 a J5 majú diery 1,2 mm, podľa rozmerov v KiCade do nich sadne aj Molex KK 254 (MX-6410-03A/04A).
@@ -169,7 +169,7 @@ Doska `rozvod/` nemá vlastnú krabičku. Visí súčiastkami nadol pod strechou
 4. Displej aj dosku joysticku priskrutkovať zozadu do vložiek v paneli, spolu 8× M3×8 (pri displeji dlhšie nie). Stĺpiky displeja majú pri vložke stenu iba 1,5 mm, zatavovať pomaly a kolmo.
 5. Plochý kábel pretiahnuť spod platne otvorom v dne, zapojiť. Kábel má mať aspoň 60 cm, aby sa dal panel odložiť. Panel nasadiť kolmo na šikmé čelo, horný okraj zapadne pod hornú stenu. Vpredu je zárez pre prst.
 
-- Joystick: nástavec Xbox 360 má výšku 16 mm, najväčší priemer 25,5 mm, celková výška s nožičkami je 33 mm. Otvor v paneli má Ø23,6 mm a dovnútra sa rozširuje, guľová čiaška ho zvnútra zakryje. Okolo nej je asi 1 mm aj pri náklone 25° (náklon a tvar čiašky sú odhad z fotky). Nad panel vyčnieva asi 11,6 mm.
+- Joystick: nástavec Xbox 360 má výšku 16 mm, najväčší priemer 25,5 mm, celková výška s nožičkami je 33 mm. Otvor v paneli má Ø24,7 mm a dovnútra sa rozširuje, guľová čiaška ho zvnútra zakryje. Pri plnom náklone 30° (z výkresu joysticku) ostáva okolo nej aspoň 0,6 mm, tvar čiašky je odhad z fotky. Nad panel vyčnieva asi 12,6 mm.
 - Panel a spodok patria k sebe, staršie výtlačky (hĺbka 73 mm) s novými nekombinovať.
 - Pult aj krabička hlavnej dosky sú zadnou stenou zarovnané so zadnou hranou platne.
 - Displej: doska 122 × 73 mm a sklo 106,5 × 68,5 mm sú zmerané, okno je 96,6 × 55,4 mm. Rozstup dier 115 × 66 mm je potvrdený.
